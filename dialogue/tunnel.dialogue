@@ -1,4 +1,3 @@
-
  ~ tunnelstart
 You and Xiu finally reach the entrance of the tunnel system... without Xiu knowing of your presence, all thanks to your stealthy raccoon prowess.
 Xiu pushes open the tunnel door and hops inside. You squeeze yourself into the entrance as quickly as possible so you don’t lose sight of the rat princess!
@@ -77,23 +76,24 @@ $> play_cutscene_anim("xiu_turn")
 Roro: Woah, what an honor! Lead the way, Xiu!
 $> pause_to_play_cutscene_anim("water_fall")
 Xiu: Oh no! Roro! Are you okay?
-# mina- bugtesting animation water gone:  $> pause_to_play_cutscene_anim("water_gone")
 Roro: I’m fine! Don’t worry, I’m a master plumber. I got this!!! 
 #nervous roro expression
 [#nervous] Roro: (I am so cooked).
-
+[#thinking] Roro: Maybe if I just turn some pipes around, it'll fix itself!
+Roro: I can do this. I'm a nimble raccoon!
 $> debug("Setting seen_tunnel to true")
 $> GameState.save_data.seen_tunnel = true
-$> switch_to_player_camera()
+# mina: commenting this out so its a wide view as player puzzle-solves + makes animation easier 
+# $> switch_to_player_camera()
 => END
 
 ~ pipe_trouble 
 
+# mina: lwk can delete lines 93-98
 #Start of plumbing puzzle
 #thinking roro expression
-[#thinking] Roro: Maybe if I just turn some pipes around, it'll fix itself!
-Roro: I can do this. I'm a nimble raccoon!
-
+# [#thinking] Roro: Maybe if I just turn some pipes around, it'll fix itself!
+# Roro: I can do this. I'm a nimble raccoon!
 # insert puzzle here
 
 #Solves Puzzle
@@ -108,8 +108,10 @@ Roro: I can put this on my LockedIn!
 #happy roro expression
 [#happy] Roro: Of course I am, Xiu. All those years at community college really paid off. Never doubt me!
 Xiu: Let’s continue on. My family will be so excited to meet a master plumber!
+$> play_cutscene_anim("xiu_leave")
 Roro: Yes!
 Roro: (YES!! I'M NO LONGER A LIAR OR A FRAUD. I HAVE CREDIBILITY!!)
+$> switch_to_player_camera()
 #Gameplay: They go to meet Xiu’s family. 
 => END
 
