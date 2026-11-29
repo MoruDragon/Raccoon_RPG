@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://blwak2v673h22" path="res://scenes/maps/waypoint_marker.tscn" id="14_4h6cl"]
 [ext_resource type="AudioStream" uid="uid://cg0e3uuw72wsi" path="res://audio/SFX/Sewer Manhole.mp3" id="14_4jiwq"]
 [ext_resource type="Script" uid="uid://btupklh2ernvj" path="res://scenes/npc/flavor_text.gd" id="16_536tc"]
+[ext_resource type="Script" uid="uid://cd3222nx3y3k5" path="res://addons/dialogue_manager/nodes/context/dialogue_state_context.gd" id="16_imbm3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k5lje"]
 atlas = ExtResource("3_utjhh")
@@ -1426,11 +1427,13 @@ tile_map_data = PackedByteArray("AAAHAAgAAwAMAAAAAAAOAAgAAwAKAAAAAAAEAAMAAAAAAAA
 tile_set = SubResource("TileSet_t1uei")
 
 [node name="Player" parent="." unique_id=2114017779 instance=ExtResource("8_imbm3")]
+z_index = 1
 y_sort_enabled = true
 position = Vector2(716, 159)
 collision_layer = 3
 
 [node name="AnimatedSprite2D" parent="Player" index="1" unique_id=398866832]
+z_index = 1
 animation = &"idle"
 frame_progress = 0.0
 
@@ -1549,5 +1552,11 @@ shape = SubResource("RectangleShape2D_qjjsu")
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="BuildingInteraction" unique_id=658837893]
 position = Vector2(824.8125, 112)
 shape = SubResource("RectangleShape2D_qjjsu")
+
+[node name="DialogueStateContext" type="Node" parent="." unique_id=1003540636 node_paths=PackedStringArray("target")]
+script = ExtResource("16_imbm3")
+alias = "waypoint"
+target = NodePath("../GoSewer/Manhole/WaypointMarker")
+metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 
 [editable path="Player"]

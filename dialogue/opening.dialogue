@@ -1,4 +1,5 @@
 ~ start
+$> waypoint.visible = false
 # roro happy expression
 [#happy] Roro: It's such a beautiful day today! The sun is shining, my toes are curling, and I'm ready to steal some unfortunate soul's lunch!
 Your mouth salivates thinking about your culinary options. 
@@ -90,6 +91,7 @@ Roro: I need to learn more about whatever is going on between these two!
 You start to follow Xiu towards the RatLands, determined to learn more about the forbidden romance. Little do you know, you're set to uncover the [b]real[/b] reason behind the Feather-Tail war! 
 $> wait_for_cutscene_anim("Lovers Leave")
 $> play_cutscene_anim("Camera Normal")
+$> waypoint.visible = true
 $> debug("Setting seen_opening to true")
 $> GameState.save_data.seen_opening = true
 => END

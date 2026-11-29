@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://deitqxmkud6j5" path="res://assets/pipe_spritesheet.png" id="9_vxxps"]
 [ext_resource type="Texture2D" uid="uid://bxofbbhse4ar6" path="res://assets/emote_spritesheet.png" id="10_ekbp3"]
 [ext_resource type="Script" uid="uid://caqjgcihthqpk" path="res://scenes/maps/opening_cutscene.gd" id="13_jpb5p"]
+[ext_resource type="PackedScene" uid="uid://blwak2v673h22" path="res://scenes/maps/waypoint_marker.tscn" id="13_onaxd"]
 [ext_resource type="Texture2D" uid="uid://bkyvurkksmnfs" path="res://assets/character_spritesheet.png" id="15_ggk8i"]
 [ext_resource type="Resource" uid="uid://bsvosn280oweb" path="res://dialogue/tunnel.dialogue" id="15_onaxd"]
 
@@ -1531,6 +1532,8 @@ shape = SubResource("RectangleShape2D_65i8f")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall" unique_id=209137702]
 position = Vector2(682, -45)
 shape = SubResource("RectangleShape2D_kh30o")
+
+[node name="WaypointMarker" parent="TopWall/CollisionShape2D" unique_id=551483526 instance=ExtResource("13_onaxd")]
 
 [node name="OpeningCutscene" type="Node" parent="." unique_id=2064995531 node_paths=PackedStringArray("player_camera")]
 script = ExtResource("13_jpb5p")
