@@ -1527,7 +1527,6 @@ target_scene_path = "uid://b7lyl83biay8j"
 
 [node name="Manhole" type="Sprite2D" parent="XD_Marker" unique_id=1317833857]
 texture_filter = 1
-position = Vector2(-6.1035156e-05, -2.000002)
 scale = Vector2(1.5748031, 1.5748031)
 texture = SubResource("AtlasTexture_wjsfc")
 script = ExtResource("13_xrnme")
@@ -1541,8 +1540,8 @@ script = ExtResource("14_5f56w")
 shape = SubResource("CircleShape2D_6nsy3")
 
 [node name="WaypointMarker" parent="XD_Marker/Manhole" unique_id=551483526 instance=ExtResource("13_onaxd")]
-position = Vector2(0.99998665, -60)
-rotation = 1.5687166
+position = Vector2(680.00006, 60.999996)
+rotation = 4.713157
 
 [node name="LeftWall" type="StaticBody2D" parent="." unique_id=733670761]
 
@@ -1595,7 +1594,7 @@ zoom = Vector2(4, 4)
 [node name="DialogueStateContext" type="Node" parent="." unique_id=1424484716 node_paths=PackedStringArray("target")]
 script = ExtResource("17_ggk8i")
 alias = "waypoint"
-target = NodePath("")
+target = NodePath("../XD_Marker/Manhole/WaypointMarker")
 metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 
 [editable path="Player"]
