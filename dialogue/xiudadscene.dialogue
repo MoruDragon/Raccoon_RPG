@@ -1,5 +1,6 @@
 ~ xiudadstart
 # [SCENE: Xiu's Living Room, with a big couch for the dad...]
+$> play_cutscene_anim("walk_in")
 #happy xiu expression
 [#happy] Xiu: Father! I am home and I have brought a friend!
 Xiu’s Father: Huh?
