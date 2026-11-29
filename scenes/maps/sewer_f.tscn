@@ -14,8 +14,11 @@
 [ext_resource type="Texture2D" uid="uid://bxofbbhse4ar6" path="res://assets/emote_spritesheet.png" id="10_ekbp3"]
 [ext_resource type="Script" uid="uid://caqjgcihthqpk" path="res://scenes/maps/opening_cutscene.gd" id="13_jpb5p"]
 [ext_resource type="PackedScene" uid="uid://blwak2v673h22" path="res://scenes/maps/waypoint_marker.tscn" id="13_onaxd"]
+[ext_resource type="Script" uid="uid://sxljoefs0fn6" path="res://scenes/npc/item.gd" id="13_xrnme"]
+[ext_resource type="Script" uid="uid://bfwjf8igkajio" path="res://scenes/npc/interaction_area.gd" id="14_5f56w"]
 [ext_resource type="Texture2D" uid="uid://bkyvurkksmnfs" path="res://assets/character_spritesheet.png" id="15_ggk8i"]
 [ext_resource type="Resource" uid="uid://bsvosn280oweb" path="res://dialogue/tunnel.dialogue" id="15_onaxd"]
+[ext_resource type="Script" uid="uid://cd3222nx3y3k5" path="res://addons/dialogue_manager/nodes/context/dialogue_state_context.gd" id="17_ggk8i"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uf3e1"]
 texture = ExtResource("1_j7jxv")
@@ -451,6 +454,13 @@ animations = [{
 "name": &"default",
 "speed": 10.0
 }]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjsfc"]
+atlas = ExtResource("2_xy6br")
+region = Rect2(118, 6, 34, 37)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6nsy3"]
+radius = 7.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rphhr"]
 size = Vector2(9, 289.25)
@@ -1515,6 +1525,25 @@ position = Vector2(680, 29)
 marker_tag = "xd_house"
 target_scene_path = "uid://b7lyl83biay8j"
 
+[node name="Manhole" type="Sprite2D" parent="XD_Marker" unique_id=1317833857]
+texture_filter = 1
+position = Vector2(-6.1035156e-05, -2.000002)
+scale = Vector2(1.5748031, 1.5748031)
+texture = SubResource("AtlasTexture_wjsfc")
+script = ExtResource("13_xrnme")
+
+[node name="Area2D" type="Area2D" parent="XD_Marker/Manhole" unique_id=322382585]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("14_5f56w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="XD_Marker/Manhole/Area2D" unique_id=111684786]
+shape = SubResource("CircleShape2D_6nsy3")
+
+[node name="WaypointMarker" parent="XD_Marker/Manhole" unique_id=551483526 instance=ExtResource("13_onaxd")]
+position = Vector2(0.99998665, -60)
+rotation = 1.5687166
+
 [node name="LeftWall" type="StaticBody2D" parent="." unique_id=733670761]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=2125572957]
@@ -1532,8 +1561,6 @@ shape = SubResource("RectangleShape2D_65i8f")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall" unique_id=209137702]
 position = Vector2(682, -45)
 shape = SubResource("RectangleShape2D_kh30o")
-
-[node name="WaypointMarker" parent="TopWall/CollisionShape2D" unique_id=551483526 instance=ExtResource("13_onaxd")]
 
 [node name="OpeningCutscene" type="Node" parent="." unique_id=2064995531 node_paths=PackedStringArray("player_camera")]
 script = ExtResource("13_jpb5p")
@@ -1564,6 +1591,12 @@ libraries/ = SubResource("AnimationLibrary_g1ybv")
 [node name="CutsceneCamera2D" type="Camera2D" parent="OpeningCutscene" unique_id=1197313805]
 position = Vector2(151, 148)
 zoom = Vector2(4, 4)
+
+[node name="DialogueStateContext" type="Node" parent="." unique_id=1424484716 node_paths=PackedStringArray("target")]
+script = ExtResource("17_ggk8i")
+alias = "waypoint"
+target = NodePath("")
+metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 
 [editable path="Player"]
 [editable path="Xiu"]
