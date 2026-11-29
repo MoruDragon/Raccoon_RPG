@@ -624,7 +624,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(23, 143)]
+"values": [Vector2(208, 178)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -636,7 +636,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-64, 145)]
+"values": [Vector2(270, 201)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -672,7 +672,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [&"idle"]
+"values": [&"walk"]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -713,15 +713,23 @@ tracks/7/keys = {
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
+<<<<<<< Updated upstream
 tracks/8/path = NodePath(".:cutscene_camera")
+=======
+tracks/8/path = NodePath("../Player/AnimatedSprite2D:flip_h")
+>>>>>>> Stashed changes
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
+<<<<<<< Updated upstream
 "values": [Object(Camera2D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","visible":true,"modulate":Color(1, 1, 1, 1),"self_modulate":Color(1, 1, 1, 1),"show_behind_parent":false,"top_level":false,"oversampling_with_scale":0,"light_mask":1,"visibility_layer":1,"z_index":0,"z_as_relative":true,"y_sort_enabled":false,"texture_filter":0,"texture_repeat":0,"material":null,"use_parent_material":false,"position":Vector2(151, 148),"rotation":0.0,"scale":Vector2(1, 1),"skew":0.0,"offset":Vector2(0, 0),"anchor_mode":1,"ignore_rotation":true,"enabled":true,"zoom":Vector2(4, 4),"process_callback":1,"limit_enabled":true,"limit_left":-10000000,"limit_top":-10000000,"limit_right":10000000,"limit_bottom":10000000,"limit_smoothed":false,"position_smoothing_enabled":false,"position_smoothing_speed":5.0,"rotation_smoothing_enabled":false,"rotation_smoothing_speed":5.0,"drag_horizontal_enabled":false,"drag_vertical_enabled":false,"drag_horizontal_offset":0.0,"drag_vertical_offset":0.0,"drag_left_margin":0.2,"drag_top_margin":0.2,"drag_right_margin":0.2,"drag_bottom_margin":0.2,"editor_draw_screen":true,"editor_draw_limits":false,"editor_draw_drag_margin":false,"script":null)
 ]
+=======
+"values": [false]
+>>>>>>> Stashed changes
 }
 
 [sub_resource type="Animation" id="Animation_jpb5p"]
@@ -900,12 +908,18 @@ tracks/5/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_5f56w"]
+<<<<<<< Updated upstream
 resource_name = "water_gone"
 length = 7.0
+=======
+resource_name = "xiu_pull"
+length = 3.1
+>>>>>>> Stashed changes
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
+<<<<<<< Updated upstream
 tracks/0/path = NodePath("../PipesLayer/Water:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
@@ -914,10 +928,21 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(416, 94), Vector2(416, 94), Vector2(416, 414)]
+=======
+tracks/0/path = NodePath("../Xiu:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.1, 2.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(208, 178), Vector2(124, 167), Vector2(41, 154)]
+>>>>>>> Stashed changes
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
+<<<<<<< Updated upstream
 tracks/1/path = NodePath("CutsceneCamera2D:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
@@ -926,10 +951,21 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(151, 148), Vector2(417, 230)]
+=======
+tracks/1/path = NodePath("../Xiu/AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"walk"]
+>>>>>>> Stashed changes
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
+<<<<<<< Updated upstream
 tracks/2/path = NodePath("CutsceneCamera2D:zoom")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
@@ -968,15 +1004,59 @@ tracks/5/type = "method"
 tracks/5/imported = false
 tracks/5/enabled = true
 tracks/5/path = NodePath(".")
+=======
+tracks/2/path = NodePath("../Player:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.1, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(270, 201), Vector2(196, 181), Vector2(99, 155)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Player/AnimatedSprite2D:animation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"walk"]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../Player/AnimatedSprite2D:flip_h")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../Xiu/AnimatedSprite2D:flip_h")
+>>>>>>> Stashed changes
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
+<<<<<<< Updated upstream
 "values": [{
 "args": [],
 "method": &"switch_to_player_camera"
 }]
+=======
+"update": 1,
+"values": [true]
+>>>>>>> Stashed changes
 }
 
 [sub_resource type="Animation" id="Animation_g1ybv"]
@@ -995,14 +1075,36 @@ tracks/0/keys = {
 "values": [true]
 }
 
+[sub_resource type="Animation" id="Animation_wjsfc"]
+resource_name = "xiu_turn_2"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Xiu/AnimatedSprite2D:flip_h")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_g1ybv"]
 _data = {
 &"RESET": SubResource("Animation_onaxd"),
 &"roro_jump": SubResource("Animation_jpb5p"),
 &"roro_stalk": SubResource("Animation_ggk8i"),
 &"water_fall": SubResource("Animation_xrnme"),
+<<<<<<< Updated upstream
 &"water_gone": SubResource("Animation_5f56w"),
 &"xiu_turn": SubResource("Animation_g1ybv")
+=======
+&"xiu_pull": SubResource("Animation_5f56w"),
+&"xiu_turn": SubResource("Animation_g1ybv"),
+&"xiu_turn_2": SubResource("Animation_wjsfc")
+>>>>>>> Stashed changes
 }
 
 [node name="SewerFlooded" type="Node2D" unique_id=537667296]
@@ -1430,7 +1532,7 @@ position = Vector2(358, 277)
 valve_id = "V4"
 
 [node name="Player" parent="." unique_id=2114017779 instance=ExtResource("2_uf3e1")]
-position = Vector2(-64, 145)
+position = Vector2(270, 201)
 metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" parent="Player" index="1" unique_id=398866832]
@@ -1452,10 +1554,18 @@ limit_bottom = 384
 position_smoothing_enabled = true
 
 [node name="Xiu" parent="." unique_id=1401522541 instance=ExtResource("5_r6dbc")]
-position = Vector2(23, 143)
+position = Vector2(208, 178)
 
 [node name="AnimatedSprite2D" parent="Xiu" index="0" unique_id=224542822]
+<<<<<<< Updated upstream
+=======
+position = Vector2(3, -1)
+animation = &"walk"
+>>>>>>> Stashed changes
 frame_progress = 0.0
+
+[node name="PhysicsCollision" parent="Xiu" index="1" unique_id=726418333]
+position = Vector2(1, -1)
 
 [node name="SewerMarker" parent="." unique_id=1224443294 instance=ExtResource("3_imayl")]
 position = Vector2(51, 226)

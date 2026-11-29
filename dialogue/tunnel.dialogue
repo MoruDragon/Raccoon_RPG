@@ -117,6 +117,8 @@ Roro: (YES!! I'M NO LONGER A LIAR OR A FRAUD. I HAVE CREDIBILITY!!)
 ~ after_xiu_dad
 # [SCENE: Subway Tunnels]
 Xiu pulls you aside with something tucked behind her back. 
+$> wait_for_cutscene_anim("xiu_pull")
+$> play_cutscene_anim("xiu_turn_2")
 #flustered xiu expression
 [#flustered] Xiu: Roro, before you go may I ask you for a favor? 
 #happy roro expression
