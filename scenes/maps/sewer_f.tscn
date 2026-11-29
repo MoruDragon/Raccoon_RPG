@@ -677,7 +677,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("../PipesLayer/Water:position")
+tracks/5/path = NodePath("../Layers/PipesLayer/Water:position")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -829,7 +829,7 @@ step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../PipesLayer/Water:position")
+tracks/0/path = NodePath("../Layers/PipesLayer/Water:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -906,7 +906,7 @@ step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../PipesLayer/Water:position")
+tracks/0/path = NodePath("../Layers/PipesLayer/Water:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -1009,51 +1009,53 @@ _data = {
 script = ExtResource("1_14n0g")
 background_music = ExtResource("6_xy6br")
 
-[node name="BelowLayer" type="TileMapLayer" parent="." unique_id=685883264]
-position = Vector2(0, 8)
-tile_map_data = PackedByteArray("AAALAAYAAAAGAAYAAAALAAcAAAADAAYAAAANAAcAAAAFAAYAAAAOAAcAAAAGAAYAAAAMAAcAAAAEAAYAAAAIAAcAAAAAAAYAAAAJAAcAAAABAAYAAAAKAAcAAAACAAYAAAAPAAcAAAAHAAYAAAAQAAcAAAAIAAYAAAARAAcAAAAJAAYAAAAGAAIAAAADAAYAAAAGAAMAAAAEAAYAAAAGAAQAAAADAAYAAAAGAAUAAAADAAYAAAAGAAEAAAAHAAYAAAA=")
-tile_set = SubResource("TileSet_imayl")
-
-[node name="PipesLayer" type="TileMapLayer" parent="." unique_id=257440360]
-tile_map_data = PackedByteArray("AAAAAAEAAAACAAMAAAABAAEAAAADAAMAAAACAAEAAAABAAMAAAAFAAEAAAAAAAUAAAAHAAEAAAAAAAMAAAAJAAEAAAAAAAMAAAADAAEAAAACAAMAAAAEAAEAAAAAAAMAAAAIAAEAAAAAAAUAAAAAAAAAAAAEAAUAAAABAAAAAAAEAAUAAAACAAAAAAAEAAUAAAADAAAAAAAEAAUAAAAEAAAAAAAEAAUAAAAFAAAAAAAEAAUAAAAHAAAAAAAEAAUAAAAJAAAAAAAEAAUAAAAIAAAAAAAEAAUAAAAGAAAAAAAEAAUAAAAGAP//AAAEAAUAAAA=")
-tile_set = SubResource("TileSet_2tr8x")
-
-[node name="Water" type="Node2D" parent="PipesLayer" unique_id=1332662157]
-show_behind_parent = true
-position = Vector2(416, -197)
-rotation = 1.5707964
-
-[node name="Node2D" parent="PipesLayer/Water" unique_id=1294021697 instance=ExtResource("8_14n0g")]
-
-[node name="Node2D2" parent="PipesLayer/Water" unique_id=1867710810 instance=ExtResource("8_14n0g")]
-position = Vector2(64, 0)
-
-[node name="Node2D3" parent="PipesLayer/Water" unique_id=980446478 instance=ExtResource("8_14n0g")]
-position = Vector2(128, 0)
-
-[node name="Node2D4" parent="PipesLayer/Water" unique_id=1763627036 instance=ExtResource("8_14n0g")]
-position = Vector2(191.99998, 0)
-
-[node name="Node2D5" parent="PipesLayer/Water" unique_id=1530560545 instance=ExtResource("8_14n0g")]
-position = Vector2(255.99998, -3.0517578e-05)
-
-[node name="GroundLayer" type="TileMapLayer" parent="." unique_id=319776540]
-tile_map_data = PackedByteArray("AAAAAAIAAAAAAAIAAAAAAAMAAAAAAAIAAAAAAAQAAAAAAAIAAAAAAAUAAAAAAAIAAAABAAIAAAAAAAIAAAABAAMAAAAAAAIAAAABAAQAAAAAAAIAAAABAAUAAAAAAAIAAAACAAIAAAAAAAIAAAACAAMAAAAAAAIAAAACAAQAAAAAAAIAAAACAAUAAAAAAAIAAAADAAIAAAAAAAIAAAADAAMAAAAAAAIAAAADAAQAAAAAAAIAAAADAAUAAAAAAAIAAAAEAAIAAAAAAAIAAAAEAAMAAAAAAAIAAAAEAAQAAAAAAAIAAAAEAAUAAAAAAAIAAAAFAAQAAAAAAAIAAAAFAAUAAAAAAAIAAAAGAAQAAAACAAYAAAAGAAUAAAACAAYAAAAHAAQAAAAAAAIAAAAHAAUAAAAAAAIAAAAIAAIAAAAAAAIAAAAJAAIAAAAAAAIAAAAKAAIAAAAAAAIAAAALAAIAAAAAAAIAAAALAAMAAAAAAAIAAAALAAQAAAAAAAIAAAAKAAQAAAAAAAIAAAAJAAQAAAAAAAIAAAAJAAUAAAAAAAIAAAAIAAQAAAAAAAIAAAAJAAMAAAAAAAIAAAAIAAMAAAAAAAIAAAAIAAUAAAAAAAIAAAAKAAUAAAAAAAIAAAALAAUAAAAAAAIAAAAKAAMAAAAAAAIAAAAKAAEAAAAAAAIAAAALAAEAAAAAAAIAAAAKAAAAAAAAAAIAAAALAAAAAAAAAAIAAAAKAP//AAAAAAIAAAALAP//AAAAAAIAAAAFAAIAAAAAAAIAAAAHAAIAAAAAAAIAAAAFAAMAAAAAAAIAAAAGAAMAAAAFAAYAAAAHAAMAAAAAAAIAAAAGAAEAAAAGAAYAAAAGAAAAAAAIAAYAAAAGAAIAAAACAAYAAAA=")
-tile_set = SubResource("TileSet_qsuna")
-
-[node name="PropsLayer" type="TileMapLayer" parent="." unique_id=1094405149]
-tile_map_data = PackedByteArray("AACrAFkAAwAOAAMAAACsAFwAAwAOAAMAABCvAFoAAwAOAAMAAACuAFwAAwAOAAMAAACuAFIAAwAMAAAAAACnAFYAAwAOAAIAAABUABsAAwARAAAAAAB4ABsAAwARAAAAAAA=")
-tile_set = SubResource("TileSet_65i8f")
-
-[node name="Pipes2Layer" type="TileMapLayer" parent="." unique_id=995406677]
-position = Vector2(0.23, -48.3)
-tile_map_data = PackedByteArray("AAAuAAEAAAAAAAQAADAuAAAAAAAAAAQAADAuAAIAAAAAAAQAADAuAAMAAAAAAAQAADAuAAQAAAAAAAQAADAuAAUAAAAAAAQAADAmAAEAAAAAAAQAAAAmAAAAAAAAAAQAAAAuAAYAAAAAAAQAADAWAAEAAAAAAAQAAAAdAAEAAAAAAAQAADAWAAAAAAAAAAQAAAAdAAAAAAAAAAQAADA=")
-tile_set = SubResource("TileSet_7ydh6")
-
 [node name="SewerAmbience" type="AudioStreamPlayer" parent="." unique_id=511165923]
 stream = ExtResource("6_xy6br")
 volume_db = -5.498
 autoplay = true
+
+[node name="Layers" type="Node2D" parent="." unique_id=1897105913]
+
+[node name="BelowLayer" type="TileMapLayer" parent="Layers" unique_id=685883264]
+position = Vector2(0, 8)
+tile_map_data = PackedByteArray("AAALAAYAAAAGAAYAAAALAAcAAAADAAYAAAANAAcAAAAFAAYAAAAOAAcAAAAGAAYAAAAMAAcAAAAEAAYAAAAIAAcAAAAAAAYAAAAJAAcAAAABAAYAAAAKAAcAAAACAAYAAAAPAAcAAAAHAAYAAAAQAAcAAAAIAAYAAAARAAcAAAAJAAYAAAAGAAIAAAADAAYAAAAGAAMAAAAEAAYAAAAGAAQAAAADAAYAAAAGAAUAAAADAAYAAAAGAAEAAAAHAAYAAAA=")
+tile_set = SubResource("TileSet_imayl")
+
+[node name="PipesLayer" type="TileMapLayer" parent="Layers" unique_id=257440360]
+tile_map_data = PackedByteArray("AAAAAAEAAAACAAMAAAABAAEAAAADAAMAAAACAAEAAAABAAMAAAAFAAEAAAAAAAUAAAAHAAEAAAAAAAMAAAAJAAEAAAAAAAMAAAADAAEAAAACAAMAAAAEAAEAAAAAAAMAAAAIAAEAAAAAAAUAAAAAAAAAAAAEAAUAAAABAAAAAAAEAAUAAAACAAAAAAAEAAUAAAADAAAAAAAEAAUAAAAEAAAAAAAEAAUAAAAFAAAAAAAEAAUAAAAHAAAAAAAEAAUAAAAJAAAAAAAEAAUAAAAIAAAAAAAEAAUAAAAGAAAAAAAEAAUAAAAGAP//AAAEAAUAAAA=")
+tile_set = SubResource("TileSet_2tr8x")
+
+[node name="Water" type="Node2D" parent="Layers/PipesLayer" unique_id=1332662157]
+show_behind_parent = true
+position = Vector2(416, -197)
+rotation = 1.5707964
+
+[node name="Node2D" parent="Layers/PipesLayer/Water" unique_id=1294021697 instance=ExtResource("8_14n0g")]
+
+[node name="Node2D2" parent="Layers/PipesLayer/Water" unique_id=1867710810 instance=ExtResource("8_14n0g")]
+position = Vector2(64, 0)
+
+[node name="Node2D3" parent="Layers/PipesLayer/Water" unique_id=980446478 instance=ExtResource("8_14n0g")]
+position = Vector2(128, 0)
+
+[node name="Node2D4" parent="Layers/PipesLayer/Water" unique_id=1763627036 instance=ExtResource("8_14n0g")]
+position = Vector2(191.99998, 0)
+
+[node name="Node2D5" parent="Layers/PipesLayer/Water" unique_id=1530560545 instance=ExtResource("8_14n0g")]
+position = Vector2(255.99998, -3.0517578e-05)
+
+[node name="GroundLayer" type="TileMapLayer" parent="Layers" unique_id=319776540]
+tile_map_data = PackedByteArray("AAAAAAIAAAAAAAIAAAAAAAMAAAAAAAIAAAAAAAQAAAAAAAIAAAAAAAUAAAAAAAIAAAABAAIAAAAAAAIAAAABAAMAAAAAAAIAAAABAAQAAAAAAAIAAAABAAUAAAAAAAIAAAACAAIAAAAAAAIAAAACAAMAAAAAAAIAAAACAAQAAAAAAAIAAAACAAUAAAAAAAIAAAADAAIAAAAAAAIAAAADAAMAAAAAAAIAAAADAAQAAAAAAAIAAAADAAUAAAAAAAIAAAAEAAIAAAAAAAIAAAAEAAMAAAAAAAIAAAAEAAQAAAAAAAIAAAAEAAUAAAAAAAIAAAAFAAQAAAAAAAIAAAAFAAUAAAAAAAIAAAAGAAQAAAACAAYAAAAGAAUAAAACAAYAAAAHAAQAAAAAAAIAAAAHAAUAAAAAAAIAAAAIAAIAAAAAAAIAAAAJAAIAAAAAAAIAAAAKAAIAAAAAAAIAAAALAAIAAAAAAAIAAAALAAMAAAAAAAIAAAALAAQAAAAAAAIAAAAKAAQAAAAAAAIAAAAJAAQAAAAAAAIAAAAJAAUAAAAAAAIAAAAIAAQAAAAAAAIAAAAJAAMAAAAAAAIAAAAIAAMAAAAAAAIAAAAIAAUAAAAAAAIAAAAKAAUAAAAAAAIAAAALAAUAAAAAAAIAAAAKAAMAAAAAAAIAAAAKAAEAAAAAAAIAAAALAAEAAAAAAAIAAAAKAAAAAAAAAAIAAAALAAAAAAAAAAIAAAAKAP//AAAAAAIAAAALAP//AAAAAAIAAAAFAAIAAAAAAAIAAAAHAAIAAAAAAAIAAAAFAAMAAAAAAAIAAAAGAAMAAAAFAAYAAAAHAAMAAAAAAAIAAAAGAAEAAAAGAAYAAAAGAAAAAAAIAAYAAAAGAAIAAAACAAYAAAA=")
+tile_set = SubResource("TileSet_qsuna")
+
+[node name="PropsLayer" type="TileMapLayer" parent="Layers" unique_id=1094405149]
+tile_map_data = PackedByteArray("AACrAFkAAwAOAAMAAACsAFwAAwAOAAMAABCvAFoAAwAOAAMAAACuAFwAAwAOAAMAAACuAFIAAwAMAAAAAACnAFYAAwAOAAIAAABUABsAAwARAAAAAAB4ABsAAwARAAAAAAA=")
+tile_set = SubResource("TileSet_65i8f")
+
+[node name="Pipes2Layer" type="TileMapLayer" parent="Layers" unique_id=995406677]
+position = Vector2(0.23, -48.3)
+tile_map_data = PackedByteArray("AAAuAAEAAAAAAAQAADAuAAAAAAAAAAQAADAuAAIAAAAAAAQAADAuAAMAAAAAAAQAADAuAAQAAAAAAAQAADAuAAUAAAAAAAQAADAmAAEAAAAAAAQAAAAmAAAAAAAAAAQAAAAuAAYAAAAAAAQAADAWAAEAAAAAAAQAAAAdAAEAAAAAAAQAADAWAAAAAAAAAAQAAAAdAAAAAAAAAAQAADA=")
+tile_set = SubResource("TileSet_7ydh6")
 
 [node name="ValvePuzzlePipes" type="Node2D" parent="." unique_id=276010805]
 position = Vector2(88, 339)
@@ -1435,6 +1437,7 @@ metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" parent="Player" index="1" unique_id=398866832]
 position = Vector2(0, 0)
+animation = &"walk"
 frame_progress = 0.0
 
 [node name="CollisionShape2D" parent="Player" index="2" unique_id=1929554871]
@@ -1452,6 +1455,7 @@ limit_bottom = 384
 position_smoothing_enabled = true
 
 [node name="Xiu" parent="." unique_id=1401522541 instance=ExtResource("5_r6dbc")]
+z_index = 1
 position = Vector2(23, 143)
 
 [node name="AnimatedSprite2D" parent="Xiu" index="0" unique_id=224542822]
@@ -1486,13 +1490,12 @@ shape = SubResource("RectangleShape2D_65i8f")
 position = Vector2(682, -45)
 shape = SubResource("RectangleShape2D_kh30o")
 
-[node name="OpeningCutscene" type="Node" parent="." unique_id=2064995531 node_paths=PackedStringArray("cutscene_camera", "player_camera")]
+[node name="OpeningCutscene" type="Node" parent="." unique_id=2064995531 node_paths=PackedStringArray("player_camera")]
 script = ExtResource("13_jpb5p")
 starting_animations = Array[String](["roro_stalk"])
 seen_variable = &"seen_tunnel"
 dialogue_resource = ExtResource("15_onaxd")
 dialogue_cue = "tunnelstart"
-cutscene_camera = NodePath("CutsceneCamera2D")
 player_camera = NodePath("../Player/Camera2D")
 
 [node name="FurryRat" type="AnimatedSprite2D" parent="OpeningCutscene" unique_id=1623056312]

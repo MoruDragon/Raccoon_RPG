@@ -1,4 +1,3 @@
-@tool
 extends Node
 
 ## Animations that should automatically play when the scene is loaded.
@@ -16,7 +15,7 @@ extends Node
 ## The cue that the cutscene dialogue starts from.
 @export var dialogue_cue: String = "start"
 
-@export var cutscene_camera: Camera2D
+@onready var cutscene_camera: Camera2D = $CutsceneCamera2D
 @export var player_camera: Camera2D
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
