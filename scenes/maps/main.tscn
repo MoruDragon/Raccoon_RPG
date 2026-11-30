@@ -24,7 +24,7 @@ resource_name = "Camera Normal"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../Player/Camera2D:offset")
+tracks/0/path = NodePath("Camera2D:offset")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -36,7 +36,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("../Player/Camera2D:zoom")
+tracks/1/path = NodePath("Camera2D:zoom")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -122,6 +122,18 @@ tracks/5/keys = {
 "update": 0,
 "values": [1.0, -1.0, 1.0, 1.0, 1.0]
 }
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Camera2D:offset")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-60, 20)]
+}
 
 [sub_resource type="Animation" id="Animation_utjhh"]
 resource_name = "Fight Moving"
@@ -195,7 +207,7 @@ step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../Player/Camera2D:zoom")
+tracks/0/path = NodePath("Camera2D:zoom")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -207,7 +219,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("../Player/Camera2D:offset")
+tracks/1/path = NodePath("Camera2D:offset")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -335,7 +347,7 @@ length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../Player/Camera2D:zoom")
+tracks/0/path = NodePath("Camera2D:zoom")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -347,14 +359,14 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("../Player/Camera2D:offset")
+tracks/1/path = NodePath("Camera2D:offset")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(0.50000006, 1),
 "update": 0,
-"values": [Vector2(-20, 30), Vector2(265, -10)]
+"values": [Vector2(-20, 0), Vector2(270, -36)]
 }
 
 [sub_resource type="Animation" id="Animation_b02sy"]
@@ -363,7 +375,7 @@ length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../Player/Camera2D:zoom")
+tracks/0/path = NodePath("Camera2D:zoom")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -375,14 +387,14 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("../Player/Camera2D:offset")
+tracks/1/path = NodePath("Camera2D:offset")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(0.5, 1),
 "update": 0,
-"values": [Vector2(265, -10), Vector2(-20, 30)]
+"values": [Vector2(270, -36), Vector2(-20, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_6mcao"]
@@ -498,26 +510,26 @@ tracks/8/keys = {
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("../Player/Camera2D:zoom")
+tracks/9/path = NodePath("Camera2D:zoom")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(4, 4)]
+"values": [Vector2(2, 2)]
 }
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("../Player/Camera2D:offset")
+tracks/10/path = NodePath("Camera2D:position")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, 0)]
+"values": [Vector2(716, 159)]
 }
 tracks/11/type = "value"
 tracks/11/imported = false
@@ -615,6 +627,30 @@ tracks/18/keys = {
 "update": 0,
 "values": [1.0]
 }
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Camera2D:following_player")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Camera2D:offset")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_536tc"]
 resource_name = "Roro Joins In"
@@ -711,7 +747,7 @@ tracks/1/keys = {
 [sub_resource type="Animation" id="Animation_imbm3"]
 resource_name = "Roro Runs"
 length = 6.3333335
-step = 0.1667
+step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -763,7 +799,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("../Player/Camera2D:zoom")
+tracks/4/path = NodePath("Camera2D:zoom")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -775,14 +811,26 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("../Player/Camera2D:offset")
+tracks/5/path = NodePath("Camera2D:offset")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
 "times": PackedFloat32Array(2.5, 6.3333335),
 "transitions": PackedFloat32Array(1.3195081, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(-20, 30)]
+"values": [Vector2(0, 0), Vector2(-20, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Camera2D:following_player")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_8465s"]
@@ -1334,9 +1382,13 @@ starting_animations = Array[String](["Fight"])
 dialogue_resource = ExtResource("4_b02sy")
 
 [node name="Camera2D" type="Camera2D" parent="OpeningCutscene" unique_id=2143573138 node_paths=PackedStringArray("player")]
-position = Vector2(151, 148)
-enabled = false
-zoom = Vector2(4, 4)
+position = Vector2(716, 159)
+zoom = Vector2(2, 2)
+limit_left = 0
+limit_top = 0
+limit_right = 1024
+limit_bottom = 704
+position_smoothing_enabled = true
 script = ExtResource("4_imbm3")
 player = NodePath("../../Player")
 
@@ -1380,7 +1432,6 @@ position = Vector2(631, 184)
 sprite_frames = SubResource("SpriteFrames_qy6yc")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.44478342
 
 [node name="FeatheredRuffian" type="AnimatedSprite2D" parent="OpeningCutscene" unique_id=2104677649]
 position = Vector2(663, 184)
@@ -1454,14 +1505,6 @@ collision_mask = 5
 [node name="CollisionShape2D" parent="Player/InteractionDetector" index="0" unique_id=1826520272]
 visible = false
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1877514388]
-zoom = Vector2(4, 4)
-limit_left = 0
-limit_top = 0
-limit_right = 1026
-limit_bottom = 639
-position_smoothing_enabled = true
-
 [node name="GoSewer" parent="." unique_id=1224443294 instance=ExtResource("7_536tc")]
 position = Vector2(232, 296)
 scale = Vector2(0.635, 0.635)
@@ -1488,6 +1531,12 @@ shape = SubResource("CircleShape2D_2tr8x")
 position = Vector2(0.99998665, -60)
 rotation = 1.5687166
 
+[node name="DialogueStateContext" type="Node" parent="GoSewer/Manhole/WaypointMarker" unique_id=1003540636 node_paths=PackedStringArray("target")]
+script = ExtResource("16_imbm3")
+alias = "waypoint"
+target = NodePath("..")
+metadata/_custom_type_script = "uid://cd3222nx3y3k5"
+
 [node name="GoMittensTEST" parent="." unique_id=1996510112 instance=ExtResource("7_536tc")]
 position = Vector2(70, 469)
 scale = Vector2(0.40322497, 0.40322497)
@@ -1504,7 +1553,7 @@ shape = SubResource("RectangleShape2D_536tc")
 [node name="RightWall" type="StaticBody2D" parent="." unique_id=264328357]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=2100337144]
-position = Vector2(1032, 365)
+position = Vector2(1029, 363)
 shape = SubResource("RectangleShape2D_536tc")
 
 [node name="TopWall" type="StaticBody2D" parent="." unique_id=631830025]
@@ -1516,7 +1565,7 @@ shape = SubResource("RectangleShape2D_imbm3")
 [node name="BottomWall" type="StaticBody2D" parent="." unique_id=91896130]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall" unique_id=1684885803]
-position = Vector2(521, 658)
+position = Vector2(517, 713)
 shape = SubResource("RectangleShape2D_imbm3")
 
 [node name="TrashCanInteraction" type="Area2D" parent="." unique_id=1646778458]
@@ -1558,11 +1607,5 @@ shape = SubResource("RectangleShape2D_qjjsu")
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="BuildingInteraction" unique_id=658837893]
 position = Vector2(824.8125, 112)
 shape = SubResource("RectangleShape2D_qjjsu")
-
-[node name="DialogueStateContext" type="Node" parent="." unique_id=1003540636 node_paths=PackedStringArray("target")]
-script = ExtResource("16_imbm3")
-alias = "waypoint"
-target = NodePath("../GoSewer/Manhole/WaypointMarker")
-metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 
 [editable path="Player"]

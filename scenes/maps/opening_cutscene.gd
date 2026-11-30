@@ -31,6 +31,7 @@ func _ready() -> void:
 	# Do not play the cutscene if seen_variable is in the save_data and it is true.
 	if GameState.save_data.get(seen_variable):
 		print("2")
+		CutsceneManager.cam_follow_player(true)
 		return
 	
 	setup_cutscene()

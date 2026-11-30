@@ -1,8 +1,7 @@
 extends Camera2D
 
 @export var player: Player
-
-var following_player: bool = false
+@export var following_player: bool = false
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
