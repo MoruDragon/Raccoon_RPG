@@ -37,6 +37,7 @@ func _on_body_entered(body: Node2D) -> void:
 		can_trigger = false
 		AudioManager.play_sfx(manhole_sfx)
 		SceneManager.transition_to_map(target_scene_path, marker_tag)
+		print("transitioning")
 
 func _on_body_exited(body: Node2D) -> void:
 	if not body is Player:

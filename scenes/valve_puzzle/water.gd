@@ -7,7 +7,7 @@ func _ready() -> void:
 	ValvePuzzleManager.puzzle_solved.connect(_on_puzzle_solved)
 
 func _on_puzzle_solved() -> void:
-	visible = false
+	#visible = false
 	
 	if barrier_collision:
 		barrier_collision.set_deferred("disabled", true)

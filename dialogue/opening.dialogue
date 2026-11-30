@@ -94,6 +94,7 @@ $> play_cutscene_anim("Camera Normal")
 $> waypoint.visible = true
 $> debug("Setting seen_opening to true")
 $> GameState.save_data.seen_opening = true
+$> cam_follow_player(true)
 => END
 
 #~ test

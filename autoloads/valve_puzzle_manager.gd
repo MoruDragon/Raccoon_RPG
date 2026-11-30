@@ -52,3 +52,5 @@ func is_puzzle_solved() -> bool:
 func evaluate_puzzle() -> void:
 	if is_puzzle_solved():
 		puzzle_solved.emit()
+		CutsceneManager.set_dialogue_cue("pipe_trouble")
+		CutsceneManager.play_dialogue()

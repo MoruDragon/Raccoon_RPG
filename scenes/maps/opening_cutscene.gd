@@ -7,7 +7,7 @@ extends Node
 @export var seen_variable: StringName = "seen_opening"
 
 ## The dialogue resource that this scene uses.
-@export var dialogue_resource: DialogueResource = preload("uid://jwje6kjck28p"):
+@export var dialogue_resource: DialogueResource:
 	set(value):
 		dialogue_resource = value
 		notify_property_list_changed()
@@ -15,9 +15,9 @@ extends Node
 ## The cue that the cutscene dialogue starts from.
 @export var dialogue_cue: String = "start"
 
-@export var camera: Camera2D
-
+@onready var camera: Camera2D = $Camera2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+
 
 func _ready() -> void:
 	# If ran in the editor, check if save data flag is set correctly and return.
@@ -29,29 +29,18 @@ func _ready() -> void:
 	if GameState.save_data.get(seen_variable):
 		return
 	
-	# Play any starting animations
-	for anim in starting_animations:
-		animation_player.play(anim)
+	setup_cutscene()
 	
 	# Show the dialogue box from the start
-	DialogueManager.show_dialogue_balloon(dialogue_resource, dialogue_cue, [self])
+	CutsceneManager.play_dialogue()
 
 
-func pause_to_play_cutscene_anim(animation_name: String) -> void:
-	animation_player.play(animation_name)
-	await animation_player.animation_finished
-
-
-func play_cutscene_anim(animation_name: String) -> void:
-	animation_player.play(animation_name)
-
-
-func wait_for_cutscene_anim(animation_name: String) -> void:
-	if animation_player.is_playing() and animation_player.current_animation == animation_name:
-		await animation_player.animation_finished
-
-func cam_follow_player(is_following: bool):
-	camera.following_player = is_following
+# assigns the cutscene stuff for the scene
+func setup_cutscene() -> void:
+	CutsceneManager.current_camera = camera
+	CutsceneManager.current_animation_player = animation_player
+	CutsceneManager.set_dialogue_resource(dialogue_resource)
+	CutsceneManager.set_dialogue_cue(dialogue_cue)
 
 
 #region Property Validation

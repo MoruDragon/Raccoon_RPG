@@ -22,6 +22,7 @@ ValvePuzzleManager="*uid://mbilr2rkpjd3"
 SceneManager="*uid://bktvek3csjq0o"
 GameState="*uid://cqlrtxbwcrb1w"
 AudioManager="*uid://ckvpy8l1kio37"
+CutsceneManager="*uid://t85cvgjonb8l"
 
 [dialogue_manager]
 

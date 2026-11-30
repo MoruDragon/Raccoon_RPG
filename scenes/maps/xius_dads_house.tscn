@@ -9,6 +9,9 @@
 [ext_resource type="PackedScene" uid="uid://celqf8s3k4agb" path="res://scenes/npc/xius_dad.tscn" id="6_vy4ey"]
 [ext_resource type="Script" uid="uid://cd3222nx3y3k5" path="res://addons/dialogue_manager/nodes/context/dialogue_state_context.gd" id="8_3ei66"]
 [ext_resource type="PackedScene" uid="uid://d1wk285ajamh7" path="res://scenes/npc/xiu_npc.tscn" id="9_745t8"]
+[ext_resource type="Script" uid="uid://caqjgcihthqpk" path="res://scenes/maps/opening_cutscene.gd" id="10_27d6c"]
+[ext_resource type="Resource" uid="uid://bxsj1sncsh6v8" path="res://dialogue/xiudadscene.dialogue" id="11_qbae3"]
+[ext_resource type="Script" uid="uid://0vx30060845i" path="res://scenes/camera/camera_2d.gd" id="11_vpxn6"]
 [ext_resource type="Texture2D" uid="uid://bkyvurkksmnfs" path="res://assets/character_spritesheet.png" id="12_qbae3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uf3e1"]
@@ -587,6 +590,18 @@ tracks/3/keys = {
 "update": 1,
 "values": [&"walk"]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Camera2D:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(131, 319)]
+}
 
 [sub_resource type="Animation" id="Animation_485cf"]
 resource_name = "walk_in"
@@ -640,6 +655,18 @@ tracks/3/keys = {
 "update": 1,
 "values": [&"walk", &"idle"]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Camera2D:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 3.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(131, 319), Vector2(131, 93)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_cwvkc"]
 _data = {
@@ -675,24 +702,15 @@ y_sort_enabled = true
 position = Vector2(93, 403)
 collision_layer = 3
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1279535976]
-position = Vector2(-0.14286041, -35.857147)
-zoom = Vector2(5, 5)
-limit_left = 52
-limit_top = 1
-limit_right = 203
-limit_bottom = 350
-position_smoothing_enabled = true
-
-[node name="AnimatedSprite2D" parent="Player" index="2" unique_id=398866832]
+[node name="AnimatedSprite2D" parent="Player" index="1" unique_id=398866832]
 z_index = 1
 animation = &"walk"
 frame_progress = 0.0
 
-[node name="CollisionShape2D" parent="Player" index="3" unique_id=1929554871]
+[node name="CollisionShape2D" parent="Player" index="2" unique_id=1929554871]
 visible = false
 
-[node name="InteractionDetector" parent="Player" index="4" unique_id=1248960068]
+[node name="InteractionDetector" parent="Player" index="3" unique_id=1248960068]
 visible = false
 collision_layer = 5
 collision_mask = 5
@@ -704,11 +722,6 @@ visible = false
 visible = false
 z_index = 5
 position = Vector2(133, 296)
-
-[node name="SewerAmbience" type="AudioStreamPlayer" parent="." unique_id=511165923]
-stream = ExtResource("4_ilaqv")
-volume_db = -5.498
-autoplay = true
 
 [node name="XD_Marker" parent="." unique_id=1224443294 instance=ExtResource("6_5yy24")]
 position = Vector2(126, 350)
@@ -734,6 +747,9 @@ frame_progress = 0.0
 flip_h = true
 
 [node name="OpeningCutscene" type="Node" parent="." unique_id=1446535002]
+script = ExtResource("10_27d6c")
+dialogue_resource = ExtResource("11_qbae3")
+dialogue_cue = "xiudadstart"
 
 [node name="FurryRat" type="AnimatedSprite2D" parent="OpeningCutscene" unique_id=925170740]
 visible = false
@@ -753,10 +769,11 @@ flip_h = true
 [node name="AnimationPlayer" type="AnimationPlayer" parent="OpeningCutscene" unique_id=713091505]
 libraries/ = SubResource("AnimationLibrary_cwvkc")
 
-[node name="CutsceneCamera2D" type="Camera2D" parent="OpeningCutscene" unique_id=2112847935]
-visible = false
-position = Vector2(417, 230)
-zoom = Vector2(2, 2)
+[node name="Camera2D" type="Camera2D" parent="OpeningCutscene" unique_id=2112847935 node_paths=PackedStringArray("player")]
+position = Vector2(131, 319)
+zoom = Vector2(5, 5)
+script = ExtResource("11_vpxn6")
+player = NodePath("../../Player")
 
 [editable path="Player"]
 [editable path="Xiu"]

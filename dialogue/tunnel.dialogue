@@ -86,6 +86,8 @@ $> debug("Setting seen_tunnel to true")
 $> GameState.save_data.seen_tunnel = true
 # mina: commenting this out so its a wide view as player puzzle-solves + makes animation easier 
 # $> switch_to_player_camera()
+
+$> cam_follow_player(true)
 => END
 
 ~ pipe_trouble 
@@ -99,6 +101,7 @@ $> GameState.save_data.seen_tunnel = true
 
 #Solves Puzzle
 #surprised roro expression
+$> cam_follow_player(false)
 $> pause_to_play_cutscene_anim("water_gone")
 [#surprised] Roro: Oh my god I actually did it??
 Roro: WOW! Maybe I AM the best plumber in New York!
@@ -112,7 +115,7 @@ Xiu: Let’s continue on. My family will be so excited to meet a master plumber!
 $> play_cutscene_anim("xiu_leave")
 Roro: Yes!
 Roro: (YES!! I'M NO LONGER A LIAR OR A FRAUD. I HAVE CREDIBILITY!!)
-$> switch_to_player_camera()
+$> cam_follow_player(true)
 #Gameplay: They go to meet Xiu’s family. 
 => END
 
