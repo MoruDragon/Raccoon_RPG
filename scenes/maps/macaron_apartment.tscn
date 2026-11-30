@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://tnmdwpr85aes" path="res://assets/map_tile_spritesheet.png" id="3_0md7l"]
 [ext_resource type="PackedScene" uid="uid://6ydw7log00uf" path="res://scenes/npc/macaron.tscn" id="4_u1icn"]
 [ext_resource type="PackedScene" uid="uid://cndxq4rqsbjlh" path="res://scenes/spawn_marker/spawn_marker.tscn" id="5_v0txs"]
+[ext_resource type="PackedScene" uid="uid://dmyf764k145td" path="res://scenes/npc/pigeon_npc.tscn" id="6_5k5ty"]
 [ext_resource type="PackedScene" uid="uid://c4j313gclo7q5" path="res://scenes/player/player.tscn" id="6_m6170"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5k5ty"]
@@ -2182,9 +2183,15 @@ limit_right = 291
 limit_bottom = 237
 position_smoothing_enabled = true
 
+[node name="Guide Pigeon" parent="." unique_id=553446597 instance=ExtResource("6_5k5ty")]
+position = Vector2(18, 87)
+
 [node name="GoMacaronTEST" parent="." unique_id=1224443294 instance=ExtResource("5_v0txs")]
 position = Vector2(71.99994, 116.99999)
 scale = Vector2(0.40322497, 0.40322497)
 marker_tag = "macaron"
 target_scene_path = "uid://6j3wu1a1wl4v"
 manhole_sfx = SubResource("AudioStreamMP3_lcg7x")
+
+[node name="NPC" parent="." unique_id=1422270580 instance=ExtResource("6_5k5ty")]
+position = Vector2(-139, -70)

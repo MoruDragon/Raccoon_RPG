@@ -266,7 +266,7 @@ animations = [{
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2tr8x"]
 radius = 0.99999994
-height = 38.0
+height = 22.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2tr8x"]
 radius = 45.0
@@ -291,7 +291,6 @@ autoplay = "idle"
 frame_progress = 0.56782883
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1929554871]
-z_index = -1
 position = Vector2(0, -1)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_2tr8x")
@@ -302,4 +301,5 @@ collision_layer = 4
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionDetector" unique_id=1826520272]
+position = Vector2(0, 9)
 shape = SubResource("CircleShape2D_2tr8x")
