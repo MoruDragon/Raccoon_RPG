@@ -54,6 +54,7 @@ Xiu: Well, I'll show Roro the way out. We've been taking up a lot of her time.
 Xiu's Father: Ah, alright. Stay safe out there, sugarcube.
 Xiu: I will, father.
 # GAMEPLAY xiu leaves and player follows her back into the tunnel. 
-
+$> pause_to_play_cutscene_anim("walk_out")
 $> GameState.save_data.seen_xiu_dad = true
+$> cam_follow_player(true)
 => END

@@ -22,6 +22,7 @@ func set_dialogue_cue(cue: String):
 	current_dialogue_cue = cue
 
 func play_dialogue():
+	print(current_dialogue_resource)
 	DialogueManager.show_dialogue_balloon(current_dialogue_resource, current_dialogue_cue, [self])
 
 func pause_to_play_cutscene_anim(animation_name: String) -> void:

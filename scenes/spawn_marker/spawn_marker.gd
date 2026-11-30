@@ -8,7 +8,7 @@ extends Marker2D
 @onready var trigger_area: Area2D = $Area2D
 
 var is_player_inside: bool = false
-var can_trigger: bool = false
+@export var can_trigger: bool = false
 
 func _ready() -> void:
 	add_to_group("spawn_markers")
@@ -21,7 +21,7 @@ func _ready() -> void:
 	trigger_area.body_exited.connect(_on_body_exited)
 	
 	# Disarm trigger if the player spawns on this marker
-	if not marker_tag.is_empty() and SceneManager.target_marker_tag == marker_tag:
+	if SceneManager.target_marker_tag == marker_tag:
 		can_trigger = false
 		is_player_inside = true
 	else:
@@ -34,10 +34,10 @@ func _on_body_entered(body: Node2D) -> void:
 	is_player_inside = true
 	
 	if can_trigger:
+		
 		can_trigger = false
 		AudioManager.play_sfx(manhole_sfx)
 		SceneManager.transition_to_map(target_scene_path, marker_tag)
-		print("transitioning")
 
 func _on_body_exited(body: Node2D) -> void:
 	if not body is Player:

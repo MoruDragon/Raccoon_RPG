@@ -1,6 +1,6 @@
 extends Node
 
-var target_marker_tag: String = ""
+var target_marker_tag: String = "xd_house"
 
 func transition_to_map(target_scene_path: String, marker_tag: String) -> void:
 	if target_scene_path.is_empty():

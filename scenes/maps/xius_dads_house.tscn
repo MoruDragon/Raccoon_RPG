@@ -602,6 +602,18 @@ tracks/4/keys = {
 "update": 0,
 "values": [Vector2(131, 319)]
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../Xiu:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_485cf"]
 resource_name = "walk_in"
@@ -617,7 +629,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 3),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(93, 403), Vector2(113, 131)]
+"values": [Vector2(93, 379.06), Vector2(113, 131)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -641,7 +653,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(160, 393), Vector2(151, 117)]
+"values": [Vector2(160, 376.96), Vector2(151, 117)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -668,10 +680,64 @@ tracks/4/keys = {
 "values": [Vector2(131, 319), Vector2(131, 93)]
 }
 
+[sub_resource type="Animation" id="Animation_27d6c"]
+resource_name = "walk_out2"
+length = 2.2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Xiu:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5999999),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(151, 117), Vector2(151, 350)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(131, 93), Vector2(131, 319)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Xiu:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Xiu/AnimatedSprite2D:animation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"walk", &"idle"]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_cwvkc"]
 _data = {
 &"RESET": SubResource("Animation_rad1n"),
-&"walk_in": SubResource("Animation_485cf")
+&"walk_in": SubResource("Animation_485cf"),
+&"walk_out": SubResource("Animation_27d6c")
 }
 
 [node name="XiusDadsHouse" type="Node2D" unique_id=537667296]
@@ -718,11 +784,6 @@ collision_mask = 5
 [node name="CollisionShape2D" parent="Player/InteractionDetector" index="0" unique_id=1826520272]
 visible = false
 
-[node name="archived_Player" parent="." unique_id=81867903 instance=ExtResource("3_vy4ey")]
-visible = false
-z_index = 5
-position = Vector2(133, 296)
-
 [node name="XD_Marker" parent="." unique_id=1224443294 instance=ExtResource("6_5yy24")]
 position = Vector2(126, 350)
 marker_tag = "xd_house"
@@ -748,6 +809,7 @@ flip_h = true
 
 [node name="OpeningCutscene" type="Node" parent="." unique_id=1446535002]
 script = ExtResource("10_27d6c")
+seen_variable = &"seen_xiu_dad"
 dialogue_resource = ExtResource("11_qbae3")
 dialogue_cue = "xiudadstart"
 
