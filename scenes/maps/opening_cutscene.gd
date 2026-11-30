@@ -1,9 +1,6 @@
 @tool
 extends Node
 
-## Animations that should automatically play when the scene is loaded.
-@export var starting_animations: Array[String]
-
 ## Variable in save_data for whether this dialogue has played already.
 @export var seen_variable: StringName = "seen_opening"
 
@@ -31,7 +28,6 @@ func _ready() -> void:
 	# Do not play the cutscene if seen_variable is in the save_data and it is true.
 	if GameState.save_data.get(seen_variable):
 		print("2")
-		CutsceneManager.cam_follow_player(true)
 		return
 	
 	setup_cutscene()
@@ -49,17 +45,9 @@ func setup_cutscene() -> void:
 
 
 #region Property Validation
-## Gives the starting_animations and seen_variable property
-## dropdowns of valid options.
+## Gives the seen_variable property a dropdown of valid options.
 ## (nobody asked for this but I wanted to learn how to do it lol)
 func _validate_property(property: Dictionary) -> void:
-	if property.name == &"starting_animations":
-		property.hint = PROPERTY_HINT_TYPE_STRING
-		property.hint_string = "%d/%d:%s" % [
-			TYPE_STRING,
-			PROPERTY_HINT_ENUM,
-			",".join(animation_player.get_animation_list())
-		]
 	if property.name == &"seen_variable":
 		property.hint = PROPERTY_HINT_ENUM
 		property.hint_string = ",".join(Util.get_save_data_variables())
@@ -68,7 +56,4 @@ func _validate_property(property: Dictionary) -> void:
 func _assert_variables_are_valid() -> void:
 	assert(seen_variable in Util.get_save_data_variables(),
 		"'%s' is not a save data variable." % seen_variable)
-	for anim in starting_animations:
-		assert(anim in animation_player.get_animation_list(),
-		"'%s' is not an animation in the current animation player." % anim)
 #endregion

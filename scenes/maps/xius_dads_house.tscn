@@ -7,12 +7,210 @@
 [ext_resource type="AudioStream" uid="uid://g0ta64y8u3sy" path="res://audio/Campfire_Creeps.wav" id="4_ilaqv"]
 [ext_resource type="PackedScene" uid="uid://cndxq4rqsbjlh" path="res://scenes/spawn_marker/spawn_marker.tscn" id="6_5yy24"]
 [ext_resource type="PackedScene" uid="uid://celqf8s3k4agb" path="res://scenes/npc/xius_dad.tscn" id="6_vy4ey"]
-[ext_resource type="Script" uid="uid://cd3222nx3y3k5" path="res://addons/dialogue_manager/nodes/context/dialogue_state_context.gd" id="8_3ei66"]
 [ext_resource type="PackedScene" uid="uid://d1wk285ajamh7" path="res://scenes/npc/xiu_npc.tscn" id="9_745t8"]
 [ext_resource type="Script" uid="uid://caqjgcihthqpk" path="res://scenes/maps/opening_cutscene.gd" id="10_27d6c"]
 [ext_resource type="Resource" uid="uid://bxsj1sncsh6v8" path="res://dialogue/xiudadscene.dialogue" id="11_qbae3"]
 [ext_resource type="Script" uid="uid://0vx30060845i" path="res://scenes/camera/camera_2d.gd" id="11_vpxn6"]
-[ext_resource type="Texture2D" uid="uid://bkyvurkksmnfs" path="res://assets/character_spritesheet.png" id="12_qbae3"]
+
+[sub_resource type="Animation" id="Animation_rad1n"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Xiu:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(160, 393)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Player:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(93, 403)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Player/AnimatedSprite2D:animation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"walk"]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Xiu/AnimatedSprite2D:animation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"walk"]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Camera2D:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(131, 319)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../Xiu:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_485cf"]
+resource_name = "walk_in"
+length = 3.7
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Player:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(93, 379.06), Vector2(113, 131)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Player/AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"walk", &"idle"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Xiu:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(160, 376.96), Vector2(151, 117)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Xiu/AnimatedSprite2D:animation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"walk", &"idle"]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Camera2D:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 3.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(131, 319), Vector2(131, 93)]
+}
+
+[sub_resource type="Animation" id="Animation_27d6c"]
+resource_name = "walk_out2"
+length = 1.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Xiu:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(151, 117), Vector2(151, 350)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(131, 93), Vector2(131, 319)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Xiu:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Xiu/AnimatedSprite2D:animation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"walk", &"idle"]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cwvkc"]
+_data = {
+&"RESET": SubResource("Animation_rad1n"),
+&"walk_in": SubResource("Animation_485cf"),
+&"walk_out": SubResource("Animation_27d6c")
+}
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uf3e1"]
 texture = ExtResource("1_j11o2")
@@ -388,377 +586,50 @@ tile_size = Vector2i(4, 4)
 physics_layer_0/collision_layer = 1
 sources/3 = SubResource("TileSetAtlasSource_745t8")
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_3f035"]
-atlas = ExtResource("12_qbae3")
-region = Rect2(0, 320, 32, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2n4rw"]
-atlas = ExtResource("12_qbae3")
-region = Rect2(32, 320, 32, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_llvgi"]
-atlas = ExtResource("12_qbae3")
-region = Rect2(64, 320, 32, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_yoy6m"]
-atlas = ExtResource("12_qbae3")
-region = Rect2(96, 320, 32, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2ajgt"]
-atlas = ExtResource("12_qbae3")
-region = Rect2(128, 320, 32, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_n3ssx"]
-atlas = ExtResource("12_qbae3")
-region = Rect2(0, 344, 32, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f6pji"]
-atlas = ExtResource("12_qbae3")
-region = Rect2(32, 344, 32, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_x34it"]
-atlas = ExtResource("12_qbae3")
-region = Rect2(64, 344, 32, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_houre"]
-atlas = ExtResource("12_qbae3")
-region = Rect2(96, 344, 32, 16)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_5grrr"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3f035")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2n4rw")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_llvgi")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_yoy6m")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2ajgt")
-}],
-"loop": 1,
-"name": &"idle",
-"speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_n3ssx")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f6pji")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_x34it")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_houre")
-}],
-"loop": 1,
-"name": &"walk",
-"speed": 8.0
-}]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ekmyj"]
-atlas = ExtResource("12_qbae3")
-region = Rect2(0, 394, 32, 22)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8bp00"]
-atlas = ExtResource("12_qbae3")
-region = Rect2(32, 394, 32, 22)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_e82bx"]
-atlas = ExtResource("12_qbae3")
-region = Rect2(64, 394, 32, 22)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ifwqt"]
-atlas = ExtResource("12_qbae3")
-region = Rect2(96, 394, 32, 22)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jrlrc"]
-atlas = ExtResource("12_qbae3")
-region = Rect2(0, 421, 32, 27)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_v1hhk"]
-atlas = ExtResource("12_qbae3")
-region = Rect2(32, 421, 32, 27)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_556x0"]
-atlas = ExtResource("12_qbae3")
-region = Rect2(64, 421, 32, 27)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0nmb4"]
-atlas = ExtResource("12_qbae3")
-region = Rect2(96, 421, 32, 27)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_gx5es"]
-atlas = ExtResource("12_qbae3")
-region = Rect2(128, 421, 32, 27)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_3nqfg"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ekmyj")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8bp00")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_e82bx")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ifwqt")
-}],
-"loop": 1,
-"name": &"idle",
-"speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jrlrc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_v1hhk")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_556x0")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0nmb4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_gx5es")
-}],
-"loop": 1,
-"name": &"walk",
-"speed": 8.0
-}]
-
-[sub_resource type="Animation" id="Animation_rad1n"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../Xiu:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(160, 393)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../Player:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(93, 403)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("../Player/AnimatedSprite2D:animation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [&"walk"]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("../Xiu/AnimatedSprite2D:animation")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [&"walk"]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Camera2D:position")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(131, 319)]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("../Xiu:visible")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-
-[sub_resource type="Animation" id="Animation_485cf"]
-resource_name = "walk_in"
-length = 3.7
-step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../Player:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 3),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(93, 379.06), Vector2(113, 131)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../Player/AnimatedSprite2D:animation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 3),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [&"walk", &"idle"]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("../Xiu:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(160, 376.96), Vector2(151, 117)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("../Xiu/AnimatedSprite2D:animation")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [&"walk", &"idle"]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Camera2D:position")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0, 3.7),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(131, 319), Vector2(131, 93)]
-}
-
-[sub_resource type="Animation" id="Animation_27d6c"]
-resource_name = "walk_out2"
-length = 2.2
-step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../Xiu:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.5999999),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(151, 117), Vector2(151, 350)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Camera2D:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 1.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(131, 93), Vector2(131, 319)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("../Xiu:visible")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 2.1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("../Xiu/AnimatedSprite2D:animation")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 1.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [&"walk", &"idle"]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_cwvkc"]
-_data = {
-&"RESET": SubResource("Animation_rad1n"),
-&"walk_in": SubResource("Animation_485cf"),
-&"walk_out": SubResource("Animation_27d6c")
-}
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jw76h"]
+size = Vector2(128, 64)
 
 [node name="XiusDadsHouse" type="Node2D" unique_id=537667296]
 script = ExtResource("1_vy4ey")
 background_music = ExtResource("4_ilaqv")
 
-[node name="BelowLayer" type="TileMapLayer" parent="." unique_id=685883264]
+[node name="OpeningCutscene" type="Node" parent="." unique_id=1446535002]
+script = ExtResource("10_27d6c")
+seen_variable = &"seen_xiu_dad"
+dialogue_resource = ExtResource("11_qbae3")
+dialogue_cue = "xiudadstart"
+
+[node name="Camera2D" type="Camera2D" parent="OpeningCutscene" unique_id=2112847935 node_paths=PackedStringArray("player")]
+position = Vector2(131, 319)
+zoom = Vector2(5, 5)
+limit_left = 15
+limit_top = 0
+limit_right = 246
+limit_bottom = 384
+position_smoothing_enabled = true
+script = ExtResource("11_vpxn6")
+player = NodePath("../../Player")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="OpeningCutscene" unique_id=713091505]
+libraries/ = SubResource("AnimationLibrary_cwvkc")
+
+[node name="Layers" type="Node2D" parent="." unique_id=1175789583]
+
+[node name="BelowLayer" type="TileMapLayer" parent="Layers" unique_id=685883264]
 tile_set = SubResource("TileSet_imayl")
 
-[node name="WaterLayer" type="TileMapLayer" parent="." unique_id=245681647]
+[node name="WaterLayer" type="TileMapLayer" parent="Layers" unique_id=245681647]
 tile_set = SubResource("TileSet_r6dbc")
 
-[node name="PipesLayer" type="TileMapLayer" parent="." unique_id=257440360]
+[node name="PipesLayer" type="TileMapLayer" parent="Layers" unique_id=257440360]
 scale = Vector2(2, 2)
 tile_set = SubResource("TileSet_2tr8x")
 
-[node name="GroundLayer" type="TileMapLayer" parent="." unique_id=319776540]
+[node name="GroundLayer" type="TileMapLayer" parent="Layers" unique_id=319776540]
 tile_map_data = PackedByteArray("AAAAAAEAAAABAAQAAAAAAAIAAAABAAQAAAAAAAMAAAABAAQAAAABAAEAAAAAAAIAAAABAAIAAAAAAAIAAAABAAMAAAAAAAIAAAACAAEAAAAAAAIAAAACAAIAAAAAAAIAAAACAAMAAAAAAAIAAAADAAEAAAABAAQAADADAAIAAAABAAQAADADAAMAAAABAAQAADABAAAAAAAAAAMAAAACAAAAAAABAAMAAAADAAAAAAABAAQAADAAAAAAAAABAAQAAAAAAAQAAAABAAQAAAADAAQAAAABAAQAADAAAAUAAAABAAQAAAADAAUAAAABAAQAADABAAQAAAAAAAIAAAACAAQAAAAAAAIAAAACAAUAAAAAAAIAAAABAAUAAAAAAAIAAAA=")
 tile_set = SubResource("TileSet_qsuna")
 
-[node name="PropsLayer" type="TileMapLayer" parent="." unique_id=1094405149]
+[node name="PropsLayer" type="TileMapLayer" parent="Layers" unique_id=1094405149]
 tile_map_data = PackedByteArray("AAAGAAQAAwAqABUAAAATABAAAwA4AA0AABAWAA4AAwA4AA0AAAAoABUAAwBAAAgAABAqAA4AAwBAAAgAAAAuABAAAwBAAAQAAAAUABcAAwBAAAQAAAAgAA4AAwBAAAQAAAAtABsAAwBAAAQAAAASACEAAwBAAAQAAAAsACEAAwApAA0AAAAtABkAAwA4AA0AAAAgABwAAwBcAAgAAAAtADEAAwA4AA0AAAAWABMAAwAxAA4AAAAWACUAAwBAAAgAAAASACwAAwA4AA0AABASAC8AAwA4AA0AABAhABUAAwBNAAAAAAA=")
 tile_set = SubResource("TileSet_vpxn6")
 
@@ -789,14 +660,13 @@ position = Vector2(126, 350)
 marker_tag = "xd_house"
 target_scene_path = "uid://dhaq3jbb42vhe"
 
+[node name="CollisionShape2D" parent="XD_Marker/Area2D" parent_id_path=PackedInt32Array(1224443294, 1756906509) index="0" unique_id=326862558]
+position = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_jw76h")
+
 [node name="NPC" parent="." unique_id=1401522541 instance=ExtResource("6_vy4ey")]
 z_index = 4
 position = Vector2(133, 82)
-
-[node name="DialogueStateContext" type="Node" parent="." unique_id=1051058854]
-script = ExtResource("8_3ei66")
-alias = "waypoint"
-metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 
 [node name="Xiu" parent="." unique_id=513277915 instance=ExtResource("9_745t8")]
 z_index = 1
@@ -807,35 +677,6 @@ animation = &"walk"
 frame_progress = 0.0
 flip_h = true
 
-[node name="OpeningCutscene" type="Node" parent="." unique_id=1446535002]
-script = ExtResource("10_27d6c")
-seen_variable = &"seen_xiu_dad"
-dialogue_resource = ExtResource("11_qbae3")
-dialogue_cue = "xiudadstart"
-
-[node name="FurryRat" type="AnimatedSprite2D" parent="OpeningCutscene" unique_id=925170740]
-visible = false
-position = Vector2(631, 184)
-sprite_frames = SubResource("SpriteFrames_5grrr")
-animation = &"idle"
-autoplay = "idle"
-
-[node name="FeatheredRuffian" type="AnimatedSprite2D" parent="OpeningCutscene" unique_id=1951328626]
-visible = false
-position = Vector2(663, 184)
-sprite_frames = SubResource("SpriteFrames_3nqfg")
-animation = &"idle"
-autoplay = "idle"
-flip_h = true
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="OpeningCutscene" unique_id=713091505]
-libraries/ = SubResource("AnimationLibrary_cwvkc")
-
-[node name="Camera2D" type="Camera2D" parent="OpeningCutscene" unique_id=2112847935 node_paths=PackedStringArray("player")]
-position = Vector2(131, 319)
-zoom = Vector2(5, 5)
-script = ExtResource("11_vpxn6")
-player = NodePath("../../Player")
-
 [editable path="Player"]
+[editable path="XD_Marker"]
 [editable path="Xiu"]

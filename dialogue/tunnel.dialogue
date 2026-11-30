@@ -1,5 +1,7 @@
 ~ tunnelstart
 $> waypoint.visible = false
+$> play_cutscene_anim("roro_stalk")
+$> cam_follow_player(false)
 You and Xiu finally reach the entrance of the tunnel system... without Xiu knowing of your presence, all thanks to your stealthy raccoon prowess.
 Xiu pushes open the tunnel door and hops inside. You squeeze yourself into the entrance as quickly as possible so you don’t lose sight of the rat princess!
 #neutral xiu expression 
@@ -15,6 +17,7 @@ Xiu: Of course you are! I just have really good hearing! But if it was anyone el
 [#hide_name] Roro: You feel your heart still at the kindness of her words. You've never felt so heard and acknowledged before!
 Roro: This only makes me [i]more[/i] determined to help you!
 Xiu: Oh? How are you going to do that, friend?
+$> play_cutscene_anim("roro_move_closer")
 You take her paws into your paws and fall to your back paws.
 Roro: I know… about something… I shouldn’t.
 #nervous xiu expression
@@ -116,6 +119,7 @@ $> play_cutscene_anim("xiu_leave")
 Roro: Yes!
 Roro: (YES!! I'M NO LONGER A LIAR OR A FRAUD. I HAVE CREDIBILITY!!)
 $> cam_follow_player(true)
+$> waypoint.visible = true
 #Gameplay: They go to meet Xiu’s family. 
 => END
 
