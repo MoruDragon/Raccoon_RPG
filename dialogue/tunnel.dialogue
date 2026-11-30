@@ -1,5 +1,5 @@
 ~ tunnelstart
-$> waypoint.visible = true
+$> waypoint.visible = false
 You and Xiu finally reach the entrance of the tunnel system... without Xiu knowing of your presence, all thanks to your stealthy raccoon prowess.
 Xiu pushes open the tunnel door and hops inside. You squeeze yourself into the entrance as quickly as possible so you don’t lose sight of the rat princess!
 #neutral xiu expression 

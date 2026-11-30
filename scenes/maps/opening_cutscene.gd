@@ -1,3 +1,4 @@
+@tool
 extends Node
 
 ## Animations that should automatically play when the scene is loaded.

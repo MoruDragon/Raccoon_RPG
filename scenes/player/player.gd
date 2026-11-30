@@ -36,11 +36,10 @@ func _exit_tree() -> void:
 	GameState.player = null
 
 func _physics_process(_delta: float) -> void:
-	# Halt all kinematic processing and force the idle pose when dialogue is active.
+	# Halt all kinematic processing when dialogue is active.
 	if is_talking:
 		velocity = Vector2.ZERO
 		move_and_slide()
-		#sprite.play("idle")
 		return
 
 	# Input.get_vector reads 4 directional inputs, applies deadzones, and normalizes
@@ -121,4 +120,3 @@ func play_exclamation() -> void:
 	exclamation.play()
 	await exclamation.animation_finished
 	exclamation.visible = false
-	 
