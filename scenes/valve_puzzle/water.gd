@@ -4,10 +4,10 @@ extends AnimatedSprite2D
 
 func _ready() -> void:
 	play()
-	ValvePuzzleManager.puzzle_state_updated.connect(_on_puzzle_state_updated)
+	ValvePuzzleManager.puzzle_solved.connect(_on_puzzle_solved)
 
-func _on_puzzle_state_updated(is_drained: bool) -> void:
-	visible = not is_drained
+func _on_puzzle_solved() -> void:
+	visible = false
 	
 	if barrier_collision:
-		barrier_collision.set_deferred("disabled", is_drained)
+		barrier_collision.set_deferred("disabled", true)

@@ -15,8 +15,7 @@ extends Node
 ## The cue that the cutscene dialogue starts from.
 @export var dialogue_cue: String = "start"
 
-@onready var cutscene_camera: Camera2D = $CutsceneCamera2D
-@export var player_camera: Camera2D
+@export var camera: Camera2D
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
@@ -51,19 +50,8 @@ func wait_for_cutscene_anim(animation_name: String) -> void:
 	if animation_player.is_playing() and animation_player.current_animation == animation_name:
 		await animation_player.animation_finished
 
-
-func switch_to_player_camera() -> void:
-	var original_zoom := player_camera.zoom
-	player_camera.global_position = cutscene_camera.global_position
-	player_camera.zoom = cutscene_camera.zoom
-	player_camera.make_current()
-	var tween = create_tween().set_parallel()
-	tween.tween_property(player_camera, "position", Vector2.ZERO, 0.5)
-	tween.tween_property(player_camera, "zoom", original_zoom, 0.5)
-
-
-func switch_to_cutscene_camera() -> void:
-	cutscene_camera.make_current()
+func cam_follow_player(is_following: bool):
+	camera.following_player = is_following
 
 
 #region Property Validation

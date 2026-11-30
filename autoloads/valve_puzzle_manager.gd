@@ -1,6 +1,6 @@
 extends Node
 
-signal puzzle_state_updated(is_drained: bool)
+signal puzzle_solved
 
 var valve_states: Dictionary = {
 	"V1": false,
@@ -18,6 +18,7 @@ const ADJACENCY: Dictionary = {
 	"Drain": [],
 	"Leak": []
 }
+
 
 func toggle_valve(valve_id: String) -> bool:
 	if valve_states.has(valve_id):
@@ -49,4 +50,5 @@ func is_puzzle_solved() -> bool:
 	return drain_reached and not leak_reached
 
 func evaluate_puzzle() -> void:
-	puzzle_state_updated.emit(is_puzzle_solved())
+	if is_puzzle_solved():
+		puzzle_solved.emit()
