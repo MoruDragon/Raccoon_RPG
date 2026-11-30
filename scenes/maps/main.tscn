@@ -1459,13 +1459,12 @@ tile_map_data = PackedByteArray("AAAHAAgAAwAMAAAAAAAOAAgAAwAKAAAAAAAEAAMAAAAAAAA
 tile_set = SubResource("TileSet_t1uei")
 
 [node name="Player" parent="." unique_id=2114017779 instance=ExtResource("8_imbm3")]
-z_index = 1
 y_sort_enabled = true
 position = Vector2(716, 159)
 collision_layer = 3
 
 [node name="AnimatedSprite2D" parent="Player" index="1" unique_id=398866832]
-z_index = 1
+y_sort_enabled = true
 animation = &"idle"
 frame_progress = 0.0
 
