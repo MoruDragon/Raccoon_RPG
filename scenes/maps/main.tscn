@@ -1556,7 +1556,7 @@ target = NodePath("..")
 metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 
 [node name="GoMittensTEST" parent="." unique_id=1996510112 instance=ExtResource("7_536tc")]
-position = Vector2(70, 469)
+position = Vector2(789.99994, 155.00003)
 scale = Vector2(0.40322497, 0.40322497)
 marker_tag = "mittens"
 target_scene_path = "uid://vq6wj6tnogn0"

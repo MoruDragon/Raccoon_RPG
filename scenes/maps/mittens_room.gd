@@ -6,8 +6,7 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	mittens.scale_collision(4)
-	mittens.collision_offset(0,-29)
+	mittens.scale_collision(1.5)
 	xiu.flip_h(true)
 	npc_pigeon.flip_h(true)
 	xius_dad.flip_h(true)

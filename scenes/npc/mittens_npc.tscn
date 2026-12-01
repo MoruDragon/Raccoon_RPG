@@ -380,21 +380,22 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2tr8x"]
-radius = 7.0
-height = 28.0
+radius = 2.0
+height = 20.0
 
 [node name="NPC" type="StaticBody2D" unique_id=1401522541]
 collision_mask = 0
 script = ExtResource("1_v0bdd")
 
-[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=224542822]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=224542822]
 texture_filter = 1
 position = Vector2(2, -33)
 sprite_frames = SubResource("SpriteFrames_d12m8")
-animation = &"pigeon_slam"
+animation = &"turn_big"
 autoplay = "pigeon_slam"
 flip_h = true
 
 [node name="PhysicsCollision" type="CollisionShape2D" parent="." unique_id=726418333]
+position = Vector2(0, 5)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_2tr8x")

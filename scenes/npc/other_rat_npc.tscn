@@ -80,20 +80,20 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2tr8x"]
-radius = 7.0
-height = 28.0
+radius = 1.0
+height = 16.0
 
 [node name="NPC" type="StaticBody2D" unique_id=1401522541]
 collision_mask = 0
 script = ExtResource("1_hg2uf")
 
-[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=224542822]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=224542822]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_xv31l")
 animation = &"idle"
 autoplay = "idle"
 
 [node name="PhysicsCollision" type="CollisionShape2D" parent="." unique_id=726418333]
-position = Vector2(1, 0)
+position = Vector2(2, 6)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_2tr8x")
