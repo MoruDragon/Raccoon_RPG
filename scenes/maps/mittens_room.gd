@@ -6,9 +6,9 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	xiu.flip_h(true)
-	npc_pigeon.flip_h(true)
-	xius_dad.flip_h(true)
+	xiu.flip_h()
+	npc_pigeon.flip_h()
+	xius_dad.flip_h()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

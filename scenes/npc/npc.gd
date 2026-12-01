@@ -9,8 +9,8 @@ extends StaticBody2D
 # The starting title marker inside the .dialogue file (matches the '~ start' label).
 @export var dialogue_cue: String = "start"
 
-func flip_h(flip_dir: bool) -> void:
-	sprite_2d.flip_h = flip_dir
+func flip_h() -> void:
+	sprite_2d.flip_h = !sprite_2d.flip_h
 
 #func scale_collision(scale_x: float, scale_y: float) -> void:
 	#(physics_collision.scale).x = scale.x
