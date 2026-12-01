@@ -12,9 +12,9 @@ extends StaticBody2D
 func flip_h(flip_dir: bool) -> void:
 	sprite_2d.flip_h = flip_dir
 
-func scale_collision(new_scale: float) -> void:
-	var scale_vector := Vector2(new_scale, new_scale)
-	physics_collision.scale = scale_vector
+#func scale_collision(scale_x: float, scale_y: float) -> void:
+	#(physics_collision.scale).x = scale.x
+	#(physics_collision.scale).y = scale.y
 	
 func collision_offset(x: int, y: int) -> void:
 	physics_collision.position = Vector2(x,y)

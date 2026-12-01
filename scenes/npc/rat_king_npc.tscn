@@ -45,7 +45,7 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fbgy5"]
-radius = 2.0
+radius = 7.0
 height = 34.0
 
 [node name="NPC" type="StaticBody2D" unique_id=1401522541]

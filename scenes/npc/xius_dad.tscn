@@ -94,8 +94,8 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2tr8x"]
-radius = 1.0
-height = 22.0
+radius = 6.0
+height = 26.0
 
 [node name="NPC" type="StaticBody2D" unique_id=1401522541]
 collision_mask = 0
@@ -109,6 +109,6 @@ autoplay = "idle"
 frame_progress = 0.34906816
 
 [node name="PhysicsCollision" type="CollisionShape2D" parent="." unique_id=726418333]
-position = Vector2(0, 14)
+position = Vector2(1, 13)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_2tr8x")
