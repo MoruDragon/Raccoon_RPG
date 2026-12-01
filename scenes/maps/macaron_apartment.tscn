@@ -1272,11 +1272,11 @@ texture_region_size = Vector2i(64, 64)
 28:7/0 = 0
 0:8/0 = 0
 1:8/0 = 0
-1:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, -21.036816, -32, -20.490406)
+1:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, -12, -32, -12)
 2:8/0 = 0
-2:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 32, -32, -32, 32, -32, 32, -23.768871, -22.129635, -23.768871, -21.036812, 32)
+2:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 32, -32, -32, 32, -32, 32, -12, -16, -12, -16, 32)
 3:8/0 = 0
-3:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(18.304764, -32, 17.211937, -19.397583, 32, -20.490406, 32, -32)
+3:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, -32, 16, -8, 32, -8, 32, -32)
 4:8/0 = 0
 5:8/0 = 0
 6:8/0 = 0
@@ -1303,13 +1303,13 @@ texture_region_size = Vector2i(64, 64)
 27:8/0 = 0
 28:8/0 = 0
 0:9/0 = 0
-0:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, -32, 24.315277, 32, 25.408096, 32, 18.851166, -19.943993, 19.397575, -18.30476, -32)
+0:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, -32, 32, 32, 32, 32, 16, -16, 16, -16, -32)
 1:9/0 = 0
-1:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 19.943985, 32, 20.490402, 32, 32, -32, 32)
+1:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 16, 32, 16, 32, 32, -32, 32)
 2:9/0 = 0
-2:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -13.387066, -32, -32, -32, 25.954506, -32, 32, -20.490402, 32, -18.85117, -32, -32, -32)
+2:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -13.387066, -32, -32, -32, 25.954506, -32, 32, -16, 32, -16, -32, -32, -32)
 3:9/0 = 0
-3:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 17.211937, -20.490402, 18.304756, -18.85117, 32, -32, 32, -32, 18.851166)
+3:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 16, -16, 16, -16, 32, -32, 32, -32, 18.851166)
 4:9/0 = 0
 5:9/0 = 0
 6:9/0 = 0
@@ -2040,6 +2040,7 @@ texture = ExtResource("1_q86m3")
 0:0/size_in_atlas = Vector2i(5, 5)
 0:0/0 = 0
 5:3/0 = 0
+5:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 6, 8, 6, 8, 8, -8, 8)
 6:0/size_in_atlas = Vector2i(4, 4)
 6:0/0 = 0
 13:0/size_in_atlas = Vector2i(3, 3)
@@ -2063,6 +2064,7 @@ texture = ExtResource("1_q86m3")
 
 [sub_resource type="TileSet" id="TileSet_u1icn"]
 tile_size = Vector2i(8, 8)
+physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_0md7l")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q86m3"]
@@ -2079,7 +2081,8 @@ texture = ExtResource("1_q86m3")
 13:5/0 = 0
 4:5/size_in_atlas = Vector2i(3, 4)
 4:5/0 = 0
-4:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-1.828085, 10.881453, 3.220909, 11.403763, 2.524496, 18.890203, 2.1762905, 19.586615, -1.6539822, 19.586615)
+4:5/0/y_sort_origin = 15
+4:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-2, 15, 3, 15, 3, 19, 3, 22, -2, 22)
 0:8/size_in_atlas = Vector2i(4, 2)
 0:8/0 = 0
 0:10/size_in_atlas = Vector2i(4, 2)
@@ -2092,8 +2095,8 @@ texture = ExtResource("1_q86m3")
 10:0/0 = 0
 6:0/size_in_atlas = Vector2i(4, 4)
 6:0/0 = 0
-6:0/0/y_sort_origin = -5
-6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-23.590988, -18.716099, 16.104551, -19.586617, 15.930445, -9.488628, -24.287403, -9.4886265)
+6:0/0/y_sort_origin = -2
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-25, -8, 18, -8, 18, 17, -26, 17)
 
 [sub_resource type="TileSet" id="TileSet_5k5ty"]
 physics_layer_0/collision_layer = 1
@@ -2139,7 +2142,7 @@ tile_set = SubResource("TileSet_0md7l")
 
 [node name="Props Layer Behind" type="TileMapLayer" parent="." unique_id=296787280]
 position = Vector2(0, 100)
-tile_map_data = PackedByteArray("AADs/wsAAAAAAAoAAADw/wsAAAAAAAoAAAD0/wsAAAAAAAoAAAD3/wsAAAAAAAoAAAD7/wsAAAAAAAoAAAD//wsAAAAAAAoAAAADAAsAAAAAAAoAAAAHAAsAAAAAAAoAAAALAAsAAAAAAAoAAAAMAAsAAAAAAAoAAAAQAAsAAAAAAAoAAAAUAAsAAAAAAAoAAAAYAAsAAAAAAAoAAADr/wEAAAAAAAgAAADs/wEAAAAAAAgAAADt/wEAAAAAAAgAAADu/wEAAAAAAAgAAADv/wEAAAAAAAgAAADw/wEAAAAAAAgAAADx/wEAAAAAAAgAAADy/wEAAAAAAAgAAADz/wEAAAAAAAgAAAD0/wEAAAAAAAgAAAD1/wEAAAAAAAgAAAD2/wEAAAAAAAgAAAD3/wEAAAAAAAgAAAD4/wEAAAAAAAgAAAD5/wEAAAAAAAgAAAD9/wEAAAAAAAgAAAABAAEAAAAAAAgAAAAEAAEAAAAAAAgAAAAIAAEAAAAAAAgAAAAMAAEAAAAAAAgAAAAQAAEAAAAAAAgAAAAUAAEAAAAAAAgAAAAYAAEAAAAAAAgAAAAbAAEAAAAAAAgAAAA=")
+tile_map_data = PackedByteArray("AADs/wsAAAAAAAoAAADw/wsAAAAAAAoAAAD0/wsAAAAAAAoAAAD3/wsAAAAAAAoAAAD7/wsAAAAAAAoAAAD//wsAAAAAAAoAAAADAAsAAAAAAAoAAAAHAAsAAAAAAAoAAAALAAsAAAAAAAoAAAAMAAsAAAAAAAoAAAAQAAsAAAAAAAoAAAAUAAsAAAAAAAoAAAAYAAsAAAAAAAoAAADr/wEAAAAAAAgAAADs/wEAAAAAAAgAAADt/wEAAAAAAAgAAADu/wEAAAAAAAgAAADv/wEAAAAAAAgAAADw/wEAAAAAAAgAAADx/wEAAAAAAAgAAADy/wEAAAAAAAgAAADz/wEAAAAAAAgAAAD0/wEAAAAAAAgAAAD1/wEAAAAAAAgAAAD2/wEAAAAAAAgAAAD3/wEAAAAAAAgAAAD4/wEAAAAAAAgAAAD5/wEAAAAAAAgAAAD9/wEAAAAAAAgAAAABAAEAAAAAAAgAAAAEAAEAAAAAAAgAAAAIAAEAAAAAAAgAAAAMAAEAAAAAAAgAAAAQAAEAAAAAAAgAAAAUAAEAAAAAAAgAAAAYAAEAAAAAAAgAAAA=")
 tile_set = SubResource("TileSet_7xrd3")
 
 [node name="Rooftop layer" type="TileMapLayer" parent="." unique_id=558141368]
