@@ -2,7 +2,7 @@
 #[SCENE: SIDEWALK]
 
 # After floating down from PigeonLands, you land onto the sidewalk ready to go save Macaron!
-
+$> play_cutscene_anim("roro_fly_down")
 #nervous roro expression
 
 Roro: Oh gosh, okay, okay, I got this! I just need to go save Macaron from Mittens!
