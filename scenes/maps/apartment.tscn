@@ -6,7 +6,10 @@
 [ext_resource type="Texture2D" uid="uid://bhprdgsvwvkta" path="res://assets/pigeon_props_spritesheet.png" id="3_4iv3c"]
 [ext_resource type="PackedScene" uid="uid://cndxq4rqsbjlh" path="res://scenes/spawn_marker/spawn_marker.tscn" id="4_ayb7f"]
 [ext_resource type="PackedScene" uid="uid://c4j313gclo7q5" path="res://scenes/player/player.tscn" id="5_o1l1h"]
+[ext_resource type="PackedScene" uid="uid://jg1lcya5cgl8" path="res://scenes/npc/pigeon_r2.tscn" id="7_dutlp"]
 [ext_resource type="PackedScene" uid="uid://dmyf764k145td" path="res://scenes/npc/pigeon_npc.tscn" id="7_lcctq"]
+[ext_resource type="PackedScene" uid="uid://dwogrin0v6kld" path="res://scenes/npc/pigeon_r1.tscn" id="9_ldthj"]
+[ext_resource type="PackedScene" uid="uid://kpdqd1vgjsy2" path="res://scenes/npc/pigeon_r3.tscn" id="10_dhsr6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dya85"]
 texture = ExtResource("3_4iv3c")
@@ -1251,8 +1254,8 @@ position_smoothing_enabled = true
 y_sort_enabled = true
 position = Vector2(130, 102)
 
-[node name="P1" parent="Birds" unique_id=1401522541 instance=ExtResource("7_lcctq")]
-position = Vector2(-32, -106)
+[node name="P1" parent="Birds" unique_id=1401522541 instance=ExtResource("7_dutlp")]
+position = Vector2(-37, -109)
 
 [node name="P2" parent="Birds" unique_id=1567163220 instance=ExtResource("7_lcctq")]
 position = Vector2(-75, -104)
@@ -1260,17 +1263,17 @@ position = Vector2(-75, -104)
 [node name="P3" parent="Birds" unique_id=686870253 instance=ExtResource("7_lcctq")]
 position = Vector2(133, -71)
 
-[node name="P4" parent="Birds" unique_id=1115166256 instance=ExtResource("7_lcctq")]
-position = Vector2(195, 73)
-
-[node name="P5" parent="Birds" unique_id=1762444608 instance=ExtResource("7_lcctq")]
-position = Vector2(48, 139)
+[node name="P5" parent="Birds" unique_id=2023926184 instance=ExtResource("9_ldthj")]
+position = Vector2(50, 133)
 
 [node name="P6" parent="Birds" unique_id=1416016892 instance=ExtResource("7_lcctq")]
 position = Vector2(26, 116)
 
-[node name="P7" parent="Birds" unique_id=401191878 instance=ExtResource("7_lcctq")]
-position = Vector2(69, 119)
+[node name="P7" parent="Birds" unique_id=2099224048 instance=ExtResource("10_dhsr6")]
+position = Vector2(65, 112)
+
+[node name="Guide Bird" parent="Birds" unique_id=1643543716 instance=ExtResource("7_dutlp")]
+position = Vector2(192, 47)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=882430575]
 libraries/ = SubResource("AnimationLibrary_dya85")
