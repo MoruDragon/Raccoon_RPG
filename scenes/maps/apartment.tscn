@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://tnmdwpr85aes" path="res://assets/map_tile_spritesheet.png" id="2_4iv3c"]
 [ext_resource type="PackedScene" uid="uid://dwq5xacjiw4tn" path="res://scenes/cutscenes/opening_cutscene.tscn" id="2_dhsr6"]
 [ext_resource type="Texture2D" uid="uid://bhprdgsvwvkta" path="res://assets/pigeon_props_spritesheet.png" id="3_4iv3c"]
-[ext_resource type="AnimationLibrary" uid="uid://bbpous554nvad" path="res://animation_libraries/apartment.res" id="3_cjt8e"]
+[ext_resource type="AnimationLibrary" uid="uid://chja78ski7thv" path="res://animation_libraries/apartment.tres" id="3_dhsr6"]
 [ext_resource type="PackedScene" uid="uid://cndxq4rqsbjlh" path="res://scenes/spawn_marker/spawn_marker.tscn" id="4_ayb7f"]
 [ext_resource type="PackedScene" uid="uid://c4j313gclo7q5" path="res://scenes/player/player.tscn" id="5_o1l1h"]
 [ext_resource type="PackedScene" uid="uid://jg1lcya5cgl8" path="res://scenes/npc/pigeon_r2.tscn" id="7_dutlp"]
@@ -1133,7 +1133,7 @@ limit_right = 375
 limit_bottom = 386
 
 [node name="AnimationPlayer" parent="OpeningCutscene" index="1" unique_id=444823130]
-libraries/ = ExtResource("3_cjt8e")
+libraries/ = ExtResource("3_dhsr6")
 
 [node name="Props Layer Behind" type="TileMapLayer" parent="." unique_id=1380305977]
 z_index = -2

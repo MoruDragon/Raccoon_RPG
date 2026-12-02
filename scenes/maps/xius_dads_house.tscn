@@ -5,8 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://d1mws0wy2xixh" path="res://assets/props_spritesheet.png" id="2_5yy24"]
 [ext_resource type="PackedScene" uid="uid://dwq5xacjiw4tn" path="res://scenes/cutscenes/opening_cutscene.tscn" id="3_745t8"]
 [ext_resource type="PackedScene" uid="uid://c4j313gclo7q5" path="res://scenes/player/player.tscn" id="3_vy4ey"]
-[ext_resource type="AnimationLibrary" uid="uid://bl4fkaj6tnu8q" path="res://animation_libraries/xiu_dad.res" id="4_745t8"]
 [ext_resource type="AudioStream" uid="uid://g0ta64y8u3sy" path="res://audio/Campfire_Creeps.wav" id="4_ilaqv"]
+[ext_resource type="AnimationLibrary" uid="uid://c4l2hbc3sbiif" path="res://animation_libraries/xiu_dad.tres" id="5_vpxn6"]
 [ext_resource type="PackedScene" uid="uid://cndxq4rqsbjlh" path="res://scenes/spawn_marker/spawn_marker.tscn" id="6_5yy24"]
 [ext_resource type="PackedScene" uid="uid://celqf8s3k4agb" path="res://scenes/npc/xius_dad.tscn" id="6_vy4ey"]
 [ext_resource type="PackedScene" uid="uid://d1wk285ajamh7" path="res://scenes/npc/xiu_npc.tscn" id="9_745t8"]
@@ -409,7 +409,7 @@ limit_right = 203
 limit_bottom = 384
 
 [node name="AnimationPlayer" parent="OpeningCutscene" index="1" unique_id=444823130]
-libraries/ = ExtResource("4_745t8")
+libraries/ = ExtResource("5_vpxn6")
 
 [node name="Layers" type="Node2D" parent="." unique_id=1175789583]
 y_sort_enabled = true

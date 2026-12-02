@@ -4,7 +4,7 @@
 [ext_resource type="AudioStream" uid="uid://g0ta64y8u3sy" path="res://audio/Campfire_Creeps.wav" id="2_4m5pp"]
 [ext_resource type="PackedScene" uid="uid://dwq5xacjiw4tn" path="res://scenes/cutscenes/opening_cutscene.tscn" id="3_wwlnq"]
 [ext_resource type="Resource" uid="uid://bsvosn280oweb" path="res://dialogue/tunnel.dialogue" id="4_n24cn"]
-[ext_resource type="AnimationLibrary" uid="uid://be274gowdeaf4" path="res://animation_libraries/tunnel2.res" id="5_n24cn"]
+[ext_resource type="AnimationLibrary" uid="uid://itn0ag2lykko" path="res://animation_libraries/tunnel2.tres" id="5_n24cn"]
 [ext_resource type="Texture2D" uid="uid://tnmdwpr85aes" path="res://assets/map_tile_spritesheet.png" id="6_o0bgn"]
 [ext_resource type="PackedScene" uid="uid://bs0qs43w3s2q5" path="res://scenes/valve_puzzle/water.tscn" id="7_wwlnq"]
 [ext_resource type="Texture2D" uid="uid://d1mws0wy2xixh" path="res://assets/props_spritesheet.png" id="8_yx4wg"]

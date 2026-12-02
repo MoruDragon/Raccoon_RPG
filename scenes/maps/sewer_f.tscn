@@ -6,8 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://d1mws0wy2xixh" path="res://assets/props_spritesheet.png" id="2_xy6br"]
 [ext_resource type="PackedScene" uid="uid://dwq5xacjiw4tn" path="res://scenes/cutscenes/opening_cutscene.tscn" id="3_g1ybv"]
 [ext_resource type="PackedScene" uid="uid://cndxq4rqsbjlh" path="res://scenes/spawn_marker/spawn_marker.tscn" id="3_imayl"]
-[ext_resource type="AnimationLibrary" uid="uid://dn2g73doyhsul" path="res://animation_libraries/tunnel.res" id="4_xrnme"]
 [ext_resource type="PackedScene" uid="uid://d1wk285ajamh7" path="res://scenes/npc/xiu_npc.tscn" id="5_r6dbc"]
+[ext_resource type="AnimationLibrary" uid="uid://bs57oym3rcn72" path="res://animation_libraries/tunnel.tres" id="5_xrnme"]
 [ext_resource type="AudioStream" uid="uid://cg0e3uuw72wsi" path="res://audio/SFX/Sewer Manhole.mp3" id="6_65i8f"]
 [ext_resource type="AudioStream" uid="uid://g0ta64y8u3sy" path="res://audio/Campfire_Creeps.wav" id="6_xy6br"]
 [ext_resource type="PackedScene" uid="uid://cds81j2cfcfsm" path="res://scenes/valve_puzzle/valve.tscn" id="7_qsuna"]
@@ -484,7 +484,7 @@ dialogue_resource = ExtResource("15_onaxd")
 dialogue_cue = "tunnelstart"
 
 [node name="AnimationPlayer" parent="OpeningCutscene" index="1" unique_id=444823130]
-libraries/ = ExtResource("4_xrnme")
+libraries/ = ExtResource("5_xrnme")
 
 [node name="Layers" type="Node2D" parent="." unique_id=1897105913]
 

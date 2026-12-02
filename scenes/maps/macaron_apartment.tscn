@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://b5p3imfuy1hil" path="res://assets/building_sprites.png" id="2_5k5ty"]
 [ext_resource type="PackedScene" uid="uid://dwq5xacjiw4tn" path="res://scenes/cutscenes/opening_cutscene.tscn" id="2_u1icn"]
 [ext_resource type="Texture2D" uid="uid://tnmdwpr85aes" path="res://assets/map_tile_spritesheet.png" id="3_0md7l"]
-[ext_resource type="AnimationLibrary" uid="uid://cm448stvn4f3a" path="res://animation_libraries/macaron_apartment.res" id="3_v0txs"]
+[ext_resource type="AnimationLibrary" uid="uid://btxm370f2j27v" path="res://animation_libraries/macaron_apartment.tres" id="3_v0txs"]
 [ext_resource type="PackedScene" uid="uid://6ydw7log00uf" path="res://scenes/npc/macaron.tscn" id="4_u1icn"]
 [ext_resource type="PackedScene" uid="uid://cndxq4rqsbjlh" path="res://scenes/spawn_marker/spawn_marker.tscn" id="5_v0txs"]
 [ext_resource type="PackedScene" uid="uid://dmyf764k145td" path="res://scenes/npc/pigeon_npc.tscn" id="6_5k5ty"]
@@ -2143,15 +2143,14 @@ script = ExtResource("1_0md7l")
 
 [node name="OpeningCutscene" parent="." unique_id=1546720743 instance=ExtResource("2_u1icn")]
 
-[node name="Camera2D" parent="OpeningCutscene" index="0" unique_id=177315627 node_paths=PackedStringArray("player")]
+[node name="Camera2D" parent="OpeningCutscene" index="0" unique_id=177315627]
 limit_left = -337
 limit_top = -147
 limit_right = 415
 limit_bottom = 290
-player = NodePath("../../Ysort/Player")
 
 [node name="AnimationPlayer" parent="OpeningCutscene" index="1" unique_id=444823130]
-libraries/macaron_apartment = ExtResource("3_v0txs")
+libraries/ = ExtResource("3_v0txs")
 
 [node name="Floor Behind" type="TileMapLayer" parent="." unique_id=238237209]
 tile_set = SubResource("TileSet_0md7l")
