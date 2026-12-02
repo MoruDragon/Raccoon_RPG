@@ -573,11 +573,8 @@ seen_variable = &"seen_tunnel"
 dialogue_resource = ExtResource("4_n24cn")
 dialogue_cue = "tunnel2"
 
-[node name="Camera2D" parent="OpeningCutscene" index="0" unique_id=177315627 node_paths=PackedStringArray("player")]
-player = NodePath("../../Player")
-
 [node name="AnimationPlayer" parent="OpeningCutscene" index="1" unique_id=444823130]
-libraries/tunnel2 = ExtResource("5_n24cn")
+libraries/ = ExtResource("5_n24cn")
 
 [node name="SewerAmbience" type="AudioStreamPlayer" parent="." unique_id=511165923]
 stream = ExtResource("2_4m5pp")

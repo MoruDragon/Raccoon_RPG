@@ -1126,15 +1126,14 @@ script = ExtResource("1_ehcv8")
 
 [node name="OpeningCutscene" parent="." unique_id=1546720743 instance=ExtResource("2_dhsr6")]
 
-[node name="Camera2D" parent="OpeningCutscene" index="0" unique_id=177315627 node_paths=PackedStringArray("player")]
+[node name="Camera2D" parent="OpeningCutscene" index="0" unique_id=177315627]
 limit_left = -40
 limit_top = -61
 limit_right = 375
 limit_bottom = 386
-player = NodePath("../../Player")
 
 [node name="AnimationPlayer" parent="OpeningCutscene" index="1" unique_id=444823130]
-libraries/apartment = ExtResource("3_cjt8e")
+libraries/ = ExtResource("3_cjt8e")
 
 [node name="Props Layer Behind" type="TileMapLayer" parent="." unique_id=1380305977]
 z_index = -2
