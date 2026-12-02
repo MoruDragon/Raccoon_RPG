@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://8ii750xkq3jt"]
 
 [ext_resource type="Texture2D" uid="uid://tnmdwpr85aes" path="res://assets/map_tile_spritesheet.png" id="1_j7jxv"]
+[ext_resource type="PackedScene" uid="uid://dwq5xacjiw4tn" path="res://scenes/cutscenes/opening_cutscene.tscn" id="1_wwujk"]
 [ext_resource type="PackedScene" uid="uid://c4j313gclo7q5" path="res://scenes/player/player.tscn" id="2_uf3e1"]
 [ext_resource type="PackedScene" uid="uid://cndxq4rqsbjlh" path="res://scenes/spawn_marker/spawn_marker.tscn" id="3_imayl"]
 [ext_resource type="Texture2D" uid="uid://be71vso7ffm8r" path="res://icon.svg" id="4_imayl"]
@@ -209,6 +210,16 @@ sources/0 = SubResource("TileSetAtlasSource_7mycd")
 
 [node name="SewerNotFlooded" type="Node2D" unique_id=537667296]
 
+[node name="OpeningCutscene" parent="." unique_id=1546720743 instance=ExtResource("1_wwujk")]
+
+[node name="Camera2D" parent="OpeningCutscene" index="0" unique_id=177315627 node_paths=PackedStringArray("player")]
+position = Vector2(131, 319)
+zoom = Vector2(2, 2)
+limit_left = 53
+limit_right = 203
+limit_bottom = 384
+player = NodePath("../../Player")
+
 [node name="WaterLayer" type="TileMapLayer" parent="." unique_id=245681647]
 tile_set = SubResource("TileSet_r6dbc")
 
@@ -227,7 +238,7 @@ target_scene_path = "uid://8oq7ftvplh6d"
 cooldown_delay = null
 
 [node name="Player" parent="." unique_id=2114017779 instance=ExtResource("2_uf3e1")]
-position = Vector2(99, 86)
+position = Vector2(93, 403)
 
 [node name="Mousehole1" type="Sprite2D" parent="." unique_id=82684682]
 position = Vector2(293, 90.00001)
@@ -242,3 +253,5 @@ texture = ExtResource("4_imayl")
 [node name="NPC" parent="." unique_id=1401522541 instance=ExtResource("5_r6dbc")]
 position = Vector2(252, 88.99999)
 scale = Vector2(1, 0.871)
+
+[editable path="OpeningCutscene"]

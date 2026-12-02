@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://btuf7vwsox54g"]
 
-[ext_resource type="Script" uid="uid://dh38jbrr60tyt" path="res://scenes/valve_puzzle/mastervalve.gd" id="1_yhfju"]
+[ext_resource type="Script" uid="uid://dh38jbrr60tyt" path="res://scenes/valve_puzzle/master_valve.gd" id="1_yhfju"]
 [ext_resource type="Texture2D" uid="uid://deitqxmkud6j5" path="res://assets/pipe_spritesheet.png" id="2_04f8a"]
 [ext_resource type="Script" uid="uid://bfwjf8igkajio" path="res://scenes/npc/interaction_area.gd" id="3_8m8st"]
 

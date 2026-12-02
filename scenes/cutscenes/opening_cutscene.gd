@@ -18,16 +18,15 @@ extends Node
 
 
 func _ready() -> void:
-	print("ready")
 	# If ran in the editor, check if save data flag is set correctly and return.
 	if Engine.is_editor_hint():
-		print("1")
 		_assert_variables_are_valid()
 		return
 	
 	# Do not play the cutscene if seen_variable is in the save_data and it is true.
 	if GameState.save_data.get(seen_variable):
-		print("2")
+		if "RESET_SEEN" in animation_player.get_animation_list():
+			animation_player.play("RESET_SEEN")
 		return
 	
 	setup_cutscene()

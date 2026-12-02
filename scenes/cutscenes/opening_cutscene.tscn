@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dwq5xacjiw4tn"]
+
+[ext_resource type="Script" uid="uid://caqjgcihthqpk" path="res://scenes/cutscenes/opening_cutscene.gd" id="1_uwjf5"]
+[ext_resource type="Script" uid="uid://0vx30060845i" path="res://scenes/cutscenes/camera_2d.gd" id="3_6ql7n"]
+
+[node name="OpeningCutscene" type="Node" unique_id=1546720743]
+script = ExtResource("1_uwjf5")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=177315627]
+position = Vector2(151, 148)
+zoom = Vector2(4, 4)
+limit_left = -2
+limit_top = 0
+limit_right = 768
+limit_bottom = 381
+position_smoothing_enabled = true
+script = ExtResource("3_6ql7n")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=444823130]

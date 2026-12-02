@@ -3,7 +3,9 @@
 [ext_resource type="Script" uid="uid://cpeae0opwadhs" path="res://scenes/maps/macaron_apartment.gd" id="1_0md7l"]
 [ext_resource type="Texture2D" uid="uid://bhprdgsvwvkta" path="res://assets/pigeon_props_spritesheet.png" id="1_q86m3"]
 [ext_resource type="Texture2D" uid="uid://b5p3imfuy1hil" path="res://assets/building_sprites.png" id="2_5k5ty"]
+[ext_resource type="PackedScene" uid="uid://dwq5xacjiw4tn" path="res://scenes/cutscenes/opening_cutscene.tscn" id="2_u1icn"]
 [ext_resource type="Texture2D" uid="uid://tnmdwpr85aes" path="res://assets/map_tile_spritesheet.png" id="3_0md7l"]
+[ext_resource type="AnimationLibrary" uid="uid://cm448stvn4f3a" path="res://animation_libraries/macaron_apartment.res" id="3_v0txs"]
 [ext_resource type="PackedScene" uid="uid://6ydw7log00uf" path="res://scenes/npc/macaron.tscn" id="4_u1icn"]
 [ext_resource type="PackedScene" uid="uid://cndxq4rqsbjlh" path="res://scenes/spawn_marker/spawn_marker.tscn" id="5_v0txs"]
 [ext_resource type="PackedScene" uid="uid://dmyf764k145td" path="res://scenes/npc/pigeon_npc.tscn" id="6_5k5ty"]
@@ -2139,6 +2141,18 @@ data = PackedByteArray("SUQzAwAAAAAAGFRYWFgAAAAOAAAAVFhYWABpc282bXA0Mf/7kGQAAAAA
 [node name="Apartment" type="Node2D" unique_id=631248864]
 script = ExtResource("1_0md7l")
 
+[node name="OpeningCutscene" parent="." unique_id=1546720743 instance=ExtResource("2_u1icn")]
+
+[node name="Camera2D" parent="OpeningCutscene" index="0" unique_id=177315627 node_paths=PackedStringArray("player")]
+limit_left = -337
+limit_top = -147
+limit_right = 415
+limit_bottom = 290
+player = NodePath("../../Ysort/Player")
+
+[node name="AnimationPlayer" parent="OpeningCutscene" index="1" unique_id=444823130]
+libraries/macaron_apartment = ExtResource("3_v0txs")
+
 [node name="Floor Behind" type="TileMapLayer" parent="." unique_id=238237209]
 tile_set = SubResource("TileSet_0md7l")
 
@@ -2200,3 +2214,5 @@ manhole_sfx = SubResource("AudioStreamMP3_lcg7x")
 
 [node name="NPC" parent="." unique_id=1422270580 instance=ExtResource("6_5k5ty")]
 position = Vector2(-139, -70)
+
+[editable path="OpeningCutscene"]

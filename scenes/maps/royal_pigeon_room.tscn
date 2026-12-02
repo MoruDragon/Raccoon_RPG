@@ -1,7 +1,9 @@
 [gd_scene format=4 uid="uid://b2wy1f6w6lq7n"]
 
 [ext_resource type="Script" uid="uid://c0t3ojyai4ki5" path="res://scenes/maps/royal_pigeon_room.gd" id="1_3wmtl"]
+[ext_resource type="PackedScene" uid="uid://dwq5xacjiw4tn" path="res://scenes/cutscenes/opening_cutscene.tscn" id="2_6r738"]
 [ext_resource type="Texture2D" uid="uid://tnmdwpr85aes" path="res://assets/map_tile_spritesheet.png" id="2_bpte1"]
+[ext_resource type="AnimationLibrary" uid="uid://be10renf3ytty" path="res://animation_libraries/pigeon_room.res" id="3_6r738"]
 [ext_resource type="Texture2D" uid="uid://bhprdgsvwvkta" path="res://assets/pigeon_props_spritesheet.png" id="3_kmuml"]
 [ext_resource type="Texture2D" uid="uid://b5p3imfuy1hil" path="res://assets/building_sprites.png" id="4_6r738"]
 [ext_resource type="PackedScene" uid="uid://c4j313gclo7q5" path="res://scenes/player/player.tscn" id="6_52c10"]
@@ -2141,6 +2143,14 @@ data = PackedByteArray("SUQzAwAAAAAAGFRYWFgAAAAOAAAAVFhYWABpc282bXA0Mf/7kGQAAAAA
 [node name="Apartment" type="Node2D" unique_id=631248864]
 script = ExtResource("1_3wmtl")
 
+[node name="OpeningCutscene" parent="." unique_id=1546720743 instance=ExtResource("2_6r738")]
+
+[node name="Camera2D" parent="OpeningCutscene" index="0" unique_id=177315627 node_paths=PackedStringArray("player")]
+player = NodePath("../../Ysort/Player")
+
+[node name="AnimationPlayer" parent="OpeningCutscene" index="1" unique_id=444823130]
+libraries/pigeon_room = ExtResource("3_6r738")
+
 [node name="Floor Behind" type="TileMapLayer" parent="." unique_id=238237209]
 tile_set = SubResource("TileSet_0md7l")
 
@@ -2228,3 +2238,5 @@ scale = Vector2(0.40322497, 0.40322497)
 marker_tag = "pigeons"
 target_scene_path = "uid://6j3wu1a1wl4v"
 manhole_sfx = SubResource("AudioStreamMP3_lcg7x")
+
+[editable path="OpeningCutscene"]

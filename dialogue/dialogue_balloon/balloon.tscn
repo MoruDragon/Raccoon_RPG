@@ -120,6 +120,7 @@ skip_action = &"ui_accept"
 
 [node name="Portrait" type="TextureRect" parent="." unique_id=1044205447]
 unique_name_in_owner = true
+visible = false
 offset_left = 31.0
 offset_top = 62.0
 offset_right = 447.0
@@ -188,7 +189,7 @@ theme_override_font_sizes/mono_font_size = 32
 text = "Dialogue..."
 
 [node name="Control" type="Control" parent="Balloon/MarginContainer/MarginContainer/HBoxContainer" unique_id=418507161]
-custom_minimum_size = Vector2(20, 10)
+custom_minimum_size = Vector2(20, 50)
 layout_mode = 2
 size_flags_vertical = 8
 
