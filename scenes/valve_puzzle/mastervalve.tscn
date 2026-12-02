@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://btuf7vwsox54g"]
+
+[ext_resource type="Script" uid="uid://dh38jbrr60tyt" path="res://scenes/valve_puzzle/mastervalve.gd" id="1_yhfju"]
+[ext_resource type="Texture2D" uid="uid://deitqxmkud6j5" path="res://assets/pipe_spritesheet.png" id="2_04f8a"]
+[ext_resource type="Script" uid="uid://bfwjf8igkajio" path="res://scenes/npc/interaction_area.gd" id="3_8m8st"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iygui"]
+radius = 10.440307
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2tr8x"]
+radius = 8.0
+height = 16.0
+
+[node name="MasterValve" type="StaticBody2D" unique_id=1401522541]
+collision_mask = 0
+script = ExtResource("1_yhfju")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=128574865]
+texture_filter = 1
+scale = Vector2(1.078, 1.078)
+texture = ExtResource("2_04f8a")
+region_enabled = true
+region_rect = Rect2(32, 16, 16, 16)
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=1056906699]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_8m8st")
+
+[node name="TriggerCollision" type="CollisionShape2D" parent="InteractionArea" unique_id=1888556540]
+shape = SubResource("CircleShape2D_iygui")
+
+[node name="PhysicsCollision" type="CollisionShape2D" parent="." unique_id=726418333]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_2tr8x")

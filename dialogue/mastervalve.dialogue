@@ -1,0 +1,10 @@
+~ start
+if is_locked:
+	The main valve is already locked in place.
+	=> END
+This valve directs the main water flow through the pipes.
+- Turn the valve
+	do pull_lever()
+	=> END
+- Step away
+	=> END

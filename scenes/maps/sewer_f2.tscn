@@ -19,6 +19,9 @@
 [ext_resource type="Script" uid="uid://bfwjf8igkajio" path="res://scenes/npc/interaction_area.gd" id="17_n15uc"]
 [ext_resource type="PackedScene" uid="uid://blwak2v673h22" path="res://scenes/maps/waypoint_marker.tscn" id="18_k0th4"]
 [ext_resource type="Script" uid="uid://cd3222nx3y3k5" path="res://addons/dialogue_manager/nodes/context/dialogue_state_context.gd" id="19_6tqjn"]
+[ext_resource type="PackedScene" uid="uid://btuf7vwsox54g" path="res://scenes/valve_puzzle/mastervalve.tscn" id="20_4m5pp"]
+[ext_resource type="Resource" uid="uid://chn4o08pface3" path="res://dialogue/mastervalve.dialogue" id="21_cmeuu"]
+[ext_resource type="Script" uid="uid://nfrwsn2leprr" path="res://scenes/valve_puzzle/drain_fx.gd" id="22_n24cn"]
 
 [sub_resource type="Animation" id="Animation_onaxd"]
 length = 0.001
@@ -1149,6 +1152,96 @@ size = Vector2(717, 16)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kh30o"]
 size = Vector2(74, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_n24cn"]
+atlas = ExtResource("10_nap6i")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uihfk"]
+atlas = ExtResource("10_nap6i")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o0bgn"]
+atlas = ExtResource("10_nap6i")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wwlnq"]
+atlas = ExtResource("10_nap6i")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yx4wg"]
+atlas = ExtResource("10_nap6i")
+region = Rect2(0, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k5ca5"]
+atlas = ExtResource("10_nap6i")
+region = Rect2(16, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nap6i"]
+atlas = ExtResource("10_nap6i")
+region = Rect2(32, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1g6k8"]
+atlas = ExtResource("10_nap6i")
+region = Rect2(48, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_khx4x"]
+atlas = ExtResource("10_nap6i")
+region = Rect2(64, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6y2ej"]
+atlas = ExtResource("10_nap6i")
+region = Rect2(80, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d1dym"]
+atlas = ExtResource("10_nap6i")
+region = Rect2(96, 64, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dmq0k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n24cn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uihfk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o0bgn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wwlnq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yx4wg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k5ca5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nap6i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1g6k8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_khx4x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6y2ej")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d1dym")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 15.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
 [node name="SewerFlooded" type="Node2D" unique_id=537667296]
 script = ExtResource("1_afquu")
 background_music = ExtResource("2_4m5pp")
@@ -1214,6 +1307,8 @@ position = Vector2(352, 167)
 rotation = 4.712389
 
 [node name="Node2D" parent="Layers/PipesLayer/Water2" unique_id=806803932 instance=ExtResource("7_wwlnq")]
+collision_layer = 0
+collision_mask = 0
 
 [node name="Water3" type="Node2D" parent="Layers/PipesLayer" unique_id=2009794101]
 show_behind_parent = true
@@ -1221,6 +1316,8 @@ position = Vector2(159, 167)
 rotation = 4.712389
 
 [node name="Node2D" parent="Layers/PipesLayer/Water3" unique_id=887802621 instance=ExtResource("7_wwlnq")]
+collision_layer = 0
+collision_mask = 0
 
 [node name="GroundLayer" type="TileMapLayer" parent="Layers" unique_id=319776540]
 tile_map_data = PackedByteArray("AAAAAAIAAAAAAAIAAAAAAAMAAAAAAAIAAAAAAAQAAAAAAAIAAAAAAAUAAAAAAAIAAAABAAIAAAAAAAIAAAABAAMAAAAAAAIAAAABAAQAAAAAAAIAAAABAAUAAAAAAAIAAAACAAIAAAAAAAIAAAACAAMAAAAAAAIAAAACAAQAAAAAAAIAAAACAAUAAAAAAAIAAAADAAIAAAAAAAIAAAADAAMAAAAAAAIAAAADAAQAAAAAAAIAAAADAAUAAAAAAAIAAAAEAAIAAAAAAAIAAAAEAAMAAAAAAAIAAAAEAAQAAAAAAAIAAAAEAAUAAAAAAAIAAAAFAAQAAAAAAAIAAAAFAAUAAAAAAAIAAAAGAAQAAAACAAYAAAAGAAUAAAACAAYAAAAHAAQAAAAAAAIAAAAHAAUAAAAAAAIAAAAIAAIAAAAAAAIAAAAJAAIAAAAAAAIAAAAKAAIAAAAAAAIAAAALAAIAAAAAAAIAAAALAAMAAAAAAAIAAAALAAQAAAAAAAIAAAAKAAQAAAAAAAIAAAAJAAQAAAAAAAIAAAAJAAUAAAAAAAIAAAAIAAQAAAAAAAIAAAAJAAMAAAAAAAIAAAAIAAMAAAAAAAIAAAAIAAUAAAAAAAIAAAAKAAUAAAAAAAIAAAALAAUAAAAAAAIAAAAKAAMAAAAAAAIAAAAKAAEAAAAAAAIAAAALAAEAAAAAAAIAAAAKAAAAAAAAAAIAAAALAAAAAAAAAAIAAAAKAP//AAAAAAIAAAALAP//AAAAAAIAAAAFAAIAAAAAAAIAAAAHAAIAAAAAAAIAAAAFAAMAAAAAAAIAAAAGAAMAAAAFAAYAAAAHAAMAAAAAAAIAAAAGAAEAAAAGAAYAAAAGAAAAAAAIAAYAAAAGAAIAAAACAAYAAAACAAEAAAAGAAYAAAAFAAEAAAAGAAYAAAA=")
@@ -1687,6 +1784,12 @@ alias = "waypoint"
 target = NodePath("..")
 metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 
+[node name="Manhole2" type="Sprite2D" parent="XD_Marker" unique_id=428532266]
+texture_filter = 1
+position = Vector2(-628, 197)
+scale = Vector2(1.5748031, 1.5748031)
+texture = SubResource("AtlasTexture_wjsfc")
+
 [node name="LeftWall" type="StaticBody2D" parent="." unique_id=733670761]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=2125572957]
@@ -1704,6 +1807,29 @@ shape = SubResource("RectangleShape2D_65i8f")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall" unique_id=209137702]
 position = Vector2(682, -45)
 shape = SubResource("RectangleShape2D_kh30o")
+
+[node name="MasterValve" parent="." unique_id=1374650468 instance=ExtResource("20_4m5pp")]
+position = Vector2(255, 118)
+dialogue_resource = ExtResource("21_cmeuu")
+dialogue_start_title = null
+
+[node name="Node2D" type="Node2D" parent="." unique_id=56081634 node_paths=PackedStringArray("clean_drain_sprite", "rat_drain_sprite")]
+position = Vector2(255, 118)
+script = ExtResource("22_n24cn")
+clean_drain_sprite = NodePath("AnimatedSprite2D")
+rat_drain_sprite = NodePath("AnimatedSprite2D2")
+active_anim = "default"
+idle_anim = "new_animation"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D" unique_id=15193317]
+position = Vector2(-95, 5)
+sprite_frames = SubResource("SpriteFrames_dmq0k")
+animation = &"new_animation"
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Node2D" unique_id=1074982421]
+position = Vector2(97, 5)
+sprite_frames = SubResource("SpriteFrames_dmq0k")
+animation = &"new_animation"
 
 [editable path="Player"]
 [editable path="Xiu"]

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://chn4o08pface3"
+path="res://.godot/imported/mastervalve.dialogue-5dacbdf349c4892452f9e196efc6c6ae.tres"
+
+[deps]
+
+source_file="res://dialogue/mastervalve.dialogue"
+dest_files=["res://.godot/imported/mastervalve.dialogue-5dacbdf349c4892452f9e196efc6c6ae.tres"]
+
+[params]
+
+defaults=true

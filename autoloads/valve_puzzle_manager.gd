@@ -1,6 +1,7 @@
 extends Node
 
 signal puzzle_solved
+signal flow_updated(reached: Array[String])
 
 const PUZZLES_BY_VALVE_COUNT: Dictionary = {
 	4: {
@@ -14,9 +15,12 @@ const PUZZLES_BY_VALVE_COUNT: Dictionary = {
 			"Drain": [],
 			"Leak": []
 		},
+		"dialogue_resource": null, # Assign preload("res://...") for the 4-valve puzzle
 		"good_cue": "pipe_trouble",
 		"bad_cue": "",
-		"both_cue": ""
+		"both_cue": "",
+		"leak_cue": "",
+		"unsolved_cue": ""
 	},
 	6: {
 		"valve_ids": ["V1", "V2", "V3", "V4", "V5", "V6"],
@@ -32,9 +36,12 @@ const PUZZLES_BY_VALVE_COUNT: Dictionary = {
 			"RatDrain": [],
 			"Leak": []
 		},
+		"dialogue_resource": null, # Assign preload("res://...") for the 6-valve puzzle
 		"good_cue": "pipe_trouble_2",
 		"bad_cue": "pipe_trouble_3",
-		"both_cue": "pipe_trouble_4"
+		"both_cue": "pipe_trouble_4",
+		"leak_cue": "",
+		"unsolved_cue": ""
 	}
 }
 
@@ -51,7 +58,10 @@ var active_valve_count: int = 4
 var tutorial_solved: bool = false
 var solved: bool = false
 var good_outcome: bool = false
-var _last_cue: String = ""
+var puzzle_locked: bool = false
+
+var _pending_resource: DialogueResource = null
+var _pending_cue: String = ""
 
 
 func _ready() -> void:
@@ -61,6 +71,13 @@ func _ready() -> void:
 
 func _on_scene_changed() -> void:
 	sync_to_scene_valves()
+
+
+func _clear_pending_cue() -> void:
+	_pending_resource = null
+	_pending_cue = ""
+	if DialogueManager.dialogue_ended.is_connected(_on_dialogue_ended_play_cue):
+		DialogueManager.dialogue_ended.disconnect(_on_dialogue_ended_play_cue)
 
 
 func get_scene_valve_ids() -> Array[String]:
@@ -80,6 +97,8 @@ func _collect_valve_ids(node: Node, out_ids: Array[String]) -> void:
 
 
 func sync_to_scene_valves() -> void:
+	_clear_pending_cue()
+
 	var scene_ids: Array[String] = get_scene_valve_ids()
 	var count: int = scene_ids.size()
 	if PUZZLES_BY_VALVE_COUNT.has(count):
@@ -90,14 +109,22 @@ func sync_to_scene_valves() -> void:
 			if tier <= count and tier > best_tier:
 				best_tier = tier
 		active_valve_count = best_tier
-	_last_cue = ""
-	evaluate_puzzle(false)
+
+	if active_valve_count == 4:
+		_evaluate_tutorial(false)
+
+	flow_updated.emit(get_reached_nodes())
 
 
 func toggle_valve(valve_id: String) -> bool:
+	if active_valve_count != 4 and puzzle_locked:
+		return valve_states.get(valve_id, false)
+
 	if valve_states.has(valve_id):
 		valve_states[valve_id] = not valve_states[valve_id]
-		evaluate_puzzle(true)
+		flow_updated.emit(get_reached_nodes())
+		if active_valve_count == 4:
+			_evaluate_tutorial(true)
 		return valve_states[valve_id]
 	return false
 
@@ -132,40 +159,82 @@ func get_reached_nodes() -> Array[String]:
 	return reached
 
 
-func evaluate_puzzle(trigger_cues: bool = true) -> void:
+func _evaluate_tutorial(trigger_cues: bool) -> void:
 	var reached: Array[String] = get_reached_nodes()
+	var cfg: Dictionary = PUZZLES_BY_VALVE_COUNT[4]
+	var was_solved: bool = tutorial_solved
+
+	tutorial_solved = reached.has("Drain") and not reached.has("Leak")
+
+	if tutorial_solved and not was_solved:
+		puzzle_solved.emit()
+		if trigger_cues and cfg["good_cue"] != "":
+			_trigger_dialogue_cue(cfg.get("dialogue_resource"), cfg["good_cue"], false)
+
+
+func commit_puzzle(wait_for_current_balloon: bool = true) -> void:
+	if active_valve_count == 4:
+		_evaluate_tutorial(true)
+		return
+
+	if puzzle_locked:
+		return
+
+	var reached: Array[String] = get_reached_nodes()
+	var cfg: Dictionary = PUZZLES_BY_VALVE_COUNT.get(active_valve_count, PUZZLES_BY_VALVE_COUNT[6])
 	var leak_reached: bool = reached.has("Leak")
-	var cfg: Dictionary = PUZZLES_BY_VALVE_COUNT.get(active_valve_count, PUZZLES_BY_VALVE_COUNT[4])
+	var clean_reached: bool = reached.has("CleanDrain")
+	var rat_reached: bool = reached.has("RatDrain")
 	var cue: String = ""
 
-	if active_valve_count == 4:
-		var drain_reached: bool = reached.has("Drain")
-		tutorial_solved = drain_reached and not leak_reached
-		if tutorial_solved:
+	if leak_reached:
+		solved = false
+		good_outcome = false
+		cue = cfg["leak_cue"]
+	elif clean_reached or rat_reached:
+		solved = true
+		good_outcome = clean_reached and not rat_reached
+		puzzle_locked = true
+		puzzle_solved.emit()
+
+		if clean_reached and rat_reached:
+			cue = cfg["both_cue"]
+		elif clean_reached:
 			cue = cfg["good_cue"]
-	else:
-		var clean_reached: bool = reached.has("CleanDrain")
-		var rat_reached: bool = reached.has("RatDrain")
-
-		if not leak_reached and (clean_reached or rat_reached):
-			solved = true
-			good_outcome = clean_reached and not rat_reached
-			if clean_reached and rat_reached:
-				cue = cfg["both_cue"]
-			elif clean_reached:
-				cue = cfg["good_cue"]
-			else:
-				cue = cfg["bad_cue"]
 		else:
-			solved = false
-			good_outcome = false
-
-	if is_puzzle_solved():
-		if cue != _last_cue:
-			_last_cue = cue
-			puzzle_solved.emit()
-			if trigger_cues and cue != "":
-				CutsceneManager.set_dialogue_cue(cue)
-				CutsceneManager.play_dialogue()
+			cue = cfg["bad_cue"]
 	else:
-		_last_cue = ""
+		solved = false
+		good_outcome = false
+		cue = cfg["unsolved_cue"]
+
+	if cue != "":
+		_trigger_dialogue_cue(cfg.get("dialogue_resource"), cue, wait_for_current_balloon)
+
+
+func _trigger_dialogue_cue(resource: DialogueResource, cue: String, wait_for_end: bool) -> void:
+	if wait_for_end:
+		_pending_resource = resource
+		_pending_cue = cue
+		if not DialogueManager.dialogue_ended.is_connected(_on_dialogue_ended_play_cue):
+			DialogueManager.dialogue_ended.connect(_on_dialogue_ended_play_cue, CONNECT_ONE_SHOT)
+		return
+
+	_play_cutscene_cue(resource, cue)
+
+
+func _on_dialogue_ended_play_cue(_resource: Resource) -> void:
+	var resource: DialogueResource = _pending_resource
+	var cue: String = _pending_cue
+	_pending_resource = null
+	_pending_cue = ""
+
+	if cue != "":
+		_play_cutscene_cue.call_deferred(resource, cue)
+
+
+func _play_cutscene_cue(resource: DialogueResource, cue: String) -> void:
+	if resource != null:
+		CutsceneManager.set_dialogue_resource(resource)
+	CutsceneManager.set_dialogue_cue(cue)
+	CutsceneManager.play_dialogue()
