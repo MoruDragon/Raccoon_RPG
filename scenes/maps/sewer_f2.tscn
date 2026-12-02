@@ -1,0 +1,1709 @@
+[gd_scene format=4 uid="uid://c3kxa5pt3vo7i"]
+
+[ext_resource type="Script" uid="uid://d1y0eggmexx63" path="res://scenes/maps/sewer_f2.gd" id="1_afquu"]
+[ext_resource type="AudioStream" uid="uid://g0ta64y8u3sy" path="res://audio/Campfire_Creeps.wav" id="2_4m5pp"]
+[ext_resource type="Script" uid="uid://caqjgcihthqpk" path="res://scenes/maps/opening_cutscene.gd" id="3_cmeuu"]
+[ext_resource type="Resource" uid="uid://bsvosn280oweb" path="res://dialogue/tunnel.dialogue" id="4_n24cn"]
+[ext_resource type="Script" uid="uid://0vx30060845i" path="res://scenes/camera/camera_2d.gd" id="5_uihfk"]
+[ext_resource type="Texture2D" uid="uid://tnmdwpr85aes" path="res://assets/map_tile_spritesheet.png" id="6_o0bgn"]
+[ext_resource type="PackedScene" uid="uid://bs0qs43w3s2q5" path="res://scenes/valve_puzzle/water.tscn" id="7_wwlnq"]
+[ext_resource type="Texture2D" uid="uid://d1mws0wy2xixh" path="res://assets/props_spritesheet.png" id="8_yx4wg"]
+[ext_resource type="Texture2D" uid="uid://deitqxmkud6j5" path="res://assets/pipe_spritesheet.png" id="9_k5ca5"]
+[ext_resource type="Texture2D" uid="uid://bxofbbhse4ar6" path="res://assets/emote_spritesheet.png" id="10_nap6i"]
+[ext_resource type="PackedScene" uid="uid://cds81j2cfcfsm" path="res://scenes/valve_puzzle/valve.tscn" id="11_1g6k8"]
+[ext_resource type="PackedScene" uid="uid://c4j313gclo7q5" path="res://scenes/player/player.tscn" id="12_khx4x"]
+[ext_resource type="PackedScene" uid="uid://d1wk285ajamh7" path="res://scenes/npc/xiu_npc.tscn" id="13_6y2ej"]
+[ext_resource type="PackedScene" uid="uid://cndxq4rqsbjlh" path="res://scenes/spawn_marker/spawn_marker.tscn" id="14_d1dym"]
+[ext_resource type="AudioStream" uid="uid://cg0e3uuw72wsi" path="res://audio/SFX/Sewer Manhole.mp3" id="15_ps0kd"]
+[ext_resource type="Script" uid="uid://sxljoefs0fn6" path="res://scenes/npc/item.gd" id="16_mwi54"]
+[ext_resource type="Script" uid="uid://bfwjf8igkajio" path="res://scenes/npc/interaction_area.gd" id="17_n15uc"]
+[ext_resource type="PackedScene" uid="uid://blwak2v673h22" path="res://scenes/maps/waypoint_marker.tscn" id="18_k0th4"]
+[ext_resource type="Script" uid="uid://cd3222nx3y3k5" path="res://addons/dialogue_manager/nodes/context/dialogue_state_context.gd" id="19_6tqjn"]
+
+[sub_resource type="Animation" id="Animation_onaxd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Xiu:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(23, 143)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Player:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-64, 145)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Xiu/AnimatedSprite2D:flip_h")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Player/AnimatedSprite2D:animation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"walk"]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../Xiu/AnimatedSprite2D:animation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../Layers/PipesLayer/Water:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(416, -197)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Camera2D:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(151, 148)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Camera2D:zoom")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(4, 4)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../Layers/PipesLayer/Water3:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(159, 167)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../Layers/PipesLayer/Water2:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(352, 167)]
+}
+
+[sub_resource type="Animation" id="Animation_jpb5p"]
+resource_name = "roro_jump"
+length = 0.4
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Player:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(0.5, 2, 1),
+"update": 0,
+"values": [Vector2(195, 150), Vector2(195, 135), Vector2(195, 150)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Player")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play_exclamation"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_6nsy3"]
+resource_name = "roro_move_closer"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Player:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.4352752, 1),
+"update": 0,
+"values": [Vector2(143, 150), Vector2(195, 150)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Player/AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"walk", &"idle"]
+}
+
+[sub_resource type="Animation" id="Animation_ggk8i"]
+resource_name = "roro_stalk"
+length = 3.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Xiu:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(23, 143), Vector2(227, 151)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Xiu/AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"walk", &"idle"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Player:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.6, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-64, 145), Vector2(-64, 145), Vector2(143, 150)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Player/AnimatedSprite2D:animation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.6, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"walk", &"idle"]
+}
+
+[sub_resource type="Animation" id="Animation_xrnme"]
+resource_name = "water_fall"
+length = 6.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Layers/PipesLayer/Water:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.2, 4.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(416, -197), Vector2(416, -197), Vector2(416, 94)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(151, 148), Vector2(417, 230)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Camera2D:zoom")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(4, 4), Vector2(2, 2)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Xiu:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 2, 3.1000001, 4.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(227, 151), Vector2(370, 210), Vector2(418, 229), Vector2(471, 215)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../Xiu/AnimatedSprite2D:animation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.5333, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [&"walk", &"walk", &"idle"]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../Xiu/AnimatedSprite2D:flip_h")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 4.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../Player:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1.6, 3.7, 3.9, 4.1),
+"transitions": PackedFloat32Array(1, 1, 0.5, 2, 1),
+"update": 0,
+"values": [Vector2(195, 150), Vector2(255, 186), Vector2(362, 219), Vector2(354, 203), Vector2(343, 219)]
+}
+tracks/7/type = "method"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../Player")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(3.7),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play_exclamation"
+}]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../Player/AnimatedSprite2D:animation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 3.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"walk", &"idle"]
+}
+
+[sub_resource type="Animation" id="Animation_5f56w"]
+resource_name = "water_gone"
+length = 1.7
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Layers/PipesLayer/Water:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.100000024, 0, 1.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(416, 94), Vector2(416, 94), Vector2(416, 414)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 9.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(417, 230), Vector2(151, 148)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Camera2D:zoom")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 10.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(4, 4)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = false
+tracks/3/path = NodePath("Camera2D")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"values": []
+}
+
+[sub_resource type="Animation" id="Animation_mglok"]
+resource_name = "water_gone_2_bad"
+length = 1.7
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Layers/PipesLayer/Water:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.100000024, 0, 1.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(416, 94), Vector2(416, 94), Vector2(416, 414)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 9.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(417, 230), Vector2(151, 148)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Camera2D:zoom")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 10.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(4, 4)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = false
+tracks/3/path = NodePath("Camera2D")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"values": []
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../Layers/PipesLayer/Water2:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.7),
+"transitions": PackedFloat32Array(3.14, 1),
+"update": 0,
+"values": [Vector2(352, 167), Vector2(352, 108)]
+}
+
+[sub_resource type="Animation" id="Animation_afquu"]
+resource_name = "water_gone_2_bad_2"
+length = 1.7
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Layers/PipesLayer/Water:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.100000024, 0, 1.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(416, 94), Vector2(416, 94), Vector2(416, 414)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 9.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(417, 230), Vector2(151, 148)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Camera2D:zoom")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 10.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(4, 4)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = false
+tracks/3/path = NodePath("Camera2D")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"values": []
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../Layers/PipesLayer/Water2:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.7),
+"transitions": PackedFloat32Array(3.14, 1),
+"update": 0,
+"values": [Vector2(352, 167), Vector2(352, 108)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../Layers/PipesLayer/Water3:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.7),
+"transitions": PackedFloat32Array(3.14, 1),
+"update": 0,
+"values": [Vector2(159, 167), Vector2(159, 108)]
+}
+
+[sub_resource type="Animation" id="Animation_mxys5"]
+resource_name = "water_gone_2"
+length = 1.7
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Layers/PipesLayer/Water:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.100000024, 0, 1.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(416, 94), Vector2(416, 94), Vector2(416, 414)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 9.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(417, 230), Vector2(151, 148)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Camera2D:zoom")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 10.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(4, 4)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = false
+tracks/3/path = NodePath("Camera2D")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"values": []
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../Layers/PipesLayer/Water3:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.7),
+"transitions": PackedFloat32Array(3.14, 1),
+"update": 0,
+"values": [Vector2(159, 168), Vector2(159, 108)]
+}
+
+[sub_resource type="Animation" id="Animation_wjsfc"]
+resource_name = "xiu_leave"
+length = 5.8
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Xiu:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.2, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(471, 215), Vector2(677, 130), Vector2(680, -100)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Xiu/AnimatedSprite2D:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Xiu/AnimatedSprite2D:animation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 5.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"walk", &"walk"]
+}
+
+[sub_resource type="Animation" id="Animation_g1ybv"]
+resource_name = "xiu_turn "
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Xiu/AnimatedSprite2D:flip_h")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_g1ybv"]
+_data = {
+&"RESET": SubResource("Animation_onaxd"),
+&"roro_jump": SubResource("Animation_jpb5p"),
+&"roro_move_closer": SubResource("Animation_6nsy3"),
+&"roro_stalk": SubResource("Animation_ggk8i"),
+&"water_fall": SubResource("Animation_xrnme"),
+&"water_gone": SubResource("Animation_5f56w"),
+&"water_gone_2_bad": SubResource("Animation_mglok"),
+&"water_gone_2_bad_2": SubResource("Animation_afquu"),
+&"water_gone_2_good": SubResource("Animation_mxys5"),
+&"xiu_leave": SubResource("Animation_wjsfc"),
+&"xiu_turn": SubResource("Animation_g1ybv")
+}
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uf3e1"]
+texture = ExtResource("6_o0bgn")
+separation = Vector2i(2, 2)
+texture_region_size = Vector2i(64, 64)
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:4/0 = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:5/animation_speed = 15.0
+0:5/animation_frame_0/duration = 1.0
+0:5/animation_frame_1/duration = 1.0
+0:5/animation_frame_2/duration = 1.0
+0:5/animation_frame_3/duration = 1.0
+0:5/0 = 0
+0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:6/0 = 0
+1:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:6/0 = 0
+0:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -25, 32, -25, 32, 23, -32, 23)
+0:1/0 = 0
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-18.5, 23, -32, 23, -32, -25, -18.5, -25)
+1:0/0/physics_layer_0/polygon_1/points = PackedVector2Array(20, -25, 32, -25, 32, 23, 20, 23)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(25, -32, 25, 32, -25, 32, -25, -32)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+4:1/0 = 0
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-25, -18.5, -25, -32, 25, -32, 25, -18.5)
+5:0/0/physics_layer_0/polygon_1/points = PackedVector2Array(25, 20, 25, 32, -25, 32, -25, 20)
+5:1/0 = 0
+6:0/0 = 0
+6:1/0 = 0
+1:2/0 = 0
+7:0/0 = 0
+0:7/next_alternative_id = 4
+0:7/animation_columns = 4
+0:7/animation_speed = 50.0
+0:7/animation_frame_0/duration = 1.0
+0:7/animation_frame_1/duration = 1.0
+0:7/animation_frame_2/duration = 1.0
+0:7/animation_frame_3/duration = 1.0
+0:7/animation_frame_4/duration = 1.0
+0:7/animation_frame_5/duration = 1.0
+0:7/animation_frame_6/duration = 1.0
+0:7/animation_frame_7/duration = 1.0
+0:7/0 = 0
+0:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:7/1 = 1
+0:7/3 = 3
+2:4/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+1:4/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+8:6/0 = 0
+9:6/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_imayl"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_uf3e1")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7mycd"]
+texture = ExtResource("6_o0bgn")
+separation = Vector2i(2, 2)
+texture_region_size = Vector2i(64, 64)
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 13.933472, -32, 14.479881)
+0:4/0 = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:5/animation_speed = 15.0
+0:5/animation_frame_0/duration = 1.0
+0:5/animation_frame_1/duration = 1.0
+0:5/animation_frame_2/duration = 1.0
+0:5/animation_frame_3/duration = 1.0
+0:5/0 = 0
+0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 10.108597, 32, 11.747826, -32, 12.840652)
+1:6/0 = 0
+1:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:6/0 = 0
+0:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 13.933472, -32, 15.026291)
+0:2/0 = 0
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -25, 32, -25, 32, 23, -32, 23)
+0:1/0 = 0
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-18.5, 23, -32, 23, -32, -25, -18.5, -25)
+1:0/0/physics_layer_0/polygon_1/points = PackedVector2Array(20, -25, 32, -25, 32, 23, 20, 23)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(25, -32, 25, 32, -25, 32, -25, -32)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+4:1/0 = 0
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-25, -18.5, -25, -32, 25, -32, 25, -18.5)
+5:0/0/physics_layer_0/polygon_1/points = PackedVector2Array(25, 20, 25, 32, -25, 32, -25, 20)
+5:1/0 = 0
+6:0/0 = 0
+6:1/0 = 0
+0:7/animation_columns = 4
+0:7/animation_speed = 15.0
+0:7/animation_frame_0/duration = 1.0
+0:7/animation_frame_1/duration = 1.0
+0:7/animation_frame_2/duration = 1.0
+0:7/animation_frame_3/duration = 1.0
+0:7/animation_frame_4/duration = 1.0
+0:7/animation_frame_5/duration = 1.0
+0:7/animation_frame_6/duration = 1.0
+0:7/animation_frame_7/duration = 1.0
+0:7/0 = 0
+0:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+2:4/0 = 0
+2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 15.026291, -32, 13.933472)
+1:4/0 = 0
+2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 15.026291, -32, 15.5727005)
+1:2/0 = 0
+4:3/0 = 0
+4:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 16.665527, -32, 15.5727005)
+3:3/0 = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 15.5727005, -32, 14.479881)
+4:5/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_2tr8x"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_7mycd")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7ydh6"]
+texture = ExtResource("6_o0bgn")
+separation = Vector2i(2, 2)
+texture_region_size = Vector2i(64, 64)
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 21.583221, 32, 4.6444855, -32, 4.6444855)
+0:4/0 = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(19.397583, -32, 32, -32, 32, 32, 21.58323, 32)
+0:5/animation_speed = 15.0
+0:5/animation_frame_0/duration = 1.0
+0:5/animation_frame_1/duration = 1.0
+0:5/animation_frame_2/duration = 1.0
+0:5/animation_frame_3/duration = 1.0
+0:5/0 = 0
+0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 4.6444855, -32, 3.5516663)
+1:6/0 = 0
+1:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:6/0 = 0
+0:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 24.315277, 32, 21.583221, 32, 32, -32, 32)
+0:6/0/physics_layer_0/polygon_1/points = PackedVector2Array(-32, -32, -32, -26.500923, 32, -25.954514, 32, -32)
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 0.8196106, -32, 1.3660202)
+0:2/0 = 0
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -25, 32, -25, 32, 23, -32, 23)
+0:1/0 = 0
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-18.5, 23, -32, 23, -32, -25, -18.5, -25)
+1:0/0/physics_layer_0/polygon_1/points = PackedVector2Array(20, -25, 32, -25, 32, 23, 20, 23)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(25, -32, 25, 32, -25, 32, -25, -32)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+4:1/0 = 0
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-25, -18.5, -25, -32, 25, -32, 25, -18.5)
+5:0/0/physics_layer_0/polygon_1/points = PackedVector2Array(25, 20, 25, 32, -25, 32, -25, 20)
+5:1/0 = 0
+6:0/0 = 0
+6:1/0 = 0
+0:7/animation_columns = 4
+0:7/animation_speed = 15.0
+0:7/animation_frame_0/duration = 1.0
+0:7/animation_frame_1/duration = 1.0
+0:7/animation_frame_2/duration = 1.0
+0:7/animation_frame_3/duration = 1.0
+0:7/animation_frame_4/duration = 1.0
+0:7/animation_frame_5/duration = 1.0
+0:7/animation_frame_6/duration = 1.0
+0:7/animation_frame_7/duration = 1.0
+0:7/0 = 0
+0:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:6/0 = 0
+2:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, -23.768867, -32, -24.861687, 32, -32, 32)
+2:6/0/physics_layer_0/polygon_1/points = PackedVector2Array(22.676048, -32, 32, -32, 32, 32, 22.676048, 32)
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+5:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, -23, -32, -23, -25, -32, -25)
+5:6/0/physics_layer_0/polygon_1/points = PackedVector2Array(23, -32, 32, -32, 32, -25, 23, -25)
+5:6/0/physics_layer_0/polygon_2/points = PackedVector2Array(-32, 17, -23, 17, -23, 32, -32, 32)
+5:6/0/physics_layer_0/polygon_3/points = PackedVector2Array(23, 17, 32, 17, 32, 32, 23, 32)
+2:4/0 = 0
+1:4/0 = 0
+1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(20.510899, -32, 21.127766, 29.147068, 32, 32, 32, -32)
+2:3/0 = 0
+1:2/0 = 0
+4:3/0 = 0
+3:3/0 = 0
+6:6/0 = 0
+6:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, -32, 32, 32, 32, 32, -32)
+7:6/0 = 0
+8:6/0 = 0
+9:6/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_qsuna"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_7ydh6")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_14n0g"]
+texture = ExtResource("8_yx4wg")
+16:0/0 = 0
+17:0/0 = 0
+16:1/0 = 0
+16:2/0 = 0
+5:0/size_in_atlas = Vector2i(2, 4)
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.6583557, 6.3547688, 4.78784, 8, 4.0980835, 23.22245, -4.098076, 23.22245)
+7:0/size_in_atlas = Vector2i(3, 3)
+7:0/0 = 0
+8:3/size_in_atlas = Vector2i(2, 2)
+8:3/0 = 0
+10:3/size_in_atlas = Vector2i(2, 2)
+10:3/0 = 0
+10:0/size_in_atlas = Vector2i(2, 3)
+10:0/0 = 0
+10:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-11.25786, 22.66994, 12.4916, 23.903679, 14.0337715, -6.631342, -11.874729, -6.9397774)
+12:0/size_in_atlas = Vector2i(2, 3)
+12:0/0 = 0
+12:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-11.577865, -3.22091, 12.274281, -2.0021868, 11.403765, 20.283028, -11.577865, 19.412514, -11.577865, 19.412514, -11.577865, 19.412514)
+14:2/size_in_atlas = Vector2i(2, 1)
+14:2/0 = 0
+12:3/size_in_atlas = Vector2i(2, 2)
+12:3/0 = 0
+14:3/size_in_atlas = Vector2i(2, 2)
+14:3/0 = 0
+14:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3.9173222, 6.180666, -2.524496, 8, 8, -8, 6.3547688)
+16:3/size_in_atlas = Vector2i(3, 2)
+16:3/0 = 0
+16:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-15.059931, -6.5288715, 15.756344, -6.877078, 15.930447, 6.702976, -15.234034, 7.2252846)
+17:1/size_in_atlas = Vector2i(2, 2)
+17:1/0 = 0
+17:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 9.662731, 5.484253, -8, 4.78784)
+19:0/size_in_atlas = Vector2i(4, 2)
+19:0/0 = 0
+19:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-26.062717, -12.800034, 26.679588, -11.874729, 27.296455, 6.014473, 21.127766, 4.4723015, 21.127766, -3.8554306, -21.744635, -3.8554306, -21.744635, 4.163868, -25.754284, 4.780735)
+23:2/size_in_atlas = Vector2i(5, 4)
+23:2/0 = 0
+19:3/size_in_atlas = Vector2i(4, 3)
+19:3/0 = 0
+19:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-21.744635, -3.546997, 24.82898, -5.0891685, 22.361504, 19.27716, -20.510897, 19.585594)
+0:0/size_in_atlas = Vector2i(5, 6)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 7.9229584, 14.479881, 7.376549, 31.965027, 5.1909027, 41.254005, -5.1909027, 41.800415)
+
+[sub_resource type="TileSet" id="TileSet_65i8f"]
+tile_size = Vector2i(4, 4)
+physics_layer_0/collision_layer = 1
+sources/3 = SubResource("TileSetAtlasSource_14n0g")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xy6br"]
+texture = ExtResource("6_o0bgn")
+separation = Vector2i(2, 2)
+texture_region_size = Vector2i(64, 64)
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 21.583221, -32, 17.758347)
+0:4/0 = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:5/animation_speed = 15.0
+0:5/animation_frame_0/duration = 1.0
+0:5/animation_frame_1/duration = 1.0
+0:5/animation_frame_2/duration = 1.0
+0:5/animation_frame_3/duration = 1.0
+0:5/0 = 0
+0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 21.583221, -32, 17.758347)
+1:6/0 = 0
+1:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:6/0 = 0
+0:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 21.583221, -32, 17.758347)
+0:2/0 = 0
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -25, 32, -25, 32, 23, -32, 23)
+0:1/0 = 0
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-18.5, 23, -32, 23, -32, -25, -18.5, -25)
+1:0/0/physics_layer_0/polygon_1/points = PackedVector2Array(20, -25, 32, -25, 32, 23, 20, 23)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(25, -32, 25, 32, -25, 32, -25, -32)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+4:1/0 = 0
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-25, -18.5, -25, -32, 25, -32, 25, -18.5)
+5:0/0/physics_layer_0/polygon_1/points = PackedVector2Array(25, 20, 25, 32, -25, 32, -25, 20)
+5:1/0 = 0
+6:0/0 = 0
+6:1/0 = 0
+0:7/animation_columns = 4
+0:7/animation_speed = 15.0
+0:7/animation_frame_0/duration = 1.0
+0:7/animation_frame_1/duration = 1.0
+0:7/animation_frame_2/duration = 1.0
+0:7/animation_frame_3/duration = 1.0
+0:7/animation_frame_4/duration = 1.0
+0:7/animation_frame_5/duration = 1.0
+0:7/animation_frame_6/duration = 1.0
+0:7/animation_frame_7/duration = 1.0
+0:7/0 = 0
+0:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+2:4/0 = 0
+1:4/0 = 0
+2:3/0 = 0
+1:2/0 = 0
+4:3/0 = 0
+3:3/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_7ydh6"]
+tile_size = Vector2i(16, 64)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_xy6br")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vxxps"]
+atlas = ExtResource("10_nap6i")
+region = Rect2(0, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ekbp3"]
+atlas = ExtResource("10_nap6i")
+region = Rect2(16, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p7yxi"]
+atlas = ExtResource("10_nap6i")
+region = Rect2(32, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jpb5p"]
+atlas = ExtResource("10_nap6i")
+region = Rect2(48, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_onaxd"]
+atlas = ExtResource("10_nap6i")
+region = Rect2(64, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ggk8i"]
+atlas = ExtResource("10_nap6i")
+region = Rect2(80, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g1ybv"]
+atlas = ExtResource("10_nap6i")
+region = Rect2(96, 64, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2tr8x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vxxps")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ekbp3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p7yxi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jpb5p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_onaxd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ggk8i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g1ybv")
+}],
+"loop": 2,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjsfc"]
+atlas = ExtResource("8_yx4wg")
+region = Rect2(118, 6, 34, 37)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6nsy3"]
+radius = 7.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rphhr"]
+size = Vector2(9, 289.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_65i8f"]
+size = Vector2(717, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kh30o"]
+size = Vector2(74, 16)
+
+[node name="SewerFlooded" type="Node2D" unique_id=537667296]
+script = ExtResource("1_afquu")
+background_music = ExtResource("2_4m5pp")
+
+[node name="OpeningCutscene" type="Node" parent="." unique_id=2064995531]
+script = ExtResource("3_cmeuu")
+seen_variable = &"seen_tunnel"
+dialogue_resource = ExtResource("4_n24cn")
+dialogue_cue = "tunnelstart"
+
+[node name="Camera2D" type="Camera2D" parent="OpeningCutscene" unique_id=1197313805 node_paths=PackedStringArray("player")]
+position = Vector2(151, 148)
+zoom = Vector2(4, 4)
+limit_left = -2
+limit_top = 0
+limit_right = 768
+limit_bottom = 381
+position_smoothing_enabled = true
+script = ExtResource("5_uihfk")
+player = NodePath("../../Player")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="OpeningCutscene" unique_id=856649868]
+libraries/ = SubResource("AnimationLibrary_g1ybv")
+
+[node name="SewerAmbience" type="AudioStreamPlayer" parent="." unique_id=511165923]
+stream = ExtResource("2_4m5pp")
+volume_db = -5.498
+autoplay = true
+
+[node name="Layers" type="Node2D" parent="." unique_id=1897105913]
+
+[node name="BelowLayer" type="TileMapLayer" parent="Layers" unique_id=685883264]
+position = Vector2(0, 8)
+tile_map_data = PackedByteArray("AAALAAYAAAAGAAYAAAALAAcAAAADAAYAAAANAAcAAAAFAAYAAAAOAAcAAAAGAAYAAAAMAAcAAAAEAAYAAAAIAAcAAAAAAAYAAAAJAAcAAAABAAYAAAAKAAcAAAACAAYAAAAPAAcAAAAHAAYAAAAQAAcAAAAIAAYAAAARAAcAAAAJAAYAAAAGAAIAAAADAAYAAAAGAAMAAAAEAAYAAAAGAAQAAAADAAYAAAAGAAUAAAADAAYAAAAGAAEAAAAHAAYAAAAFAAEAAAAJAAYAAAACAAEAAAAJAAYAAAA=")
+tile_set = SubResource("TileSet_imayl")
+
+[node name="PipesLayer" type="TileMapLayer" parent="Layers" unique_id=257440360]
+tile_map_data = PackedByteArray("AAAAAAEAAAACAAMAAAABAAEAAAADAAMAAAAHAAEAAAAAAAMAAAAJAAEAAAAAAAMAAAADAAEAAAACAAMAAAAEAAEAAAAAAAMAAAAIAAEAAAAAAAUAAAAAAAAAAAAEAAUAAAABAAAAAAAEAAUAAAACAAAAAAAEAAUAAAADAAAAAAAEAAUAAAAEAAAAAAAEAAUAAAAFAAAAAAAEAAUAAAAHAAAAAAAEAAUAAAAJAAAAAAAEAAUAAAAIAAAAAAAEAAUAAAAGAAAAAAAEAAUAAAAGAP//AAAEAAUAAAA=")
+tile_set = SubResource("TileSet_2tr8x")
+
+[node name="Water" type="Node2D" parent="Layers/PipesLayer" unique_id=1332662157]
+show_behind_parent = true
+position = Vector2(416, -197)
+rotation = 1.5707964
+
+[node name="Node2D" parent="Layers/PipesLayer/Water" unique_id=1294021697 instance=ExtResource("7_wwlnq")]
+
+[node name="Node2D2" parent="Layers/PipesLayer/Water" unique_id=1867710810 instance=ExtResource("7_wwlnq")]
+position = Vector2(64, 0)
+
+[node name="Node2D3" parent="Layers/PipesLayer/Water" unique_id=980446478 instance=ExtResource("7_wwlnq")]
+position = Vector2(128, 0)
+
+[node name="Node2D4" parent="Layers/PipesLayer/Water" unique_id=1763627036 instance=ExtResource("7_wwlnq")]
+position = Vector2(191.99998, 0)
+
+[node name="Node2D5" parent="Layers/PipesLayer/Water" unique_id=1530560545 instance=ExtResource("7_wwlnq")]
+position = Vector2(255.99998, -3.0517578e-05)
+
+[node name="Water2" type="Node2D" parent="Layers/PipesLayer" unique_id=1876325752]
+show_behind_parent = true
+position = Vector2(352, 167)
+rotation = 4.712389
+
+[node name="Node2D" parent="Layers/PipesLayer/Water2" unique_id=806803932 instance=ExtResource("7_wwlnq")]
+
+[node name="Water3" type="Node2D" parent="Layers/PipesLayer" unique_id=2009794101]
+show_behind_parent = true
+position = Vector2(159, 167)
+rotation = 4.712389
+
+[node name="Node2D" parent="Layers/PipesLayer/Water3" unique_id=887802621 instance=ExtResource("7_wwlnq")]
+
+[node name="GroundLayer" type="TileMapLayer" parent="Layers" unique_id=319776540]
+tile_map_data = PackedByteArray("AAAAAAIAAAAAAAIAAAAAAAMAAAAAAAIAAAAAAAQAAAAAAAIAAAAAAAUAAAAAAAIAAAABAAIAAAAAAAIAAAABAAMAAAAAAAIAAAABAAQAAAAAAAIAAAABAAUAAAAAAAIAAAACAAIAAAAAAAIAAAACAAMAAAAAAAIAAAACAAQAAAAAAAIAAAACAAUAAAAAAAIAAAADAAIAAAAAAAIAAAADAAMAAAAAAAIAAAADAAQAAAAAAAIAAAADAAUAAAAAAAIAAAAEAAIAAAAAAAIAAAAEAAMAAAAAAAIAAAAEAAQAAAAAAAIAAAAEAAUAAAAAAAIAAAAFAAQAAAAAAAIAAAAFAAUAAAAAAAIAAAAGAAQAAAACAAYAAAAGAAUAAAACAAYAAAAHAAQAAAAAAAIAAAAHAAUAAAAAAAIAAAAIAAIAAAAAAAIAAAAJAAIAAAAAAAIAAAAKAAIAAAAAAAIAAAALAAIAAAAAAAIAAAALAAMAAAAAAAIAAAALAAQAAAAAAAIAAAAKAAQAAAAAAAIAAAAJAAQAAAAAAAIAAAAJAAUAAAAAAAIAAAAIAAQAAAAAAAIAAAAJAAMAAAAAAAIAAAAIAAMAAAAAAAIAAAAIAAUAAAAAAAIAAAAKAAUAAAAAAAIAAAALAAUAAAAAAAIAAAAKAAMAAAAAAAIAAAAKAAEAAAAAAAIAAAALAAEAAAAAAAIAAAAKAAAAAAAAAAIAAAALAAAAAAAAAAIAAAAKAP//AAAAAAIAAAALAP//AAAAAAIAAAAFAAIAAAAAAAIAAAAHAAIAAAAAAAIAAAAFAAMAAAAAAAIAAAAGAAMAAAAFAAYAAAAHAAMAAAAAAAIAAAAGAAEAAAAGAAYAAAAGAAAAAAAIAAYAAAAGAAIAAAACAAYAAAACAAEAAAAGAAYAAAAFAAEAAAAGAAYAAAA=")
+tile_set = SubResource("TileSet_qsuna")
+
+[node name="Sprite2D" type="Sprite2D" parent="Layers/GroundLayer" unique_id=1044974369]
+position = Vector2(160, 133)
+texture = ExtResource("6_o0bgn")
+region_enabled = true
+region_rect = Rect2(0, 396, 64, 10)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Layers/GroundLayer" unique_id=858266479]
+position = Vector2(352, 133)
+texture = ExtResource("6_o0bgn")
+region_enabled = true
+region_rect = Rect2(0, 396, 64, 10)
+
+[node name="PropsLayer" type="TileMapLayer" parent="Layers" unique_id=1094405149]
+tile_map_data = PackedByteArray("AACrAFkAAwAOAAMAAACsAFwAAwAOAAMAABCvAFoAAwAOAAMAAACuAFwAAwAOAAMAAACuAFIAAwAMAAAAAACnAFYAAwAOAAIAAAB4ABsAAwARAAAAAABbABoAAwAOAAMAAABbABwAAwAQAAAAAABVABwAAwAOAAMAABBVAB4AAwAQAAIAAAA=")
+tile_set = SubResource("TileSet_65i8f")
+
+[node name="Pipes2Layer" type="TileMapLayer" parent="Layers" unique_id=995406677]
+position = Vector2(0.23, -48.3)
+tile_map_data = PackedByteArray("AAAuAAEAAAAAAAQAADAuAAAAAAAAAAQAADAuAAIAAAAAAAQAADAuAAMAAAAAAAQAADAuAAQAAAAAAAQAADAuAAUAAAAAAAQAADAmAAEAAAAAAAQAAAAmAAAAAAAAAAQAAAAuAAYAAAAAAAQAADA=")
+tile_set = SubResource("TileSet_7ydh6")
+
+[node name="ValvePuzzlePipes" type="Node2D" parent="." unique_id=276010805]
+position = Vector2(29, 663)
+
+[node name="Sprite2D3" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=730960309]
+position = Vector2(188, -234)
+rotation = -1.5707964
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D2" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=160753053]
+position = Vector2(185, -226)
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(0, 0, 12, 12)
+
+[node name="Sprite2D4" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=1690226882]
+position = Vector2(171, -196)
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(0, 16, 16, 10)
+
+[node name="Sprite2D5" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=341885135]
+position = Vector2(171, -209)
+rotation = -1.5707964
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D15" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=1623969424]
+position = Vector2(267, -210)
+rotation = -1.5707964
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D16" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=1451144781]
+position = Vector2(267, -226)
+rotation = -1.5707964
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D9" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=812300544]
+position = Vector2(137, -175)
+rotation = -1.5707964
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D18" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=309268429]
+position = Vector2(137, -159)
+rotation = -1.5707964
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D19" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=1043462850]
+position = Vector2(137, -79)
+rotation = -1.5707964
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D21" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=1746111986]
+position = Vector2(137, -63)
+rotation = -1.5707964
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D45" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=1341749260]
+position = Vector2(137, -47)
+rotation = -1.5707964
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D22" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=1905159949]
+position = Vector2(137, -31)
+rotation = -1.5707964
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D23" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=1376778250]
+position = Vector2(137, -15)
+rotation = -1.5707964
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D51" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=1320368096]
+position = Vector2(137, -143)
+rotation = -1.5707964
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D52" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=610632680]
+position = Vector2(137, -127)
+rotation = -1.5707964
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D53" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=789354140]
+position = Vector2(137, -111)
+rotation = -1.5707964
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D54" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=906916139]
+position = Vector2(137, -95)
+rotation = -1.5707964
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D41" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=416009827]
+position = Vector2(267, -79)
+rotation = -1.5707964
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D42" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=530715678]
+position = Vector2(267, -47)
+rotation = -1.5707964
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D43" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=1595380836]
+position = Vector2(267, -31)
+rotation = -1.5707964
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D44" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=1354668422]
+position = Vector2(267, -15)
+rotation = -1.5707964
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D47" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=851413138]
+position = Vector2(203, 18)
+rotation = -1.5707964
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D48" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=1332138024]
+position = Vector2(203, 33)
+rotation = -1.5707964
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D49" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=733020244]
+position = Vector2(203, 49)
+rotation = -1.5707964
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D50" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=2117449589]
+position = Vector2(203, 65)
+rotation = -1.5707964
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D24" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=1475986541]
+position = Vector2(138, -1)
+scale = Vector2(-1, 1)
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 12)
+
+[node name="Sprite2D39" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=1390053829]
+position = Vector2(265, -64)
+rotation = -1.5707964
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(0, 16, 18, 12)
+
+[node name="Sprite2D46" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=601950134]
+position = Vector2(151, -63)
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D40" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=1200504402]
+position = Vector2(266, -1)
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 12)
+
+[node name="Sprite2D6" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=1094396909]
+position = Vector2(155, -193)
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D20" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=262957109]
+position = Vector2(140, -61)
+rotation = -1.5707964
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(46, 0, 18, 12)
+
+[node name="Sprite2D10" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=757801818]
+position = Vector2(187, -193)
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D11" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=355744936]
+position = Vector2(203, -193)
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D25" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=578792508]
+position = Vector2(154, 2)
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D26" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=694379707]
+position = Vector2(157, -63)
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D27" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=812058998]
+position = Vector2(170, 2)
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D28" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=1086024328]
+position = Vector2(171, -63)
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D29" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=1052949976]
+position = Vector2(186, 2)
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D30" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=2050224008]
+position = Vector2(187, -63)
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D31" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=1547684857]
+position = Vector2(202, 5)
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(48, 1, 16, 10)
+
+[node name="Sprite2D32" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=1116959679]
+position = Vector2(203, -63)
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D33" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=827556754]
+position = Vector2(218, 2)
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D34" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=1429039415]
+position = Vector2(219, -63)
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D35" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=1608024205]
+position = Vector2(234, 2)
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D36" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=1485014174]
+position = Vector2(235, -63)
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D37" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=1452256166]
+position = Vector2(250, 2)
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D38" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=1688625137]
+position = Vector2(251, -63)
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D12" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=1531382098]
+position = Vector2(219, -193)
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D13" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=1303651997]
+position = Vector2(235, -193)
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D14" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=2133357855]
+position = Vector2(251, -193)
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 6)
+
+[node name="Sprite2D7" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=1726375469]
+position = Vector2(140, -189)
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(34, 0, 14, 14)
+
+[node name="Sprite2D17" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=106410755]
+position = Vector2(174, -219)
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(34, 0, 14, 14)
+
+[node name="Sprite2D8" type="Sprite2D" parent="ValvePuzzlePipes" unique_id=1961122253]
+position = Vector2(265, -195)
+texture = ExtResource("9_k5ca5")
+region_enabled = true
+region_rect = Rect2(0, 0, 14, 14)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="ValvePuzzlePipes" unique_id=1027223355]
+texture_repeat = 2
+position = Vector2(267, -236)
+sprite_frames = SubResource("SpriteFrames_2tr8x")
+frame_progress = 0.66943103
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="ValvePuzzlePipes" unique_id=777313481]
+texture_repeat = 2
+position = Vector2(267, -89)
+sprite_frames = SubResource("SpriteFrames_2tr8x")
+frame_progress = 0.54058826
+
+[node name="Valve1" parent="." unique_id=825065482 instance=ExtResource("11_1g6k8")]
+position = Vector2(19, 352)
+
+[node name="Valve2" parent="." unique_id=891405599 instance=ExtResource("11_1g6k8")]
+position = Vector2(84, 351)
+valve_id = "V2"
+
+[node name="Valve3" parent="." unique_id=1266735120 instance=ExtResource("11_1g6k8")]
+position = Vector2(146, 353)
+valve_id = "V3"
+
+[node name="Valve4" parent="." unique_id=1194892538 instance=ExtResource("11_1g6k8")]
+position = Vector2(221, 353)
+valve_id = "V4"
+
+[node name="Valve5" parent="." unique_id=1401522541 instance=ExtResource("11_1g6k8")]
+position = Vector2(295, 352)
+valve_id = "V5"
+
+[node name="Valve6" parent="." unique_id=903101352 instance=ExtResource("11_1g6k8")]
+position = Vector2(365, 350)
+valve_id = "V6"
+
+[node name="Player" parent="." unique_id=2114017779 instance=ExtResource("12_khx4x")]
+position = Vector2(-64, 145)
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" parent="Player" index="1" unique_id=398866832]
+position = Vector2(0, 0)
+animation = &"walk"
+
+[node name="CollisionShape2D" parent="Player" index="2" unique_id=1929554871]
+position = Vector2(0, 0)
+
+[node name="InteractionDetector" parent="Player" index="3" unique_id=1248960068]
+position = Vector2(0, 0)
+
+[node name="Xiu" parent="." unique_id=1793017041 instance=ExtResource("13_6y2ej")]
+z_index = 1
+position = Vector2(23, 143)
+
+[node name="AnimatedSprite2D" parent="Xiu" index="0" unique_id=224542822]
+autoplay = "walk"
+frame_progress = 0.0
+
+[node name="SewerMarker" parent="." unique_id=1224443294 instance=ExtResource("14_d1dym")]
+position = Vector2(51, 226)
+marker_tag = "sewer"
+target_scene_path = "uid://6j3wu1a1wl4v"
+manhole_sfx = ExtResource("15_ps0kd")
+
+[node name="XD_Marker" parent="." unique_id=1639969450 instance=ExtResource("14_d1dym")]
+position = Vector2(680, 29)
+marker_tag = "xd_house"
+target_scene_path = "uid://b7lyl83biay8j"
+
+[node name="Manhole" type="Sprite2D" parent="XD_Marker" unique_id=1317833857]
+texture_filter = 1
+scale = Vector2(1.5748031, 1.5748031)
+texture = SubResource("AtlasTexture_wjsfc")
+script = ExtResource("16_mwi54")
+
+[node name="Area2D" type="Area2D" parent="XD_Marker/Manhole" unique_id=322382585]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("17_n15uc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="XD_Marker/Manhole/Area2D" unique_id=111684786]
+shape = SubResource("CircleShape2D_6nsy3")
+
+[node name="WaypointMarker" parent="XD_Marker/Manhole" unique_id=551483526 instance=ExtResource("18_k0th4")]
+visible = false
+position = Vector2(680.00006, 60.999996)
+rotation = 4.713157
+
+[node name="DialogueStateContext" type="Node" parent="XD_Marker/Manhole/WaypointMarker" unique_id=1424484716 node_paths=PackedStringArray("target")]
+script = ExtResource("19_6tqjn")
+alias = "waypoint"
+target = NodePath("..")
+metadata/_custom_type_script = "uid://cd3222nx3y3k5"
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=733670761]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=2125572957]
+position = Vector2(-6, 247.375)
+shape = SubResource("RectangleShape2D_rphhr")
+
+[node name="BottomWall" type="StaticBody2D" parent="." unique_id=1340558835]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall" unique_id=1606830100]
+position = Vector2(357.5, 390)
+shape = SubResource("RectangleShape2D_65i8f")
+
+[node name="TopWall" type="StaticBody2D" parent="." unique_id=1114188330]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall" unique_id=209137702]
+position = Vector2(682, -45)
+shape = SubResource("RectangleShape2D_kh30o")
+
+[editable path="Player"]
+[editable path="Xiu"]

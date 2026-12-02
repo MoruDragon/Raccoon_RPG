@@ -16,6 +16,9 @@ func set_dialogue_cue(cue: String):
 
 
 func play_dialogue():
+	if current_dialogue_resource == null:
+		push_error("[CutsceneManager] current_dialogue_resource is null for cue: %s" % current_dialogue_cue)
+		return
 	print("Playing dialogue: %s" % current_dialogue_resource)
 	DialogueManager.show_dialogue_balloon(current_dialogue_resource, current_dialogue_cue, [self])
 

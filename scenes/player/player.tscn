@@ -269,7 +269,7 @@ radius = 0.99999994
 height = 22.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2tr8x"]
-radius = 45.0
+radius = 32.0
 
 [node name="Player" type="CharacterBody2D" unique_id=2114017779 groups=["Player"]]
 collision_layer = 2
@@ -286,9 +286,8 @@ frame_progress = 0.4878058
 texture_filter = 1
 position = Vector2(0, -9)
 sprite_frames = SubResource("SpriteFrames_2tr8x")
-animation = &"glide_idle"
+animation = &"glide_fly"
 autoplay = "idle"
-frame_progress = 0.56782883
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1929554871]
 position = Vector2(0, -1)
@@ -301,5 +300,5 @@ collision_layer = 4
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionDetector" unique_id=1826520272]
-position = Vector2(0, 9)
+position = Vector2(0, 4)
 shape = SubResource("CircleShape2D_2tr8x")

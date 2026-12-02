@@ -41,14 +41,19 @@ func _create_default_save() -> void:
 		"V1": false,
 		"V2": false,
 		"V3": false,
-		"V4": false
+		"V4": false,
+		"V5": false,
+		"V6": false
 	}
+	save_data.tutorial_valve_solved = false
+	save_data.valve_puzzle_solved = false
+	save_data.valve_puzzle_good = false
 
 
 func _load_save_state() -> void:
 	if not save_data.valve_puzzle_states.is_empty():
 		ValvePuzzleManager.valve_states = save_data.valve_puzzle_states.duplicate()
-		ValvePuzzleManager.evaluate_puzzle()
+		ValvePuzzleManager.sync_to_scene_valves()
 
 
 func _unhandled_input(event: InputEvent) -> void:

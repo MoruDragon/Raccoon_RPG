@@ -208,11 +208,34 @@ Roro: You know, I think I'm actually getting better at fixing these pipes!
 Roro: ARGHHH, WHY'S IT SO HARDDDD.
 Roro: Who made this. WHO? I DEMAND ANSWERS!! 
 Roro: Where's Mamdani when you REALLY need him?
-# solved 2nd valve puzzle 
+=> END
+
+~ pipe_trouble_2
+$> pause_to_play_cutscene_anim("water_gone_2_good")
+# solved 2nd valve puzzle with good end 
 #mischievous roro expression
 Roro: YES! I’M IN!
 Roro: FEAR NOT, XIU, FOR I WILL SAVE YOU FROM THE RAT KING! 
-# You enter the now solved valve and are met with THE RAT KING. 
+# You enter the now solved valve and are met with THE RAT KINGEND
+=> END
+
+~ pipe_trouble_3
+$> pause_to_play_cutscene_anim("water_gone_2_bad")
+# solved 2nd valve puzzle with bad end
+#mischievous roro expression
+Roro: YES! I’M IN!
+Roro: FEAR NOT, XIU, FOR I WILL SAVE YOU FROM THE RAT KING! 
+# You enter the now solved valve and are met with THE RAT KINGEND
+=> END
+
+~ pipe_trouble_4
+$> pause_to_play_cutscene_anim("water_gone_2_bad_2")
+# 2nd valve puzzle pipe burst
+#mischievous roro expression
+Roro: YES! I’M IN!
+Roro: FEAR NOT, XIU, FOR I WILL SAVE YOU FROM THE RAT KING! 
+# You enter the now solved valve and are met with THE RAT KINGEND
+=> END
 
 #neutral roro expression
 Rat King: Who goes there? 

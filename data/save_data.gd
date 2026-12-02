@@ -16,5 +16,10 @@ class_name SaveData
 	"V1": false,
 	"V2": false,
 	"V3": false,
-	"V4": false
+	"V4": false,
+	"V5": false,
+	"V6": false
 }
+@export var tutorial_valve_solved := false
+@export var valve_puzzle_solved := false
+@export var valve_puzzle_good := false

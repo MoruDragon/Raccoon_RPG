@@ -1371,7 +1371,6 @@ metadata/_edit_group_ = true
 [node name="AnimatedSprite2D" parent="Player" index="1" unique_id=398866832]
 position = Vector2(0, 0)
 animation = &"walk"
-frame_progress = 0.0
 
 [node name="CollisionShape2D" parent="Player" index="2" unique_id=1929554871]
 position = Vector2(0, 0)

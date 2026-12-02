@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://bs0qs43w3s2q5"]
 
-[ext_resource type="Script" uid="uid://quoto767oqc5" path="res://scenes/valve_puzzle/water.gd" id="1_7wcun"]
-[ext_resource type="Script" uid="uid://0srledbuux74" path="res://scenes/valve_puzzle/water_toggle.gd" id="1_dcmoc"]
 [ext_resource type="Texture2D" uid="uid://tnmdwpr85aes" path="res://assets/map_tile_spritesheet.png" id="2_dcmoc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qmoj4"]
@@ -72,12 +70,10 @@ animations = [{
 size = Vector2(64, 64)
 
 [node name="Node2D" type="StaticBody2D" unique_id=1294021697]
-script = ExtResource("1_dcmoc")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=63132113]
 sprite_frames = SubResource("SpriteFrames_2tr8x")
 frame_progress = 0.17773362
-script = ExtResource("1_7wcun")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1265101563]
 shape = SubResource("RectangleShape2D_2tr8x")
