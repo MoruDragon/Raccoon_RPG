@@ -14,6 +14,7 @@ Roro: Is this edible?
 After a few misplaced bites and lots of confusion, the RV plane was finally assembled and you prepare to take flight up to Pigeon Land.
 Roro: Okay, I totally got this. I'm not nervous at all. 
 Roro: Why would I be? It's not like I've been stuck on land my entire life. I'm actually THE flying expert!!!
+$> play_cutscene_anim("roro_spin ")
 # cue player to walk to glowing square / area to fly up??
 
 You take a deep breath and start running down the sidewalk. With a final push of your backpaws, the plane wings start to glow and your paws start lifting off the ground.
