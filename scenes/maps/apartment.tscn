@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dmyf764k145td" path="res://scenes/npc/pigeon_npc.tscn" id="7_lcctq"]
 [ext_resource type="PackedScene" uid="uid://dwogrin0v6kld" path="res://scenes/npc/pigeon_r1.tscn" id="9_ldthj"]
 [ext_resource type="PackedScene" uid="uid://kpdqd1vgjsy2" path="res://scenes/npc/pigeon_r3.tscn" id="10_dhsr6"]
+[ext_resource type="PackedScene" uid="uid://bt7htwjwtlro4" path="res://scenes/wire_puzzle/wire_box.tscn" id="13_cjt8e"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dya85"]
 texture = ExtResource("3_4iv3c")
@@ -1201,6 +1202,11 @@ position = Vector2(65, 112)
 
 [node name="Guide Bird" parent="Birds" unique_id=1643543716 instance=ExtResource("7_dutlp")]
 position = Vector2(192, 47)
+
+[node name="WireBox" parent="." unique_id=113317979 instance=ExtResource("13_cjt8e")]
+position = Vector2(196, 15)
+puzzle_id = "wire_2"
+right_port_order = Array[int]([4, 3, 0, 1, 2])
 
 [editable path="OpeningCutscene"]
 [editable path="Player"]

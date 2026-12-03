@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://cndxq4rqsbjlh" path="res://scenes/spawn_marker/spawn_marker.tscn" id="5_v0txs"]
 [ext_resource type="PackedScene" uid="uid://dmyf764k145td" path="res://scenes/npc/pigeon_npc.tscn" id="6_5k5ty"]
 [ext_resource type="PackedScene" uid="uid://c4j313gclo7q5" path="res://scenes/player/player.tscn" id="6_m6170"]
+[ext_resource type="PackedScene" uid="uid://bt7htwjwtlro4" path="res://scenes/wire_puzzle/wire_box.tscn" id="11_m6170"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5k5ty"]
 texture = ExtResource("3_0md7l")
@@ -2169,6 +2170,9 @@ tile_set = SubResource("TileSet_rphhr")
 position = Vector2(0, -5)
 tile_map_data = PackedByteArray("AAAYAAIAAAAFAAMAAADx//3/AAAAAAAAAADg//3/AAANAAAAAADm//r/AAAFAAMAAAA=")
 tile_set = SubResource("TileSet_u1icn")
+
+[node name="WireBox" parent="." unique_id=113317979 instance=ExtResource("11_m6170")]
+position = Vector2(196, 15)
 
 [node name="Ysort" type="Node2D" parent="." unique_id=680801676]
 y_sort_enabled = true

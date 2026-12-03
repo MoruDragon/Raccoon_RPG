@@ -1,0 +1,214 @@
+[gd_scene format=3 uid="uid://hjp41wo5d8qd"]
+
+[ext_resource type="Script" uid="uid://7henseldkkl2" path="res://scenes/wire_puzzle/wire_puzzle.gd" id="1_rl0lc"]
+[ext_resource type="Texture2D" uid="uid://deitqxmkud6j5" path="res://assets/pipe_spritesheet.png" id="2_qwph6"]
+[ext_resource type="Script" uid="uid://dosogsfr16ovf" path="res://scenes/wire_puzzle/wire_port.gd" id="2_rl0lc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w1u6r"]
+atlas = ExtResource("2_qwph6")
+region = Rect2(19, 7, 11, 4)
+filter_clip = true
+
+[node name="WirePuzzleUI" type="Control" unique_id=152041874 node_paths=PackedStringArray("left_ports", "right_ports", "active_wire", "completed_lines_parent")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rl0lc")
+wire_spritesheet = ExtResource("2_qwph6")
+left_ports = [NodePath("LeftPorts/Port1"), NodePath("LeftPorts/Port2"), NodePath("LeftPorts/Port3"), NodePath("LeftPorts/Port4"), NodePath("LeftPorts/Port5")]
+right_ports = [NodePath("RightPorts/Port3"), NodePath("RightPorts/Port1"), NodePath("RightPorts/Port5"), NodePath("RightPorts/Port4"), NodePath("RightPorts/Port2")]
+active_wire = NodePath("ActiveWire")
+completed_lines_parent = NodePath("CompletedLines")
+
+[node name="Screen Dimmer" type="ColorRect" parent="." unique_id=1480557506]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.21568628)
+
+[node name="Greyblock Background" type="ColorRect" parent="." unique_id=1225275795]
+layout_mode = 0
+offset_left = 260.0
+offset_top = 37.0
+offset_right = 882.0
+offset_bottom = 508.0
+color = Color(0.38170326, 0.38170323, 0.38170317, 1)
+
+[node name="Background" type="Sprite2D" parent="." unique_id=943155232]
+
+[node name="LeftPorts" type="VBoxContainer" parent="." unique_id=952814157]
+layout_mode = 0
+offset_left = 270.0
+offset_top = 44.0
+offset_right = 334.0
+offset_bottom = 504.0
+theme_override_constants/separation = 54
+
+[node name="Port1" type="Control" parent="LeftPorts" unique_id=789873039]
+custom_minimum_size = Vector2(64, 48)
+layout_mode = 2
+script = ExtResource("2_rl0lc")
+wire_id = "p1"
+
+[node name="GreyboxPort" type="ColorRect" parent="LeftPorts/Port1" unique_id=1745891389]
+custom_minimum_size = Vector2(64, 48)
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.65012825, 0.6501283, 0.65012825, 1)
+
+[node name="Port2" type="Control" parent="LeftPorts" unique_id=289208143]
+custom_minimum_size = Vector2(64, 48)
+layout_mode = 2
+script = ExtResource("2_rl0lc")
+wire_id = "p2"
+
+[node name="GreyboxPort" type="ColorRect" parent="LeftPorts/Port2" unique_id=1852933751]
+custom_minimum_size = Vector2(64, 48)
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.65012825, 0.6501283, 0.65012825, 1)
+
+[node name="Port3" type="Control" parent="LeftPorts" unique_id=1172752252]
+custom_minimum_size = Vector2(64, 48)
+layout_mode = 2
+script = ExtResource("2_rl0lc")
+wire_id = "p3"
+
+[node name="GreyboxPort" type="ColorRect" parent="LeftPorts/Port3" unique_id=928845860]
+custom_minimum_size = Vector2(64, 48)
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.65012825, 0.6501283, 0.65012825, 1)
+
+[node name="Port4" type="Control" parent="LeftPorts" unique_id=1932021627]
+custom_minimum_size = Vector2(64, 48)
+layout_mode = 2
+script = ExtResource("2_rl0lc")
+wire_id = "p4"
+
+[node name="GreyboxPort" type="ColorRect" parent="LeftPorts/Port4" unique_id=1363490282]
+custom_minimum_size = Vector2(64, 48)
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.65012825, 0.6501283, 0.65012825, 1)
+
+[node name="Port5" type="Control" parent="LeftPorts" unique_id=1726383871]
+custom_minimum_size = Vector2(64, 48)
+layout_mode = 2
+script = ExtResource("2_rl0lc")
+wire_id = "p5"
+
+[node name="GreyboxPort" type="ColorRect" parent="LeftPorts/Port5" unique_id=1051264682]
+custom_minimum_size = Vector2(64, 48)
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.65012825, 0.6501283, 0.65012825, 1)
+
+[node name="RightPorts" type="VBoxContainer" parent="." unique_id=953448677]
+layout_mode = 0
+offset_left = 809.0
+offset_top = 44.0
+offset_right = 873.0
+offset_bottom = 500.0
+theme_override_constants/separation = 54
+
+[node name="Port1" type="Control" parent="RightPorts" unique_id=1726404907]
+custom_minimum_size = Vector2(64, 48)
+layout_mode = 2
+script = ExtResource("2_rl0lc")
+wire_id = "p1"
+is_right_side = true
+
+[node name="GreyboxPort" type="ColorRect" parent="RightPorts/Port1" unique_id=1823405662]
+custom_minimum_size = Vector2(64, 48)
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.65012825, 0.6501283, 0.65012825, 1)
+
+[node name="Port2" type="Control" parent="RightPorts" unique_id=1054964427]
+custom_minimum_size = Vector2(64, 48)
+layout_mode = 2
+script = ExtResource("2_rl0lc")
+wire_id = "p2"
+is_right_side = true
+
+[node name="GreyboxPort" type="ColorRect" parent="RightPorts/Port2" unique_id=939691247]
+custom_minimum_size = Vector2(64, 48)
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.65012825, 0.6501283, 0.65012825, 1)
+
+[node name="Port3" type="Control" parent="RightPorts" unique_id=1985748596]
+custom_minimum_size = Vector2(64, 48)
+layout_mode = 2
+script = ExtResource("2_rl0lc")
+wire_id = "p3"
+is_right_side = true
+
+[node name="GreyboxPort" type="ColorRect" parent="RightPorts/Port3" unique_id=1034076232]
+custom_minimum_size = Vector2(64, 48)
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.65012825, 0.6501283, 0.65012825, 1)
+
+[node name="Port4" type="Control" parent="RightPorts" unique_id=2017079234]
+custom_minimum_size = Vector2(64, 48)
+layout_mode = 2
+script = ExtResource("2_rl0lc")
+wire_id = "p4"
+is_right_side = true
+
+[node name="GreyboxPort" type="ColorRect" parent="RightPorts/Port4" unique_id=1505122057]
+custom_minimum_size = Vector2(64, 48)
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.65012825, 0.6501283, 0.65012825, 1)
+
+[node name="Port5" type="Control" parent="RightPorts" unique_id=126088281]
+custom_minimum_size = Vector2(64, 48)
+layout_mode = 2
+script = ExtResource("2_rl0lc")
+wire_id = "p5"
+is_right_side = true
+
+[node name="GreyboxPort" type="ColorRect" parent="RightPorts/Port5" unique_id=73793149]
+custom_minimum_size = Vector2(64, 48)
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.65012825, 0.6501283, 0.65012825, 1)
+
+[node name="ActiveWire" type="Line2D" parent="." unique_id=2001683905]
+texture = SubResource("AtlasTexture_w1u6r")
+texture_mode = 1
+joint_mode = 2
+begin_cap_mode = 1
+end_cap_mode = 1
+
+[node name="CompletedLines" type="Node2D" parent="." unique_id=1399854163]

@@ -23,3 +23,5 @@ class_name SaveData
 @export var tutorial_valve_solved := false
 @export var valve_puzzle_solved := false
 @export var valve_puzzle_good := false
+@export var wire_puzzle_1_solved := false
+@export var wire_puzzle_2_solved := false
