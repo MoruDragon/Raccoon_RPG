@@ -11,3 +11,5 @@ extends Resource
 @export var name_color: Color = Color.BLACK
 ## Color of the dialogue text.
 @export var dialogue_color: Color = Color.BLACK
+@export var voice_blip: AudioStream
+@export var voice_blip_gap: float = 0.15

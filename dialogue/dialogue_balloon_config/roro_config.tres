@@ -2,7 +2,10 @@
 
 [ext_resource type="Script" uid="uid://dyg777gq7s1ij" path="res://dialogue/dialogue_balloon_config/dialogue_balloon_config.gd" id="1_5vdds"]
 [ext_resource type="StyleBox" uid="uid://dluk1luet13wf" path="res://dialogue/dialogue_balloon_config/panels/roro_stylebox.tres" id="1_hpykx"]
+[ext_resource type="AudioStream" uid="uid://fkkljyfgb645" path="res://audio/Voices/Narrator Voice Shorter.wav" id="3_jsjli"]
 
 [resource]
 script = ExtResource("1_5vdds")
+voice_blip = ExtResource("3_jsjli")
+voice_blip_gap = 0.05
 metadata/_custom_type_script = "uid://dyg777gq7s1ij"
