@@ -50,6 +50,7 @@ func _create_default_save() -> void:
 	save_data.valve_puzzle_good = false
 	save_data.wire_puzzle_1_solved = false
 	save_data.wire_puzzle_2_solved = false
+	save_data.wire_puzzle_states = {}
 
 
 func _load_save_state() -> void:

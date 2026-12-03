@@ -52,6 +52,10 @@ func open_wire_puzzle(puzzle_id: String = "wire_1", right_order: Array[int] = []
 	if not right_order.is_empty():
 		puzzle.set_right_port_order(right_order)
 
+	var saved_wires: Dictionary = GameState.save_data.wire_puzzle_states.get(puzzle_id, {})
+	if not saved_wires.is_empty():
+		puzzle.load_connections(saved_wires)
+
 	var player: Node = GameState.player
 	var was_locked: bool = false
 	if player != null and "is_talking" in player:
@@ -63,11 +67,16 @@ func open_wire_puzzle(puzzle_id: String = "wire_1", right_order: Array[int] = []
 
 	var completed: bool = await puzzle.puzzle_finished
 
+	# Save current wire layout (correct, wrong, or partial) when exiting or solving.
+	GameState.save_data.wire_puzzle_states[puzzle_id] = puzzle.get_connections()
 	if completed:
 		if puzzle_id == "wire_1":
 			GameState.save_data.wire_puzzle_1_solved = true
 		elif puzzle_id == "wire_2":
 			GameState.save_data.wire_puzzle_2_solved = true
+
+	# Uncomment the line below to write savedata.tres to disk immediately on exit.
+	# GameState.save_game()
 
 	layer.queue_free()
 

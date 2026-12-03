@@ -25,3 +25,4 @@ class_name SaveData
 @export var valve_puzzle_good := false
 @export var wire_puzzle_1_solved := false
 @export var wire_puzzle_2_solved := false
+@export var wire_puzzle_states: Dictionary = {}

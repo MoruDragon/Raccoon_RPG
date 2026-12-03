@@ -3,13 +3,18 @@
 [ext_resource type="Script" uid="uid://7henseldkkl2" path="res://scenes/wire_puzzle/wire_puzzle.gd" id="1_rl0lc"]
 [ext_resource type="Texture2D" uid="uid://deitqxmkud6j5" path="res://assets/pipe_spritesheet.png" id="2_qwph6"]
 [ext_resource type="Script" uid="uid://dosogsfr16ovf" path="res://scenes/wire_puzzle/wire_port.gd" id="2_rl0lc"]
+[ext_resource type="Texture2D" uid="uid://b5so23w8dcclg" path="res://assets/wires.png" id="4_w1u6r"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w1u6r"]
 atlas = ExtResource("2_qwph6")
 region = Rect2(19, 7, 11, 4)
 filter_clip = true
 
-[node name="WirePuzzleUI" type="Control" unique_id=152041874 node_paths=PackedStringArray("left_ports", "right_ports", "active_wire", "completed_lines_parent")]
+[sub_resource type="AtlasTexture" id="AtlasTexture_2tr8x"]
+atlas = ExtResource("4_w1u6r")
+region = Rect2(31, 157, 192, 68)
+
+[node name="WirePuzzleUI" type="Control" unique_id=152041874 node_paths=PackedStringArray("left_ports", "right_ports", "active_wire", "completed_lines_parent", "exit_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,6 +27,7 @@ left_ports = [NodePath("LeftPorts/Port1"), NodePath("LeftPorts/Port2"), NodePath
 right_ports = [NodePath("RightPorts/Port3"), NodePath("RightPorts/Port1"), NodePath("RightPorts/Port5"), NodePath("RightPorts/Port4"), NodePath("RightPorts/Port2")]
 active_wire = NodePath("ActiveWire")
 completed_lines_parent = NodePath("CompletedLines")
+exit_button = NodePath("WireExitButton")
 
 [node name="Screen Dimmer" type="ColorRect" parent="." unique_id=1480557506]
 layout_mode = 1
@@ -212,3 +218,12 @@ begin_cap_mode = 1
 end_cap_mode = 1
 
 [node name="CompletedLines" type="Node2D" parent="." unique_id=1399854163]
+
+[node name="WireExitButton" type="Button" parent="." unique_id=1841674381]
+custom_minimum_size = Vector2(192, 68)
+layout_mode = 0
+offset_left = 480.0
+offset_top = 531.0
+offset_right = 680.0
+offset_bottom = 607.0
+icon = SubResource("AtlasTexture_2tr8x")
