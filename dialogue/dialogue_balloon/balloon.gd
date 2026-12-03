@@ -119,6 +119,7 @@ const BALLOON_CONFIG: Dictionary[String, DialogueBalloonConfig] = {
 
 func _ready() -> void:
 	balloon.hide()
+	dialogue_label.spoke.connect(_on_dialogue_label_spoke)
 	Engine.get_singleton("DialogueManager").mutated.connect(_on_mutated)
 
 	# If the responses menu doesn't have a next action set, use this one
@@ -320,9 +321,31 @@ func _update_character_portrait() -> void:
 		character_label.add_theme_color_override("default_color", config.name_color)
 		dialogue_label.add_theme_color_override("default_color", config.dialogue_color)
 
+var next_voice_blip_at_ms: int = 0
 
 #region Signals
 
+func _on_dialogue_label_spoke(letter: String, _letter_index: int, _speed: float) -> void:
+	if dialogue_line == null or dialogue_line.has_tag("voice"):
+		return
+	if letter.strip_edges().is_empty() or letter in ".,!?…":
+		return
+
+	var speaker := dialogue_line.character.to_lower()
+	if speaker.is_empty():
+		return
+
+	var config: DialogueBalloonConfig = BALLOON_CONFIG.get(speaker)
+	if config == null or config.voice_blip == null:
+		return
+
+	var now_ms := Time.get_ticks_msec()
+	if now_ms < next_voice_blip_at_ms:
+		return
+
+	AudioManager.play_dialogue_blip(config.voice_blip)
+	var interval := config.voice_blip.get_length() + config.voice_blip_gap
+	next_voice_blip_at_ms = now_ms + ceili(interval * 1000.0)
 
 func _on_mutation_cooldown_timeout() -> void:
 	if will_hide_balloon:
