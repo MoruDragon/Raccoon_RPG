@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://wy4ft0eljmal"]
+
+[ext_resource type="Texture2D" uid="uid://dibmea8gocfpt" path="res://assets/main_menu1.png" id="1_0ebjn"]
+[ext_resource type="Script" uid="uid://5mluwhxw2eqa" path="res://scenes/main_menu/main_menu.gd" id="1_ob46e"]
+[ext_resource type="Texture2D" uid="uid://i5ocpsert6nu" path="res://assets/title_text.png" id="2_ob46e"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_uqeha"]
+load_path = "res://.godot/imported/buttons4.png-ba18c7eb57b408495165e491fae710d7.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rphhr"]
+atlas = SubResource("CompressedTexture2D_uqeha")
+region = Rect2(13.376907, 74.18741, 100.25058, 38.38423)
+
+[node name="MainMenu" type="Control" unique_id=69838264]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ob46e")
+
+[node name="Background image" type="TextureRect" parent="." unique_id=158380058]
+layout_mode = 0
+offset_right = 1156.0
+offset_bottom = 649.0
+texture = ExtResource("1_0ebjn")
+
+[node name="Title text" type="TextureRect" parent="." unique_id=1419438764]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 7.0
+offset_right = 503.66492
+offset_bottom = 387.0
+texture = ExtResource("2_ob46e")
+expand_mode = 1
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=873029425]
+layout_mode = 0
+offset_left = 475.0
+offset_top = 487.0
+offset_right = 681.39996
+offset_bottom = 571.0
+texture_normal = SubResource("AtlasTexture_rphhr")
+texture_pressed = SubResource("AtlasTexture_rphhr")
+texture_hover = SubResource("AtlasTexture_rphhr")
+texture_disabled = SubResource("AtlasTexture_rphhr")
+texture_focused = SubResource("AtlasTexture_rphhr")
+stretch_mode = 0
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
