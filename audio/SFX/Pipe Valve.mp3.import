@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c2ppx364rdrua"
+path="res://.godot/imported/Pipe Valve.mp3-4dd7aec3becb8a9514e73bdabdaf82cf.mp3str"
+
+[deps]
+
+source_file="res://audio/SFX/Pipe Valve.mp3"
+dest_files=["res://.godot/imported/Pipe Valve.mp3-4dd7aec3becb8a9514e73bdabdaf82cf.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

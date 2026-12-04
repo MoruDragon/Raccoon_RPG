@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://c4j313gclo7q5" path="res://scenes/player/player.tscn" id="12_ewqrr"]
 [ext_resource type="PackedScene" uid="uid://cndxq4rqsbjlh" path="res://scenes/spawn_marker/spawn_marker.tscn" id="13_flool"]
 [ext_resource type="AudioStream" uid="uid://cg0e3uuw72wsi" path="res://audio/SFX/Sewer Manhole.mp3" id="14_pga2n"]
+[ext_resource type="AudioStream" uid="uid://befdh6lddy8ob" path="res://audio/SFX/Chomp.mp3" id="15_h4pg4"]
 [ext_resource type="PackedScene" uid="uid://blwak2v673h22" path="res://scenes/cutscenes/waypoint_marker.tscn" id="15_uuhgi"]
 [ext_resource type="Script" uid="uid://cd3222nx3y3k5" path="res://addons/dialogue_manager/nodes/context/dialogue_state_context.gd" id="16_5igof"]
 [ext_resource type="Script" uid="uid://btupklh2ernvj" path="res://scenes/npc/flavor_text.gd" id="17_fnyfp"]
@@ -725,6 +726,7 @@ texture = SubResource("AtlasTexture_k5lje")
 script = ExtResource("9_5us75")
 dialogue_resource = ExtResource("10_3vnw1")
 item_id = "ate_the_pizza"
+use_sfx = ExtResource("15_h4pg4")
 
 [node name="Area2D" type="Area2D" parent="Interactables/Pizza" unique_id=676388685]
 collision_layer = 4

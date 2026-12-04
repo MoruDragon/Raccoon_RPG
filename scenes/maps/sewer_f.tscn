@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://bs0qs43w3s2q5" path="res://scenes/valve_puzzle/water.tscn" id="8_14n0g"]
 [ext_resource type="Texture2D" uid="uid://deitqxmkud6j5" path="res://assets/pipe_spritesheet.png" id="9_vxxps"]
 [ext_resource type="Texture2D" uid="uid://bxofbbhse4ar6" path="res://assets/emote_spritesheet.png" id="10_ekbp3"]
+[ext_resource type="AudioStream" uid="uid://c2ppx364rdrua" path="res://audio/SFX/Pipe Valve.mp3" id="12_5f56w"]
 [ext_resource type="PackedScene" uid="uid://blwak2v673h22" path="res://scenes/cutscenes/waypoint_marker.tscn" id="13_onaxd"]
 [ext_resource type="Script" uid="uid://sxljoefs0fn6" path="res://scenes/npc/item.gd" id="13_xrnme"]
 [ext_resource type="Script" uid="uid://bfwjf8igkajio" path="res://scenes/npc/interaction_area.gd" id="14_5f56w"]
@@ -890,18 +891,22 @@ frame_progress = 0.54058826
 
 [node name="Valve1" parent="." unique_id=825065482 instance=ExtResource("7_qsuna")]
 position = Vector2(291, 338)
+valve_turn_sfx = ExtResource("12_5f56w")
 
 [node name="Valve2" parent="." unique_id=891405599 instance=ExtResource("7_qsuna")]
 position = Vector2(357, 148)
 valve_id = "V2"
+valve_turn_sfx = ExtResource("12_5f56w")
 
 [node name="Valve3" parent="." unique_id=1266735120 instance=ExtResource("7_qsuna")]
 position = Vector2(222, 276)
 valve_id = "V3"
+valve_turn_sfx = ExtResource("12_5f56w")
 
 [node name="Valve4" parent="." unique_id=1194892538 instance=ExtResource("7_qsuna")]
 position = Vector2(358, 277)
 valve_id = "V4"
+valve_turn_sfx = ExtResource("12_5f56w")
 
 [node name="Player" parent="." unique_id=2114017779 instance=ExtResource("2_uf3e1")]
 position = Vector2(-64, 145)

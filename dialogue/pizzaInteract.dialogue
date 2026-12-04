@@ -4,6 +4,7 @@ if not GameState.save_data.ate_the_pizza
 	Eat the Pizza?
 	- Eat It
 		$> GameState.save_data.ate_the_pizza = true
+		$> play_use_sfx()
 		=> end_dialogue
 	- Step Away => end_dialogue
 else
