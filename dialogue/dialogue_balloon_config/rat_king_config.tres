@@ -2,8 +2,11 @@
 
 [ext_resource type="Script" uid="uid://dyg777gq7s1ij" path="res://dialogue/dialogue_balloon_config/dialogue_balloon_config.gd" id="1_8mlqn"]
 [ext_resource type="StyleBox" uid="uid://im5u24gyd5xr" path="res://dialogue/dialogue_balloon_config/panels/rat_king_stylebox.tres" id="1_ra5kl"]
+[ext_resource type="AudioStream" uid="uid://cc316h1y5555b" path="res://audio/Voices/Rat King Voice.wav" id="3_w5pih"]
 
 [resource]
 script = ExtResource("1_8mlqn")
 panel = ExtResource("1_ra5kl")
+voice_blip = ExtResource("3_w5pih")
+voice_blip_gap = 0.05
 metadata/_custom_type_script = "uid://dyg777gq7s1ij"
