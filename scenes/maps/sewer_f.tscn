@@ -987,6 +987,7 @@ shape = SubResource("RectangleShape2D_6nsy3")
 
 [node name="RiverFlow" type="AudioStreamPlayer" parent="." unique_id=1838075285]
 stream = ExtResource("21_wjsfc")
+volume_db = -3.0
 
 [connection signal="animation_started" from="OpeningCutscene/AnimationPlayer" to="." method="_on_animation_player_animation_started"]
 

@@ -1,0 +1,15 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://d23qbora1kndu"]
+
+[ext_resource type="Texture2D" uid="uid://bf654pud28nvl" path="res://assets/npc_n_xius_dad.png" id="1_v36bp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_plyiw"]
+atlas = ExtResource("1_v36bp")
+region = Rect2(2, 5, 92, 87)
+
+[resource]
+texture = SubResource("AtlasTexture_plyiw")
+texture_margin_left = 25.0
+texture_margin_top = 18.0
+texture_margin_right = 25.0
+texture_margin_bottom = 25.0
+modulate_color = Color(1, 1, 1, 0.8235294)

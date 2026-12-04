@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dut0gg34eygvq"
+path="res://.godot/imported/Pipe Creak.mp3-4cbe6464efaa2d81ff5825278e8cb042.mp3str"
+
+[deps]
+
+source_file="res://audio/SFX/Pipe Creak.mp3"
+dest_files=["res://.godot/imported/Pipe Creak.mp3-4cbe6464efaa2d81ff5825278e8cb042.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

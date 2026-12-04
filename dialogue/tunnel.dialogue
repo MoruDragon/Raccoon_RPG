@@ -54,6 +54,7 @@ $> play_cutscene_anim("roro_jump")
 [#hide_name] Roro: SHE THINKS YOUR NAME IS LOVELY!!! 
 Roro: I will never let you down, Xiu.
 Xiu: How very kind of you.
+$> AudioManager.play_sfx_from_path("res://audio/SFX/Pipe Creak.mp3")
 [#hide_name] Roro: Suddenly, you hear a creak above you. 
 Xiu: Hmm. Those pipes, again...
 Roro: What's been happening with them?
@@ -72,6 +73,7 @@ Roro: No, I couldn't possibly leave you (and your relationship) in such dire con
 [#happy] Xiu: Wow, I had no idea! I apologize for underestimating you, Roro. If you really could help, my family and I would be most grateful. 
 #nervous roro expression
 [#happy] Roro: (I'm a liar!! I'm a liar and a fraud!! There's no way I can let her down now!! I don’t even know what community college is!!!!)
+$> AudioManager.play_sfx_from_path("res://audio/SFX/Pipe Creak.mp3")
 [#hide_name] Roro: The pipes give another groan overhead. You might not know a lot about pipes, but anyone could tell that it's about to burst.
 # mina- bugtesting animation water gone: ~ tunnelstart
 Xiu: I think we should depart now. This place isn't exactly the safest. 
@@ -140,6 +142,7 @@ Xiu pulls you aside with something tucked behind her back.
 #$> GameState.save_data.dummy_dialogue_tester = 5
 $> GameState.save_data.seen_xiu_dad = false
 $> GameState.save_data.seen_wire = true
+$> waypoint.visible = true
 => END
 
 ~ tunnel2 

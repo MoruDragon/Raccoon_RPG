@@ -107,10 +107,11 @@ const BALLOON_CONFIG: Dictionary[String, DialogueBalloonConfig] = {
 	"macaron": preload("uid://c5age4tbqemmn"),
 	"xiu": preload("uid://bg8oqjc8u0bdi"),
 	"rat king": preload("uid://ctoywlikcndrr"),
-	"random rat": preload("uid://bg8oqjc8u0bdi"),
+	"random rat": preload("uid://c11uc0wh8nna3"),
 	"paltry pigeon": preload("uid://c5age4tbqemmn"),
-	"xiu's father": preload("uid://bg8oqjc8u0bdi"),
+	"xiu's father": preload("uid://cnjiys5j2t1c3"),
 	"": preload("uid://btgdtpx704y76"),
+	
 }
 
 ## Reference to the panel container in order to change the theme to the character.

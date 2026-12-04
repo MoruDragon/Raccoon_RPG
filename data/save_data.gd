@@ -9,6 +9,7 @@ class_name SaveData
 @export var seen_tunnel := false
 @export var seen_xiu_dad := false # test
 @export var seen_wire = false
+@export var flew_up = false
 
 @export var dummy_dialogue_tester := 5
 @export var current_map: String
