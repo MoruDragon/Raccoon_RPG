@@ -20,6 +20,8 @@ signal puzzle_finished(completed: bool)
 @export var active_wire: Line2D
 @export var completed_lines_parent: Node2D
 @export var exit_button: Button
+@export var puzzle_open_sfx: AudioStream
+@export var wire_attach_sfx: AudioStream
 
 var _wire_tex: Texture2D
 var _active_wire_head: Sprite2D
@@ -51,6 +53,7 @@ func _ready() -> void:
 		exit_button.pressed.connect(_on_exit_pressed)
 
 	_request_rebuild_wires()
+	AudioManager.play_sfx(puzzle_open_sfx)
 
 
 func set_right_port_order(order: Array[int]) -> void:
@@ -309,6 +312,7 @@ func _on_exit_pressed() -> void:
 		return
 	_finished = true
 	_cancel_drag()
+	AudioManager.play_sfx(puzzle_open_sfx)
 	puzzle_finished.emit(_is_solved())
 
 
@@ -398,11 +402,13 @@ func _connect_ports(left_idx: int, right_idx: int, swap_target_right_idx: int = 
 	_connections[left_idx] = right_idx
 	_create_line_for_connection(left_idx, right_idx)
 	_update_indicator_lights()
+	AudioManager.play_sfx(wire_attach_sfx)
 
 	if _is_solved():
 		_finished = true
 		puzzle_completed.emit()
 		await get_tree().create_timer(0.4).timeout
+		AudioManager.play_sfx(puzzle_open_sfx)
 		puzzle_finished.emit(true)
 
 

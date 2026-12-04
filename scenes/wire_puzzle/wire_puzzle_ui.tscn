@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://7henseldkkl2" path="res://scenes/wire_puzzle/wire_puzzle.gd" id="1_rl0lc"]
 [ext_resource type="Script" uid="uid://dosogsfr16ovf" path="res://scenes/wire_puzzle/wire_port.gd" id="2_rl0lc"]
 [ext_resource type="Texture2D" uid="uid://debt8mburclvm" path="res://assets/wire-sprite1.png" id="2_w1u6r"]
+[ext_resource type="AudioStream" uid="uid://dbjxohiu22va1" path="res://audio/SFX/Metal Door Open.mp3" id="3_qqrye"]
+[ext_resource type="AudioStream" uid="uid://cxc6n20hk34j1" path="res://audio/SFX/Wire Buzz.mp3" id="4_35iau"]
 [ext_resource type="Texture2D" uid="uid://b5so23w8dcclg" path="res://assets/wires.png" id="4_w1u6r"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_35iau"]
@@ -59,6 +61,8 @@ right_ports = [NodePath("RightPorts/Port3"), NodePath("RightPorts/Port1"), NodeP
 active_wire = NodePath("ActiveWire")
 completed_lines_parent = NodePath("CompletedLines")
 exit_button = NodePath("WireExitButton")
+puzzle_open_sfx = ExtResource("3_qqrye")
+wire_attach_sfx = ExtResource("4_35iau")
 
 [node name="Screen Dimmer" type="ColorRect" parent="." unique_id=1480557506]
 layout_mode = 1
