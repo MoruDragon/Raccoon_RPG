@@ -33,6 +33,7 @@ $> play_cutscene_anim("NPCs Move Offscreen")
 As you continue to eat your meal, a heap of dirty newspapers get launched into YOUR dumpster! You look over, appalled, and see an offensive article ripped to shreds. 
 # roro thinking
 [#thinking] Hmm, what does this say? 
+$> AudioManager.play_sfx_from_path("res://audio/SFX/Newspaper open.mp3")
 You pick up the newspaper and start to read. Curiosity might've killed the cat, but you’re a raccoon!
 # roro surprised
 [#surprised] Roro: Wow, lotsa big words here.

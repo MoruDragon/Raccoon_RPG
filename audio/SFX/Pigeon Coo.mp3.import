@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://do32gcbyfwilk"
+path="res://.godot/imported/Pigeon Coo.mp3-0d0a2dce0cb94e9e7b4f4e5010dfa5fc.mp3str"
+
+[deps]
+
+source_file="res://audio/SFX/Pigeon Coo.mp3"
+dest_files=["res://.godot/imported/Pigeon Coo.mp3-0d0a2dce0cb94e9e7b4f4e5010dfa5fc.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
