@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DialogueBalloonConfig" format=3 uid="uid://cnjiys5j2t1c3"]
+
+[ext_resource type="StyleBox" uid="uid://cnbchnakyl6jf" path="res://dialogue/dialogue_balloon_config/panels/xiu_dad_stylebox.tres" id="1_fur46"]
+[ext_resource type="Script" uid="uid://dyg777gq7s1ij" path="res://dialogue/dialogue_balloon_config/dialogue_balloon_config.gd" id="2_rs2da"]
+[ext_resource type="AudioStream" uid="uid://dx3jl4btiiom3" path="res://audio/Voices/Xiu Voice.wav" id="3_curh1"]
+
+[resource]
+script = ExtResource("2_rs2da")
+panel = ExtResource("1_fur46")
+name_color = Color(1, 1, 1, 1)
+dialogue_color = Color(1, 1, 1, 1)
+voice_blip = ExtResource("3_curh1")
+voice_blip_gap = 0.05
+voice_blip_volume_db = -6.0
+metadata/_custom_type_script = "uid://dyg777gq7s1ij"
