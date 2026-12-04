@@ -19,6 +19,7 @@ Roro: Why would I be? It's not like I've been stuck on land my entire life. I'm 
 
 You take a deep breath and start running down the sidewalk. With a final push of your backpaws, the plane wings start to glow and your paws start lifting off the ground.
 Roro: OH MY GOD, IT WORKED!!!!
+$> GameState.save_data.flew_up = true
 => END
 
 ~ skyscraper_start
@@ -199,5 +200,6 @@ Macaron: Make haste and deliver my letter, Xiu must be waiting for my reply, and
 Roro: YES MA’AM, I AM OFF.
 $> play_cutscene_anim("roro_teleport")
 You scurry away with the letter and a new objective to learn more about why the rats would steal from the pigeons.
+$> GameState.save_data.flew_down_from_apt = true
 
 => END

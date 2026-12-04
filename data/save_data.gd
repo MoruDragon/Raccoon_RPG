@@ -10,7 +10,8 @@ class_name SaveData
 @export var seen_xiu_dad := false # test
 @export var seen_wire = false
 @export var flew_up = false
-
+@export var flew_down_from_apt = false
+@export var entered_sewer_tunnel2b = false
 @export var dummy_dialogue_tester := 5
 @export var current_map: String
 @export var valve_puzzle_states: Dictionary = {

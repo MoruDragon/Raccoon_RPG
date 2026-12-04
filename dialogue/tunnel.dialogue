@@ -154,13 +154,15 @@ Roro: Don’t know how to feel about that…
 #mischievous roro expression
 Roro: BUT, I do know who I can ask!
 Roro: Oh, Xiu!!
-$> play_cutscene_anim("roro_run_2")
+#$> play_cutscene_anim("roro_run_2")
+$> GameState.save_data.entered_sewer_tunnel2b = true
+
+=> END
+~ tunnel2_b
 # [SCENE: SUBWAY TUNNELS]
 #Fade to black, appears back in tunnel system 
 #happy roro expression
 Roro: Xiu!! I have something for you!
-You scamper towards Xiu’s fathers house.
-
 # i have no clue what the writers wanted for here im gonna guess a cutscene to xiu's dad area - jamie
 #sad xiu’s dad expression
 Xiu’s Father: WAAAH!!!! WAAAH!!!!
