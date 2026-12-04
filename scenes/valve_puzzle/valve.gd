@@ -13,7 +13,7 @@ var current_status: String:
 
 
 func toggle() -> void:
-	var was_open := ValvePuzzleManager.is_valve_open(valve_id)
+	var was_open: bool = ValvePuzzleManager.is_valve_open(valve_id)
 	ValvePuzzleManager.toggle_valve(valve_id)
 	if ValvePuzzleManager.is_valve_open(valve_id) != was_open:
 		AudioManager.play_sfx(valve_turn_sfx)
