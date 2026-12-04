@@ -151,7 +151,7 @@ Roro: Don’t know how to feel about that…
 #mischievous roro expression
 Roro: BUT, I do know who I can ask!
 Roro: Oh, Xiu!!
-
+$> play_cutscene_anim("roro_run_2")
 # [SCENE: SUBWAY TUNNELS]
 #Fade to black, appears back in tunnel system 
 #happy roro expression

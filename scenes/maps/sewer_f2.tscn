@@ -1037,7 +1037,7 @@ position = Vector2(365, 350)
 valve_id = "V6"
 
 [node name="Player" parent="." unique_id=2114017779 instance=ExtResource("12_khx4x")]
-position = Vector2(-64, 145)
+position = Vector2(255, 181)
 metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" parent="Player" index="1" unique_id=398866832]
@@ -1052,7 +1052,7 @@ position = Vector2(0, 0)
 
 [node name="Xiu" parent="." unique_id=1793017041 instance=ExtResource("13_6y2ej")]
 z_index = 1
-position = Vector2(23, 143)
+position = Vector2(-104, 139)
 
 [node name="AnimatedSprite2D" parent="Xiu" index="0" unique_id=224542822]
 autoplay = "walk"
@@ -1061,7 +1061,7 @@ frame_progress = 0.0
 [node name="SewerMarker" parent="." unique_id=1224443294 instance=ExtResource("14_d1dym")]
 position = Vector2(51, 226)
 marker_tag = "sewer"
-target_scene_path = "uid://6j3wu1a1wl4v"
+target_scene_path = "uid://b7lyl83biay8j"
 manhole_sfx = ExtResource("15_ps0kd")
 
 [node name="XD_Marker" parent="." unique_id=1639969450 instance=ExtResource("14_d1dym")]

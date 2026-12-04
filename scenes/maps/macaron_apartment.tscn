@@ -361,7 +361,7 @@ position = Vector2(18, 87)
 position = Vector2(239.99998, 164)
 scale = Vector2(0.40322497, 0.40322497)
 marker_tag = "macaron"
-target_scene_path = "uid://6j3wu1a1wl4v"
+target_scene_path = "uid://c3kxa5pt3vo7i"
 manhole_sfx = SubResource("AudioStreamMP3_lcg7x")
 
 [node name="NPC" parent="." unique_id=1422270580 instance=ExtResource("6_5k5ty")]

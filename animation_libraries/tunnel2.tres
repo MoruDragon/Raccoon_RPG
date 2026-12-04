@@ -13,7 +13,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(23, 143)]
+"values": [Vector2(-104, 139)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -25,7 +25,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-64, 145)]
+"values": [Vector2(255, 181)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -181,6 +181,58 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [&"walk", &"idle"]
+}
+
+[sub_resource type="Animation" id="Animation_amkci"]
+resource_name = "roro_run_2"
+length = 3.1333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Player:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.0333334, 2.0666668),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(681, 107), Vector2(682, 54), Vector2(679, 19)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Player/AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"walk"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Xiu:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-104, 139)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Xiu/AnimatedSprite2D:animation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.033333335),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
 }
 
 [sub_resource type="Animation" id="Animation_wo76d"]
@@ -669,6 +721,7 @@ _data = {
 &"RESET": SubResource("Animation_inb6s"),
 &"roro_jump": SubResource("Animation_1npdx"),
 &"roro_move_closer": SubResource("Animation_hb5kh"),
+&"roro_run_2": SubResource("Animation_amkci"),
 &"roro_stalk": SubResource("Animation_wo76d"),
 &"water_fall": SubResource("Animation_v5wp2"),
 &"water_gone": SubResource("Animation_cmy08"),
