@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://c4j313gclo7q5" path="res://scenes/player/player.tscn" id="6_m6170"]
 [ext_resource type="PackedScene" uid="uid://bt7htwjwtlro4" path="res://scenes/wire_puzzle/wire_box.tscn" id="11_m6170"]
 [ext_resource type="PackedScene" uid="uid://jg1lcya5cgl8" path="res://scenes/npc/pigeon_r2.tscn" id="12_ino17"]
+[ext_resource type="PackedScene" uid="uid://dwogrin0v6kld" path="res://scenes/npc/pigeon_r1.tscn" id="14_j8oeu"]
+[ext_resource type="PackedScene" uid="uid://kpdqd1vgjsy2" path="res://scenes/npc/pigeon_r3.tscn" id="15_lcg7x"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5k5ty"]
 texture = ExtResource("3_0md7l")
@@ -329,8 +331,11 @@ tile_set = SubResource("TileSet_5k5ty")
 [node name="Macaron" parent="Ysort" unique_id=1401522541 instance=ExtResource("4_u1icn")]
 show_behind_parent = true
 y_sort_enabled = true
-position = Vector2(67, 55)
+position = Vector2(232, 54.000004)
 scale = Vector2(0.99999994, 0.99999994)
+
+[node name="AnimatedSprite2D" parent="Ysort/Macaron" index="0" unique_id=224542822]
+frame_progress = 0.0
 
 [node name="Vent" type="TileMapLayer" parent="Ysort" unique_id=2145406222]
 y_sort_enabled = true
@@ -339,7 +344,7 @@ tile_set = SubResource("TileSet_j8oeu")
 
 [node name="Player" parent="Ysort" unique_id=2114017779 instance=ExtResource("6_m6170")]
 y_sort_enabled = true
-position = Vector2(96, 91)
+position = Vector2(103, 133)
 
 [node name="Camera2D" type="Camera2D" parent="Ysort/Player" unique_id=1354595849]
 zoom = Vector2(3, 3)
@@ -363,11 +368,34 @@ manhole_sfx = SubResource("AudioStreamMP3_lcg7x")
 position = Vector2(-139, -70)
 
 [node name="Guide Bird" parent="." unique_id=2011637794 instance=ExtResource("12_ino17")]
-position = Vector2(-58, 36)
+position = Vector2(55, 82)
 
 [node name="AnimatedSprite2D" parent="Guide Bird" index="0" unique_id=224542822]
+animation = &"walk"
 frame_progress = 0.0
 
+[node name="Birds" type="Node2D" parent="." unique_id=1327948912]
+y_sort_enabled = true
+position = Vector2(77, 76)
+
+[node name="P3" parent="Birds" unique_id=160543401 instance=ExtResource("6_5k5ty")]
+position = Vector2(-286, 35)
+
+[node name="P5" parent="Birds" unique_id=1055023574 instance=ExtResource("14_j8oeu")]
+position = Vector2(20, 86)
+
+[node name="AnimatedSprite2D" parent="Birds/P5" index="0" unique_id=224542822]
+frame_progress = 0.0
+
+[node name="P6" parent="Birds" unique_id=107745263 instance=ExtResource("6_5k5ty")]
+position = Vector2(-376, -128)
+
+[node name="P7" parent="Birds" unique_id=1735266445 instance=ExtResource("15_lcg7x")]
+position = Vector2(60, 86)
+
 [editable path="OpeningCutscene"]
+[editable path="Ysort/Macaron"]
 [editable path="Ysort/Player"]
 [editable path="Guide Bird"]
+[editable path="Birds/P5"]
+[editable path="Birds/P7"]

@@ -40,13 +40,14 @@ Roro: Alright!!
 Roro: (Wow, I'm so convincing!)
 $> play_cutscene_anim("guide_turn")
 #[SCENE: WALKING THROUGH THE NPC APARTMENTS/SKYSCRAPERS]
+$> play_cutscene_anim("roro_walk")
 After walking through the Pigeon Lands, you and the tour guide pigeon come to a stop in front of a beautiful nest decked out with newspapers, coins, twigs, feathers, and flowers.
 ...
 Unfortunately, much of the beautiful nest is stuck within a HVAC air duct with a fan spinning overhead, trapping Macaron inside. 
 There is a window in the HVAC air duct that allows you to see Macaron, who is ruffling her feathers in anger. 
-$> play_cutscene_anim("roro_walk")
-Guide: Welp, here we are. Good luck with those toiletry issues!
 
+Guide: Welp, here we are. Good luck with those toiletry issues!
+$> play_cutscene_anim("guide_fly_away")
 # The pigeon then flies away, leaving you with a very angry Macaron. 
 
 #macaron angry expression
@@ -102,8 +103,10 @@ Macaron: You're making me doubt your skills, vermin!
 #end of wire puzzle 
 
 Macaron: About time! I am free.
+$> play_cutscene_anim("macaron_free")
 # Macaron flies out through the hole that the fan was blocking and lands gracefully beside you.
 #happy macaron expression 
+$> play_cutscene_anim("macaron_turn")
 [#happy] Macaron: Thank you, my furry vermin, your help is most appreciated. 
 Roro: Of course! Anything for my ship to sail!
 #loving stare macaron expression
@@ -111,6 +114,7 @@ Roro: Of course! Anything for my ship to sail!
 #surprised roro expression 
 [#surprised] Roro: … Wow, okay. Didn’t know you could make that face, but whatever!
 # neutral macaron expression 
+$> play_cutscene_anim("macaron_walk")
 [#neutral] Macaron: Coo! I shall ignore your comment. Now give me Xiu’s letter. I must know what she has said!
 #neutral roro expression 
 [#neutral] Roro: Oh, yeah. Here ya go!
@@ -125,12 +129,14 @@ The bird's eyes moved quickly across the letter. It almost seems like she's rere
 [#happy] Macaron: Her way with words moves my heart like no other!
 Macaron: I must write a reply, post haste!
 Macaron: Wait right here vermin, I will be back quickly!
+$> play_cutscene_anim("macaron_run")
 Macaron hops (flies?) away to collect her tools to write a letter back to Xiu.
 # macaron flies back into the window
 Roro: Wow. I didn’t know pigeons could move so quickly.
 Roro: Now, what do I do?
 #mischievous roro expression 
 [#mischievous] Roro: Let’s look around.
+$> play_cutscene_anim("roro_walk_2")
 
 # You come across two pigeons talking about something and you decide to eavesdrop. 
 #neutral pigeon npc 
@@ -152,10 +158,12 @@ Birdie: Coo indeed! Don’t you know it’s rude to eavesdrop.
 #nervous roro expression 
 [#nervous] Roro: Well then, don’t talk so loud!
 Birdie and Pidge in unison: COO!
+$> play_cutscene_anim("pigeon_fly")
 # They fly away
 # thinking roro expression 
 [#hide_name] [#thinking] Roro: Hm. Seems like the pigeons don't even know why they hate rats so much.
 Roro: Weird...
+$> play_cutscene_anim("macaron_return")
 # happy macaron expression 
 [#happy] Macaron: Coo! I am back my little vermin .
 Roro: Uh my name is Roro, you can stop calling me vermin.
@@ -189,6 +197,7 @@ Roro: Good to know!
 [#neutral] Macaron: Yes, but now is not the time for a history lesson, little vermin!
 Macaron: Make haste and deliver my letter, Xiu must be waiting for my reply, and I hate to make her wait. 
 Roro: YES MA’AM, I AM OFF.
+$> play_cutscene_anim("roro_teleport")
 You scurry away with the letter and a new objective to learn more about why the rats would steal from the pigeons.
 
 => END
