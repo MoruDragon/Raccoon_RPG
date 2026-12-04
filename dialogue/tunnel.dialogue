@@ -73,13 +73,13 @@ Roro: No, I couldn't possibly leave you (and your relationship) in such dire con
 [#happy] Xiu: Wow, I had no idea! I apologize for underestimating you, Roro. If you really could help, my family and I would be most grateful. 
 #nervous roro expression
 [#happy] Roro: (I'm a liar!! I'm a liar and a fraud!! There's no way I can let her down now!! I don’t even know what community college is!!!!)
+$> AudioManager.play_sfx_from_path("res://audio/SFX/Pipe Creak.mp3")
 [#hide_name] Roro: The pipes give another groan overhead. You might not know a lot about pipes, but anyone could tell that it's about to burst.
 # mina- bugtesting animation water gone: ~ tunnelstart
 Xiu: I think we should depart now. This place isn't exactly the safest. 
 Xiu: If you'd like, I could introduce you to my family!
 $> play_cutscene_anim("xiu_turn")
 Roro: Woah, what an honor! Lead the way, Xiu!
-$> AudioManager.play_sfx_from_path("res://audio/SFX/Pipe Creak.mp3")
 $> pause_to_play_cutscene_anim("water_fall")
 Xiu: Oh no! Roro! Are you okay?
 Roro: I’m fine! Don’t worry, I’m a master plumber. I got this!!! 
