@@ -115,7 +115,7 @@ texture_region_size = Vector2i(15, 16)
 6:0/size_in_atlas = Vector2i(10, 9)
 6:0/0 = 0
 6:0/0/y_sort_origin = 50
-6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-44, 54, 36, 54, 37, 99, -45, 99)
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-72.20174, -50.38349, 72.026474, -49.682503, 73.07797, 58.97059, -70.79975, 57.74386)
 27:0/size_in_atlas = Vector2i(9, 12)
 27:0/0 = 0
 27:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-55.49541, -81.16574, 62.617805, -80.07761, 61.331818, 82.25389, -53.71481, 82.7485)
@@ -157,6 +157,21 @@ texture = ExtResource("9_7tg1g")
 0:3/size_in_atlas = Vector2i(3, 4)
 0:3/0 = 0
 0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7.913784, 22.85105, -3.165514, 23.048895, -3.561203, 2.4730568, -8, 1.8795223)
+0:8/size_in_atlas = Vector2i(4, 2)
+0:8/0 = 0
+0:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-25.936544, 14.195, 19.802902, 13.669258, 22.606853, -0.5257416, -29.791977, -3.5049381)
+0:11/size_in_atlas = Vector2i(4, 2)
+0:11/0 = 0
+0:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-25.936544, 14.195, 19.802902, 13.669258, 22.606853, -0.5257416, -29.791977, -3.5049381)
+6:11/size_in_atlas = Vector2i(4, 2)
+6:11/0 = 0
+6:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-25.936544, 14.195, 19.802902, 13.669258, 22.606853, -0.5257416, -29.791977, -3.5049381)
+6:8/size_in_atlas = Vector2i(4, 2)
+6:8/0 = 0
+6:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-25.936544, 14.195, 19.802902, 13.669258, 22.606853, -0.5257416, -29.791977, -3.5049381)
+0:13/size_in_atlas = Vector2i(4, 3)
+0:13/0 = 0
+0:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(24.829498, 22.306976, -26.016563, 21.812363, -26.016563, -4.0063553, 24.928421, -4.2042007)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h4pg4"]
 texture = ExtResource("10_7goih")
@@ -225,7 +240,7 @@ texture = ExtResource("6_mvcvm")
 19:3/size_in_atlas = Vector2i(4, 3)
 19:3/0 = 0
 19:3/0/y_sort_origin = 11
-19:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-23, 11, 26, 11, 26, 24, -23, 24)
+19:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24.184074, -3.1544456, 25.936546, -3.5049381, 26, 24, -23, 24)
 
 [sub_resource type="TileSet" id="TileSet_t1uei"]
 physics_layer_0/collision_layer = 1
@@ -637,7 +652,7 @@ tile_set = SubResource("TileSet_00xaj")
 
 [node name="BuildingsAndPropsLayer" type="TileMapLayer" parent="Layers" unique_id=1199281701]
 y_sort_enabled = true
-tile_map_data = PackedByteArray("AAAHAAgAAwAMAAAAAAAOAAgAAwAKAAAAAAAPAAoAAwAQAAEAAAAOABIAAwAHAAAAAAAzAAQAAAAGAAAAAAAcAAoAAwAFAAAAAAAIAAoAAwAOAAIAAAAOACIAAwATAAMAAAAQACIAAwAQAAEAAAASACIAAwATAAMAAAARACQAAwAOAAMAAAA7AAMAAAAbAAAAAAAHABsAAAAAABIAAAA0AB0AAAAAAC4AABAFABAAAAAkAAAAAAAXABoAAwAFAAAAAAAuACMAAwATAAMAAAAwACQAAwAOAAMAAAAwACUAAwAQAAEAAAAuACYAAwAQAAEAABAsACQAAwAQAAEAAAAxACcAAwAQAAEAACAtACUAAwAOAAMAABALACEAAwAOAAMAABAHACEAAwAOAAMAABAFAAMAAAAAAC4AABARAAMAAAAbAAAAAAADACQAAAAUABwAAAAAAAoAAAAUABwAAAARAC0AAAAkAAAAAAAPAB0AAAAbAAAAAAAiABwAAQAEAAAAAAAmABwAAQAEAAAAAAAqABwAAQAEAAAAAAA+AAgAAQAEAAAAAAA5AAgAAQAEAAAAAAA6ACcAAAAkAAAAAAA9ACAAAAAUABwAAAAiACIAAQAAAAAAAAApACYAAQAAAAAAAAAkACkAAQAAAAAAAAApABMAAQAAAAAAAAAjABYAAQAAAAAAAAAhABIAAQAAAAAAAAApACIAAQAIAAAAAAAnACgAAQAIAAAAAAAnABQAAQAIAAAAAAAqABAAAQAIAAAAAAAWABEAAQAIAAAAAAAWAAwAAQAIAAAAAAAtAAYAAQAAAAAAAAAtAAMAAQAIAAAAAAAWABMAAQAEAAAAAAAFAA4AAgAiAAAAAAAPABoAAgAaAAAAAAA0ABwAAgAAAC4AABA5ACcAAgAiAAAAAAAHACoAAAAbAAAAAAAHACYAAgAaAAAAAAARACkAAgAiAAAAAAAXABYAAQAAAAMAAAAXAAcAAQAAAAMAAAAXAAMAAQAAAAMAAAAuAAYAAQAAAAMAAAANAA4AAQAAAAMAAAAUABoAAQAAAAMAAAAkABsAAQAAAAMAAAAoABsAAQAAAAMAAAAcACAAAQAAAAMAAAAcACcAAQAAAAMAAAANAA8AAwAOAAMAAAAOAA4AAwAOAAMAABAMACIAAwAOAAMAAAA=")
+tile_map_data = PackedByteArray("AAAHAAgAAwAMAAAAAAAOAAgAAwAKAAAAAAAPAAoAAwAQAAEAAAAOABIAAwAHAAAAAAAzAAQAAAAGAAAAAAAcAAoAAwAFAAAAAAAIAAoAAwAOAAIAAAASACIAAwATAAMAAAARACQAAwAOAAMAAAA7AAMAAAAbAAAAAAAHABsAAAAAABIAAAA0AB0AAAAAAC4AABAFABAAAAAkAAAAAAAXABoAAwAFAAAAAAAuACMAAwATAAMAAAAwACQAAwAOAAMAAAAwACUAAwAQAAEAAAAuACYAAwAQAAEAABAsACQAAwAQAAEAAAAxACcAAwAQAAEAACAtACUAAwAOAAMAABAHACEAAwAOAAMAABAFAAMAAAAAAC4AABARAAMAAAAbAAAAAAADACQAAAAUABwAAAAAAAoAAAAUABwAAAARAC0AAAAkAAAAAAAPAB0AAAAbAAAAAAAiABwAAQAEAAAAAAAmABwAAQAEAAAAAAAqABwAAQAEAAAAAAA+AAgAAQAEAAAAAAA5AAgAAQAEAAAAAAA6ACcAAAAkAAAAAAA9ACAAAAAUABwAAAApABMAAQAAAAAAAAAnABQAAQAIAAAAAAAqABAAAQAIAAAAAAAWABEAAQAIAAAAAAAWAAwAAQAIAAAAAAAtAAYAAQAAAAAAAAAWABMAAQAEAAAAAAAFAA4AAgAiAAAAAAAPABoAAgAaAAAAAAA0ABwAAgAAAC4AABA5ACcAAgAiAAAAAAAHACoAAAAbAAAAAAAHACYAAgAaAAAAAAARACkAAgAiAAAAAAAXABYAAQAAAAMAAAAXAAcAAQAAAAMAAAAXAAMAAQAAAAMAAAAuAAYAAQAAAAMAAAANAA4AAQAAAAMAAAAUABoAAQAAAAMAAAAkABsAAQAAAAMAAAAoABsAAQAAAAMAAAAcACAAAQAAAAMAAAAcACcAAQAAAAMAAAANAA8AAwAOAAMAAAAOAA4AAwAOAAMAABA5AAwAAQAGAAsAABA5AA8AAQAAAAsAABA5ABMAAQAAAAgAABAuAAwAAQAAAAsAAAAuAA8AAQAAAAgAAAAuABMAAQAGAAgAAAAcABYAAQAAAAMAAAAcAA8AAQAAAAMAAAAcAAcAAQAAAAMAAAAcAAMAAQAAAAMAAAAuABYAAQAAAAgAAAA5ABYAAQAGAAgAABAkAAIAAAAAACAAAAAtAAEAAQAIAAAAAAAeAAgAAQAEAAAAAAAOACIAAQAAAA0AAAALACEAAwAOAAMAAAAMACcAAwAOAAMAABArACcAAQAAAAAAAAApACkAAQAAAAAAAAAoACAAAQAAAAAAAAAhACEAAQAAAAAAAAAiACAAAQAAAAAAAAAqACIAAQAIAAAAAAAhACkAAQAIAAAAAAAlACcAAQAAAAAAAAAoABAAAQAAAAAAAAAkABYAAQAAAAAAAAA=")
 tile_set = SubResource("TileSet_t1uei")
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1479275989]
@@ -842,7 +857,7 @@ target = NodePath("..")
 metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 
 [node name="GoAptTEST" parent="SpawnMarkers" unique_id=152113531 instance=ExtResource("13_flool")]
-position = Vector2(-95, 0)
+position = Vector2(507.5, 230.08066)
 scale = Vector2(1.0000001, 1.0000001)
 marker_tag = "apt"
 target_scene_path = "uid://cxlhrl322guyt"
@@ -853,7 +868,7 @@ scale = Vector2(0.99999994, 0.99999994)
 texture = SubResource("GradientTexture2D_7tg1g")
 
 [node name="GoMacaronTEST" parent="SpawnMarkers" unique_id=75043635 instance=ExtResource("13_flool")]
-position = Vector2(52.5, 1.5258789e-05)
+position = Vector2(655, 230.08066)
 scale = Vector2(1.0080625, 1.0080625)
 marker_tag = "macaron"
 target_scene_path = "uid://br7x1l5xqntbx"
@@ -865,7 +880,7 @@ scale = Vector2(0.9999998, 0.9999998)
 texture = SubResource("GradientTexture2D_7tg1g")
 
 [node name="GoPigeonTEST" parent="SpawnMarkers" unique_id=828976551 instance=ExtResource("13_flool")]
-position = Vector2(192.49988, 0)
+position = Vector2(794.9999, 230.08066)
 scale = Vector2(1.0080625, 1.0080625)
 marker_tag = "pigeons"
 target_scene_path = "uid://b2wy1f6w6lq7n"
@@ -877,7 +892,7 @@ scale = Vector2(0.99999964, 0.99999964)
 texture = SubResource("GradientTexture2D_b02sy")
 
 [node name="GoMittensTEST" parent="SpawnMarkers" unique_id=1996510112 instance=ExtResource("13_flool")]
-position = Vector2(342.5, 1.5258789e-05)
+position = Vector2(945, 230.08066)
 scale = Vector2(1.0080625, 1.0080625)
 marker_tag = "mittens"
 target_scene_path = "uid://vq6wj6tnogn0"
@@ -923,47 +938,47 @@ autowrap_mode = 3
 
 [node name="Label2" type="Label" parent="DebugAnnotations" unique_id=476985706]
 layout_mode = 0
-offset_left = 519.0
-offset_top = 48.0
-offset_right = 563.0
-offset_bottom = 61.0
+offset_left = 761.0
+offset_top = 145.0
+offset_right = 805.0
+offset_bottom = 158.0
 theme_override_font_sizes/font_size = 12
 text = "Apartment"
 
 [node name="Label6" type="Label" parent="DebugAnnotations" unique_id=697416473]
 layout_mode = 0
-offset_left = 512.0
-offset_top = 23.0
-offset_right = 736.0
-offset_bottom = 42.0
+offset_left = 748.0
+offset_top = 127.0
+offset_right = 972.0
+offset_bottom = 146.0
 theme_override_font_sizes/font_size = 18
 text = "Debug Teleporters"
 horizontal_alignment = 1
 
 [node name="Label3" type="Label" parent="DebugAnnotations" unique_id=236995190]
 layout_mode = 0
-offset_left = 581.0
-offset_top = 49.0
-offset_right = 615.0
-offset_bottom = 62.0
+offset_left = 817.0
+offset_top = 145.0
+offset_right = 851.0
+offset_bottom = 158.0
 theme_override_font_sizes/font_size = 12
 text = "Macaron"
 
 [node name="Label4" type="Label" parent="DebugAnnotations" unique_id=271913367]
 layout_mode = 0
-offset_left = 639.0
-offset_top = 48.0
-offset_right = 668.0
-offset_bottom = 61.0
+offset_left = 877.0
+offset_top = 145.0
+offset_right = 906.0
+offset_bottom = 158.0
 theme_override_font_sizes/font_size = 12
 text = "Pigeon"
 
 [node name="Label5" type="Label" parent="DebugAnnotations" unique_id=217437055]
 layout_mode = 0
-offset_left = 697.0
-offset_top = 49.0
-offset_right = 731.0
-offset_bottom = 62.0
+offset_left = 934.0
+offset_top = 146.0
+offset_right = 968.0
+offset_bottom = 159.0
 theme_override_font_sizes/font_size = 12
 text = "Mittens"
 
