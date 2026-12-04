@@ -25,7 +25,7 @@ Roro: OH MY GOD, IT WORKED!!!!
 #[SCENE: NYC APARTMENTS/SKYSCRAPERS]
 # make roro sprite spin / sway in dizziness
 #neutral pigeon npc expression
-$> play_cutscene_anim("roro_spin")
+$> play_cutscene_anim("roro_fly_down")
 Roro: I think I’m going to vomit up my pizza… 
 Guide: Coo! Who are you coo!
 Your mind works fast to come up with a convincing lie.
@@ -38,12 +38,13 @@ Roro: Oh, haha yeah! I'll fix it right up, easy peasy.
 Guide: Follow me, coo!
 Roro: Alright!!
 Roro: (Wow, I'm so convincing!)
-
+$> play_cutscene_anim("guide_turn")
 #[SCENE: WALKING THROUGH THE NPC APARTMENTS/SKYSCRAPERS]
 After walking through the Pigeon Lands, you and the tour guide pigeon come to a stop in front of a beautiful nest decked out with newspapers, coins, twigs, feathers, and flowers.
 ...
 Unfortunately, much of the beautiful nest is stuck within a HVAC air duct with a fan spinning overhead, trapping Macaron inside. 
 There is a window in the HVAC air duct that allows you to see Macaron, who is ruffling her feathers in anger. 
+$> play_cutscene_anim("roro_walk")
 Guide: Welp, here we are. Good luck with those toiletry issues!
 
 # The pigeon then flies away, leaving you with a very angry Macaron. 
@@ -51,6 +52,7 @@ Guide: Welp, here we are. Good luck with those toiletry issues!
 #macaron angry expression
 
 [#angry] Macaron: Huff, who are you? 
+$> play_cutscene_anim("roro_turn")
 [#hide_name] Roro: Before you could answer, the pigeon quickly intercepted.
 Macaron: Here to gawk at my suffering? You vermin!
 Roro: … Uh no? I’m here to help you.

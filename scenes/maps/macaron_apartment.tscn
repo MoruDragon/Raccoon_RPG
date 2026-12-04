@@ -5,12 +5,14 @@
 [ext_resource type="Texture2D" uid="uid://b5p3imfuy1hil" path="res://assets/building_sprites.png" id="2_5k5ty"]
 [ext_resource type="PackedScene" uid="uid://dwq5xacjiw4tn" path="res://scenes/cutscenes/opening_cutscene.tscn" id="2_u1icn"]
 [ext_resource type="Texture2D" uid="uid://tnmdwpr85aes" path="res://assets/map_tile_spritesheet.png" id="3_0md7l"]
+[ext_resource type="Resource" uid="uid://bwn822hr854c6" path="res://dialogue/wire1.dialogue" id="3_7xrd3"]
 [ext_resource type="AnimationLibrary" uid="uid://btxm370f2j27v" path="res://animation_libraries/macaron_apartment.tres" id="3_v0txs"]
 [ext_resource type="PackedScene" uid="uid://6ydw7log00uf" path="res://scenes/npc/macaron.tscn" id="4_u1icn"]
 [ext_resource type="PackedScene" uid="uid://cndxq4rqsbjlh" path="res://scenes/spawn_marker/spawn_marker.tscn" id="5_v0txs"]
 [ext_resource type="PackedScene" uid="uid://dmyf764k145td" path="res://scenes/npc/pigeon_npc.tscn" id="6_5k5ty"]
 [ext_resource type="PackedScene" uid="uid://c4j313gclo7q5" path="res://scenes/player/player.tscn" id="6_m6170"]
 [ext_resource type="PackedScene" uid="uid://bt7htwjwtlro4" path="res://scenes/wire_puzzle/wire_box.tscn" id="11_m6170"]
+[ext_resource type="PackedScene" uid="uid://jg1lcya5cgl8" path="res://scenes/npc/pigeon_r2.tscn" id="12_ino17"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5k5ty"]
 texture = ExtResource("3_0md7l")
@@ -282,6 +284,9 @@ data = PackedByteArray("SUQzAwAAAAAAGFRYWFgAAAAOAAAAVFhYWABpc282bXA0Mf/7kGQAAAAA
 script = ExtResource("1_0md7l")
 
 [node name="OpeningCutscene" parent="." unique_id=1546720743 instance=ExtResource("2_u1icn")]
+seen_variable = &"current_map"
+dialogue_resource = ExtResource("3_7xrd3")
+dialogue_cue = "skyscraper_start"
 
 [node name="Camera2D" parent="OpeningCutscene" index="0" unique_id=177315627]
 limit_left = -337
@@ -334,7 +339,7 @@ tile_set = SubResource("TileSet_j8oeu")
 
 [node name="Player" parent="Ysort" unique_id=2114017779 instance=ExtResource("6_m6170")]
 y_sort_enabled = true
-position = Vector2(135, 92)
+position = Vector2(96, 91)
 
 [node name="Camera2D" type="Camera2D" parent="Ysort/Player" unique_id=1354595849]
 zoom = Vector2(3, 3)
@@ -348,7 +353,7 @@ position_smoothing_enabled = true
 position = Vector2(18, 87)
 
 [node name="GoMacaronTEST" parent="." unique_id=1224443294 instance=ExtResource("5_v0txs")]
-position = Vector2(71.99994, 116.99999)
+position = Vector2(239.99998, 164)
 scale = Vector2(0.40322497, 0.40322497)
 marker_tag = "macaron"
 target_scene_path = "uid://6j3wu1a1wl4v"
@@ -357,4 +362,12 @@ manhole_sfx = SubResource("AudioStreamMP3_lcg7x")
 [node name="NPC" parent="." unique_id=1422270580 instance=ExtResource("6_5k5ty")]
 position = Vector2(-139, -70)
 
+[node name="Guide Bird" parent="." unique_id=2011637794 instance=ExtResource("12_ino17")]
+position = Vector2(-58, 36)
+
+[node name="AnimatedSprite2D" parent="Guide Bird" index="0" unique_id=224542822]
+frame_progress = 0.0
+
 [editable path="OpeningCutscene"]
+[editable path="Ysort/Player"]
+[editable path="Guide Bird"]
