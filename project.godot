@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Raccoon RPG"
-run/main_scene="uid://6j3wu1a1wl4v"
+run/main_scene="uid://wy4ft0eljmal"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
