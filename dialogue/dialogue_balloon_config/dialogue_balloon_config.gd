@@ -13,3 +13,4 @@ extends Resource
 @export var dialogue_color: Color = Color.BLACK
 @export var voice_blip: AudioStream
 @export var voice_blip_gap: float = 0.15
+@export_range(-40.0, 0.0, 0.5) var voice_blip_volume_db: float = 0

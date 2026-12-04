@@ -2,10 +2,14 @@
 
 [ext_resource type="Script" uid="uid://dyg777gq7s1ij" path="res://dialogue/dialogue_balloon_config/dialogue_balloon_config.gd" id="1_3cbga"]
 [ext_resource type="StyleBox" uid="uid://b73hqkrv0ish5" path="res://dialogue/dialogue_balloon_config/panels/xiu_stylebox.tres" id="1_7bmtn"]
+[ext_resource type="AudioStream" uid="uid://dx3jl4btiiom3" path="res://audio/Voices/Xiu Voice.wav" id="3_welut"]
 
 [resource]
 script = ExtResource("1_3cbga")
 panel = ExtResource("1_7bmtn")
 name_color = Color(1, 1, 1, 1)
 dialogue_color = Color(1, 1, 1, 1)
+voice_blip = ExtResource("3_welut")
+voice_blip_gap = 0.05
+voice_blip_volume_db = -6.0
 metadata/_custom_type_script = "uid://dyg777gq7s1ij"

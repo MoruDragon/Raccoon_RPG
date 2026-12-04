@@ -27,11 +27,12 @@ func play_sfx(sound: AudioStream, volume_db: float = -6.0) -> void:
 	player.finished.connect(player.queue_free)
 	player.play()
 
-func play_dialogue_blip(sound: AudioStream) -> void:
+func play_dialogue_blip(sound: AudioStream, volume_db: float = -12.0) -> void:
 	if sound == null:
 		return
-	
+
 	dialogue.stream = sound
+	dialogue.volume_db = volume_db
 	dialogue.play()
 
 func stop_dialogue() -> void:

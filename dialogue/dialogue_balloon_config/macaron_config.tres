@@ -2,8 +2,11 @@
 
 [ext_resource type="StyleBox" uid="uid://cpqqdmjjwu1a1" path="res://dialogue/dialogue_balloon_config/panels/macaron_stylebox.tres" id="1_b3lqc"]
 [ext_resource type="Script" uid="uid://dyg777gq7s1ij" path="res://dialogue/dialogue_balloon_config/dialogue_balloon_config.gd" id="1_i8t1i"]
+[ext_resource type="AudioStream" uid="uid://bmii64dc2f2h3" path="res://audio/Voices/Macaron Voice.wav" id="3_xw7oi"]
 
 [resource]
 script = ExtResource("1_i8t1i")
 panel = ExtResource("1_b3lqc")
+voice_blip = ExtResource("3_xw7oi")
+voice_blip_gap = 0.05
 metadata/_custom_type_script = "uid://dyg777gq7s1ij"
