@@ -142,6 +142,7 @@ Xiu pulls you aside with something tucked behind her back.
 #$> GameState.save_data.dummy_dialogue_tester = 5
 $> GameState.save_data.seen_xiu_dad = false
 $> GameState.save_data.seen_wire = true
+$> waypoint.visible = true
 => END
 
 ~ tunnel2 
