@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://bfwjf8igkajio" path="res://scenes/npc/interaction_area.gd" id="14_5f56w"]
 [ext_resource type="Resource" uid="uid://bsvosn280oweb" path="res://dialogue/tunnel.dialogue" id="15_onaxd"]
 [ext_resource type="Script" uid="uid://cd3222nx3y3k5" path="res://addons/dialogue_manager/nodes/context/dialogue_state_context.gd" id="17_ggk8i"]
+[ext_resource type="AudioStream" uid="uid://dw5527fjpf2v4" path="res://audio/SFX/River Flow.wav" id="21_wjsfc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uf3e1"]
 texture = ExtResource("1_j7jxv")
@@ -983,6 +984,11 @@ shape = SubResource("RectangleShape2D_5f56w")
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="Walls" unique_id=16389735]
 position = Vector2(382.5, 393)
 shape = SubResource("RectangleShape2D_6nsy3")
+
+[node name="RiverFlow" type="AudioStreamPlayer" parent="." unique_id=1838075285]
+stream = ExtResource("21_wjsfc")
+
+[connection signal="animation_started" from="OpeningCutscene/AnimationPlayer" to="." method="_on_animation_player_animation_started"]
 
 [editable path="OpeningCutscene"]
 [editable path="Player"]
