@@ -54,6 +54,7 @@ $> play_cutscene_anim("roro_jump")
 [#hide_name] Roro: SHE THINKS YOUR NAME IS LOVELY!!! 
 Roro: I will never let you down, Xiu.
 Xiu: How very kind of you.
+$> AudioManager.play_sfx_from_path("res://audio/SFX/Pipe Creak.mp3")
 [#hide_name] Roro: Suddenly, you hear a creak above you. 
 Xiu: Hmm. Those pipes, again...
 Roro: What's been happening with them?
@@ -78,6 +79,7 @@ Xiu: I think we should depart now. This place isn't exactly the safest.
 Xiu: If you'd like, I could introduce you to my family!
 $> play_cutscene_anim("xiu_turn")
 Roro: Woah, what an honor! Lead the way, Xiu!
+$> AudioManager.play_sfx_from_path("res://audio/SFX/Pipe Creak.mp3")
 $> pause_to_play_cutscene_anim("water_fall")
 Xiu: Oh no! Roro! Are you okay?
 Roro: I’m fine! Don’t worry, I’m a master plumber. I got this!!! 

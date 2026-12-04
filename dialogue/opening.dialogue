@@ -50,6 +50,7 @@ Roro: Hmmm. Problems in the city, what else is new? Just call Mamdani over and h
 # roro neutral
 [#neutral] You follow your nose, deeper into the alleyway, ready to feast on the dessert. But suddenly a loud BANG is heard, followed by a smaller bang. 
 $> play_cutscene_anim("Roro Turns Around")
+$> AudioManager.play_sfx_from_path("res://audio/SFX/Tin Place.mp3")
 You stop midstep and whip your head over to the noise. Your interest is piqued and you immediately change course. 
 As you continue deeper into the alleyway, you can pick up pieces of a hushed conversation. 
 $> play_cutscene_anim("Pan to Lovers")
@@ -57,6 +58,7 @@ $> play_cutscene_anim("Pan to Lovers")
 Xiu: Yes, Macaron!! I made this for you!
 [#surprised] Macaron: You made it?!
 [#loving] Xiu: I poured my heart and soul into this pie, because [i]you're[/i] the apple of [i]my[/i] eye.
+$> AudioManager.play_sfx_from_path("res://audio/SFX/Pigeon Coo.mp3")
 [#flustered] Macaron: Coo!!!
 Macaron's feathers explode up into her face, prompting her to hide them.
 $> play_cutscene_anim("Pan to Roro")
