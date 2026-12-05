@@ -4,13 +4,15 @@ extends Node
 @onready var dialogue: AudioStreamPlayer = $Dialogue
 @onready var fan_motor: AudioStreamPlayer = $FanMotor
 
-func play_music(track: AudioStream) -> void:
+func play_music(track: AudioStream, volume_db: float = 0.0) -> void:
 	if track == null:
 		return
-	
+
+	music.volume_db = volume_db
+
 	if music.stream == track and music.playing:
 		return
-	
+
 	music.stream = track
 	music.play()
 
