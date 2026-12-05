@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ckvpy8l1kio37"]
 
 [ext_resource type="Script" uid="uid://bapn7e74iffbk" path="res://autoloads/audio_manager/audio_manager.gd" id="1_n7h83"]
+[ext_resource type="AudioStream" uid="uid://dkmvyqi7pu2w5" path="res://audio/SFX/Fan motor.wav" id="2_3n7gt"]
 
 [node name="AudioManager" type="Node" unique_id=471877615]
 script = ExtResource("1_n7h83")
@@ -8,3 +9,6 @@ script = ExtResource("1_n7h83")
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1573576169]
 
 [node name="Dialogue" type="AudioStreamPlayer" parent="." unique_id=1638416539]
+
+[node name="FanMotor" type="AudioStreamPlayer" parent="." unique_id=2772815]
+stream = ExtResource("2_3n7gt")

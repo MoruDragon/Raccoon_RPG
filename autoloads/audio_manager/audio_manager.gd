@@ -2,6 +2,7 @@ extends Node
 
 @onready var music: AudioStreamPlayer = $Music
 @onready var dialogue: AudioStreamPlayer = $Dialogue
+@onready var fan_motor: AudioStreamPlayer = $FanMotor
 
 func play_music(track: AudioStream) -> void:
 	if track == null:
@@ -41,3 +42,10 @@ func play_dialogue_blip(sound: AudioStream, volume_db: float = -12.0) -> void:
 
 func stop_dialogue() -> void:
 	dialogue.stop()
+
+func start_fan_motor() -> void:
+	if not fan_motor.playing:
+		fan_motor.play()
+
+func stop_fan_motor() -> void:
+	fan_motor.stop()
