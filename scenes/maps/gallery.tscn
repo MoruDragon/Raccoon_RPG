@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://vubrqnu31whk"]
+
+[ext_resource type="PackedScene" uid="uid://c4j313gclo7q5" path="res://scenes/player/player.tscn" id="1_0mpof"]
+[ext_resource type="PackedScene" uid="uid://c7meql3i1ir83" path="res://scenes/npc/mittens_npc.tscn" id="2_dlcfg"]
+[ext_resource type="Texture2D" uid="uid://ddri7hrqe47yn" path="res://assets/cgmaraconxiu.png" id="3_en4hn"]
+[ext_resource type="Texture2D" uid="uid://dibmea8gocfpt" path="res://assets/main_menu1.png" id="4_bdmdq"]
+[ext_resource type="Texture2D" uid="uid://brrxttl6834cr" path="res://assets/character portraits/pigeon_queen_portraits/pigeon_queen_angry.png" id="5_lm705"]
+[ext_resource type="Texture2D" uid="uid://5xyb8t6npx0o" path="res://assets/character portraits/pigeon_queen_portraits/pigeon_queen_neutral.png" id="6_bhwd8"]
+[ext_resource type="Texture2D" uid="uid://c45gjrw8sekj0" path="res://assets/character portraits/rat_king_portraits/rat_king_angry.png" id="7_cr51s"]
+[ext_resource type="Texture2D" uid="uid://dnljr4bhquab8" path="res://assets/character portraits/rat_king_portraits/rat_king_confused.png" id="8_g7v42"]
+[ext_resource type="Texture2D" uid="uid://cymqpqpujdulj" path="res://assets/character portraits/rat_king_portraits/rat_king_happy.png" id="9_nxufi"]
+[ext_resource type="Texture2D" uid="uid://bh7a54b4ne4jk" path="res://assets/character portraits/rat_king_portraits/rat_king_neutral.png" id="10_cydlf"]
+[ext_resource type="Texture2D" uid="uid://ovr7lvitnsqb" path="res://assets/character portraits/xiu_dad_portraits/xiu_dad_confused.png" id="11_wb1qb"]
+[ext_resource type="Texture2D" uid="uid://dc2ot1kw3g5g2" path="res://assets/character portraits/xiu_dad_portraits/xiu_dad_neutral.png" id="12_pkq62"]
+[ext_resource type="Texture2D" uid="uid://c1xvy5dv40cgd" path="res://assets/character portraits/xiu_dad_portraits/xiu_dad_sad.png" id="13_tqfvc"]
+[ext_resource type="Texture2D" uid="uid://bxili486xuecv" path="res://assets/character portraits/npc_portraits/pigeon_npc.png" id="14_60nvr"]
+[ext_resource type="Texture2D" uid="uid://dfhe44jw6qjgs" path="res://assets/character portraits/npc_portraits/rat_npc.png" id="15_8561j"]
+[ext_resource type="PackedScene" uid="uid://cndxq4rqsbjlh" path="res://scenes/spawn_marker/spawn_marker.tscn" id="16_g7v42"]
+[ext_resource type="AudioStream" uid="uid://cg0e3uuw72wsi" path="res://audio/SFX/Sewer Manhole.mp3" id="17_nxufi"]
+[ext_resource type="PackedScene" uid="uid://2v7d3x6l18d8" path="res://scenes/npc/rat_king_npc.tscn" id="18_cydlf"]
+
+[sub_resource type="Gradient" id="Gradient_b02sy"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wb1qb"]
+gradient = SubResource("Gradient_b02sy")
+
+[node name="Gallery" type="Node2D" unique_id=1828476828]
+
+[node name="Player" parent="." unique_id=2114017779 instance=ExtResource("1_0mpof")]
+position = Vector2(428, 264)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=2087121571]
+position = Vector2(-17, 10)
+zoom = Vector2(1.5, 1.5)
+limit_left = -11
+limit_top = -7
+limit_right = 1186
+limit_bottom = 670
+position_smoothing_enabled = true
+
+[node name="NPC2" parent="." unique_id=1401522541 instance=ExtResource("2_dlcfg")]
+position = Vector2(89, 174)
+
+[node name="AnimatedSprite2D" parent="NPC2" index="0" unique_id=224542822]
+animation = &"idle_big"
+autoplay = "idle_big"
+
+[node name="NPC3" parent="." unique_id=790316586 instance=ExtResource("2_dlcfg")]
+position = Vector2(86, 75)
+
+[node name="AnimatedSprite2D" parent="NPC3" index="0" unique_id=224542822]
+animation = &"idle_small"
+autoplay = "idle_small"
+
+[node name="NPC" parent="." unique_id=513913085 instance=ExtResource("2_dlcfg")]
+position = Vector2(314, 172)
+
+[node name="NPC4" parent="." unique_id=1891720281 instance=ExtResource("2_dlcfg")]
+position = Vector2(205, 176)
+
+[node name="AnimatedSprite2D" parent="NPC4" index="0" unique_id=224542822]
+animation = &"walk_big"
+autoplay = "walk_big"
+
+[node name="NPC5" parent="." unique_id=1668588639 instance=ExtResource("2_dlcfg")]
+position = Vector2(322, 70)
+
+[node name="AnimatedSprite2D" parent="NPC5" index="0" unique_id=224542822]
+animation = &"turn_big"
+autoplay = "turn_big"
+
+[node name="NPC6" parent="." unique_id=1224909643 instance=ExtResource("2_dlcfg")]
+position = Vector2(204, 75)
+
+[node name="AnimatedSprite2D" parent="NPC6" index="0" unique_id=224542822]
+animation = &"walk_small"
+autoplay = "walk_small"
+
+[node name="Cgmaraconxiu" type="Sprite2D" parent="." unique_id=1366629469]
+position = Vector2(1040, 61)
+scale = Vector2(0.13123359, 0.1312336)
+texture = ExtResource("3_en4hn")
+
+[node name="MainMenu1" type="Sprite2D" parent="." unique_id=322214391]
+position = Vector2(1019, 213)
+scale = Vector2(0.19753085, 0.19753087)
+texture = ExtResource("4_bdmdq")
+
+[node name="PigeonQueenAngry" type="Sprite2D" parent="." unique_id=1473666232]
+position = Vector2(995, 331)
+scale = Vector2(0.10391198, 0.103912)
+texture = ExtResource("5_lm705")
+
+[node name="PigeonQueenNeutral" type="Sprite2D" parent="." unique_id=380692930]
+position = Vector2(1066.375, 329.3744)
+scale = Vector2(0.119193144, 0.11919312)
+texture = ExtResource("6_bhwd8")
+
+[node name="RatKingAngry" type="Sprite2D" parent="." unique_id=1947690290]
+position = Vector2(961.6666, 450)
+scale = Vector2(0.05755396, 0.057553954)
+texture = ExtResource("7_cr51s")
+
+[node name="RatKingConfused" type="Sprite2D" parent="." unique_id=1325451702]
+position = Vector2(1086.1667, 454.625)
+scale = Vector2(0.05800361, 0.058003604)
+texture = ExtResource("8_g7v42")
+
+[node name="RatKingHappy" type="Sprite2D" parent="." unique_id=2046422390]
+position = Vector2(911, 572.00006)
+scale = Vector2(0.063099526, 0.063099526)
+texture = ExtResource("9_nxufi")
+
+[node name="RatKingNeutral" type="Sprite2D" parent="." unique_id=269688700]
+position = Vector2(1057.6667, 575)
+scale = Vector2(0.06235013, 0.06235012)
+texture = ExtResource("10_cydlf")
+
+[node name="XiuDadConfused" type="Sprite2D" parent="." unique_id=1635397216]
+position = Vector2(701, 63.000015)
+scale = Vector2(0.0909092, 0.0909092)
+texture = ExtResource("11_wb1qb")
+
+[node name="XiuDadNeutral" type="Sprite2D" parent="." unique_id=1258938200]
+position = Vector2(773, 61.99997)
+scale = Vector2(0.11272727, 0.11272728)
+texture = ExtResource("12_pkq62")
+
+[node name="XiuDadSad" type="Sprite2D" parent="." unique_id=1447472593]
+position = Vector2(853, 61)
+scale = Vector2(0.12727275, 0.12727274)
+texture = ExtResource("13_tqfvc")
+
+[node name="PigeonNpc" type="Sprite2D" parent="." unique_id=1341339842]
+position = Vector2(696, 201)
+scale = Vector2(0.15401785, 0.15401787)
+texture = ExtResource("14_60nvr")
+
+[node name="RatNpc" type="Sprite2D" parent="." unique_id=2078125037]
+position = Vector2(803.99994, 194)
+scale = Vector2(0.1542056, 0.15420564)
+texture = ExtResource("15_8561j")
+
+[node name="GoGallery" parent="." unique_id=1224443294 instance=ExtResource("16_g7v42")]
+position = Vector2(475.00006, 337.00003)
+scale = Vector2(1.01619, 1.01619)
+marker_tag = "gallery"
+target_scene_path = "uid://vubrqnu31whk"
+manhole_sfx = ExtResource("17_nxufi")
+
+[node name="Sprite2D" type="Sprite2D" parent="GoGallery" unique_id=1598229000]
+position = Vector2(-5.531311e-05, 0.9840412)
+scale = Vector2(0.20785426, 0.17710303)
+texture = SubResource("GradientTexture2D_wb1qb")
+
+[node name="NPC7" parent="." unique_id=573596980 instance=ExtResource("18_cydlf")]
+position = Vector2(67, 239)
+
+[editable path="NPC2"]
+[editable path="NPC3"]
+[editable path="NPC"]
+[editable path="NPC4"]
+[editable path="NPC5"]
+[editable path="NPC6"]
