@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://vq6wj6tnogn0"]
 
 [ext_resource type="Script" uid="uid://chyk6l1idbepi" path="res://scenes/maps/mittens_room.gd" id="1_cjvu8"]
+[ext_resource type="AudioStream" uid="uid://b46qg2hqv0wk6" path="res://audio/Cats_Dinner.wav" id="2_8j0ga"]
 [ext_resource type="PackedScene" uid="uid://dwq5xacjiw4tn" path="res://scenes/cutscenes/opening_cutscene.tscn" id="2_girn1"]
 [ext_resource type="Texture2D" uid="uid://tnmdwpr85aes" path="res://assets/map_tile_spritesheet.png" id="2_w7ht2"]
 [ext_resource type="Resource" uid="uid://cry6qiwkh8bha" path="res://dialogue/ending.dialogue" id="3_5jkdx"]
@@ -235,6 +236,7 @@ data = PackedByteArray("SUQzAwAAAAAAGFRYWFgAAAAOAAAAVFhYWABpc282bXA0Mf/7kGQAAAAA
 [node name="MittensRoom" type="Node2D" unique_id=1108292635]
 y_sort_enabled = true
 script = ExtResource("1_cjvu8")
+background_music = ExtResource("2_8j0ga")
 
 [node name="OpeningCutscene" parent="." unique_id=1546720743 instance=ExtResource("2_girn1")]
 seen_variable = &"current_map"
