@@ -803,12 +803,11 @@ shape = SubResource("RectangleShape2D_qjjsu")
 
 [node name="Player" parent="." unique_id=2114017779 instance=ExtResource("12_ewqrr")]
 y_sort_enabled = true
-position = Vector2(716, 159)
+position = Vector2(121, 43)
 collision_layer = 3
 
 [node name="AnimatedSprite2D" parent="Player" index="1" unique_id=398866832]
 y_sort_enabled = true
-animation = &"idle"
 
 [node name="CollisionShape2D" parent="Player" index="2" unique_id=1929554871]
 visible = false
